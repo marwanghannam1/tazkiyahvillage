@@ -9,7 +9,7 @@ To choose the Angel of the Week: add an entry to angels.json and the photo to ph
 import json, re, math, random, shutil, hashlib, html, datetime, pathlib
 R = pathlib.Path(__file__).parent; FOA = R.parent / "friendofallah-site"; OUT = R / "docs"
 SITE = "https://tazkiyahvillage.com"; FURL = "https://friendofallah.com"
-SOCIAL = {"Instagram": "", "Facebook": "https://www.facebook.com/profile.php?id=61597823624733"}                       # paste the page addresses here; links appear in the footer
+SOCIAL = {"Instagram": "https://www.instagram.com/tazkiyahvillage/", "Facebook": "https://www.facebook.com/profile.php?id=61597823624733"}                       # paste the page addresses here; links appear in the footer
 e = lambda s: html.escape(str(s), quote=True)
 
 # ---------- badge data ----------
