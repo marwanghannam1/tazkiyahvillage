@@ -9,14 +9,14 @@ R = pathlib.Path(__file__).parent; FOA = R.parent / "friendofallah-site"; OUT = 
 SITE = "https://tazkiyahvillage.com"; FURL = "https://friendofallah.com"
 JOIN = (FURL, "Visit friendofallah.com")                         # the "Come and join us" button; for now the main site, a group link later
 SESSION = {}   # empty = hidden. To show it: {"day": "Every Monday", "time": "6:30pm", "place": "Masjid name", "postcode": "B00 0AA", "who": "Sisters only"}
-SOCIAL = {"Instagram": "", "Facebook": ""}                       # paste the page addresses here; links appear in the footer
+SOCIAL = {"Instagram": "", "Facebook": "https://www.facebook.com/profile.php?id=61597823624733"}                       # paste the page addresses here; links appear in the footer
 e = lambda s: html.escape(str(s), quote=True)
 
 # ---------- badge data ----------
 def grab(f, n):
     t = (FOA / f).read_text(encoding="utf8"); k = "window." + n + "="
     return json.JSONDecoder().raw_decode(t[t.index(k) + len(k):])[0]
-B, I, WAYS = grab("badges.html", "BADGES"), grab("inspiration.html", "INSP"), grab("inspiration.html", "INSP_WAYS")
+B, I, WAYS, SHEETS = grab("badges.html", "BADGES"), grab("inspiration.html", "INSP"), grab("inspiration.html", "INSP_WAYS"), grab("inspiration.html", "INSP_PL")
 def nopink(c):   # this site uses purple instead of pink: move pink enamel to violet
     m = re.match(r"hsl\((\d+),(.*)", c); h = int(m[1])
     return f"hsl({258 + round((h - 305) * 32 / 47)},{m[2]}" if 305 <= h <= 352 else c
@@ -24,7 +24,7 @@ N = []
 for b, i in zip(B, I):
     assert b["p"] == i["p"]
     N.append(dict(id=i["id"], ar=b["ar"], tr=b["tr"], en=b["en"], s=b["s"], g=b["g"], c=[nopink(x) for x in b["c"]],
-                  say=(b["pos"] or b["ln"]).strip(), e=i["e"], ea=i["ea"], r=i["r"], p=FURL + b["p"], w=i["nk"]))
+                  say=(b["pos"] or b["ln"]).strip(), e=i["e"], ea=i["ea"], r=i["r"], p=FURL + b["p"], w=i["nk"], rt=i.get("rt", "")))
 BY = {n["id"]: n for n in N}
 assert len(BY) == len(N) == 148 and all(n["say"] for n in N)
 STAGES = [("steps", "The 3 simple steps", "Five Names to live with every hour and every day. A good place to start."),
@@ -155,11 +155,25 @@ def badges():
 <label class="find"><span>Find a badge</span><input id="q" type="search" placeholder="Try patience, Al-Karim or tongue" autocomplete="off"></label>
 <nav class="chips" aria-label="Badge sections">{chips}</nav><p id="none" hidden>No badge matches that. Try a shorter word, or clear the box to see them all.</p></div>{secs}''', ["badges.js"])
 
+PROG = "/downloads/Friend-of-Allah-Full-Programme.pdf"   # copied from friendofallah.com at every build
 def inspiration():
     allb = "".join(f'<h3>{t}</h3><p>' + "".join(f'<button type="button" data-i="{i}">{e(n["tr"])}<small>{e(n["en"])}</small></button>' for i, n in enumerate(N) if n["s"] == k) + "</p>" for k, t, _ in STAGES)
-    page("/inspiration", "Inspiration: a Name of Allah for today · Tazkiyah Village", "A Name of Allah to live with today, with an ayah or hadith and five simple ways to reflect it.",
-      head("Inspiration", "One Name of Allah to live with today.") + f'''<section class="insp"><div class="wrap narrow"><article id="card" aria-live="polite"><noscript>Please turn on JavaScript to see today's Name.</noscript></article>
-<details class="all"><summary>Choose from all {len(N)} badges</summary>{allb}</details></div></section>''', ["names.js", "inspiration.js"])
+    page("/inspiration", "Inspiration: a Name of Allah to live with today · Tazkiyah Village", "Tap for a new Name of Allah: its badge, an ayah or hadith, five ways to reflect it today, exactly what to do, and the full programme to download.",
+      head("Inspiration", "A Name of Allah to live with today.") + f'''<section class="insp"><div class="wrap narrow"><noscript>Please turn on JavaScript to see the Names.</noscript>
+<div id="page" hidden><article id="card" aria-live="polite">
+<div class="refl"><button class="tick" id="tick" type="button" role="checkbox" aria-checked="false" aria-label="I reflected this Name for a day">✓</button><span>Reflected for a day</span><button class="count" id="count-b" type="button" aria-label="See the Names you have reflected"><b id="count">0</b>/{len(N)}</button></div>
+<button class="btn go" id="go" type="button">Click for a New Name of Allah</button>
+<div class="big" id="big"></div><p class="nar" id="ar" lang="ar" dir="rtl"></p><h2 id="tr"></h2><p class="en" id="en-t"></p><p class="say" id="say"></p>
+<div class="rest"><figure class="ayah" id="ayah"><p id="ayah-ar" lang="ar" dir="rtl"></p><blockquote id="ayah-en"></blockquote><figcaption id="ayah-r"></figcaption></figure>
+<section id="ways-box"><h3 id="ways-h"></h3><ol class="ways" id="ways"></ol></section>
+<section id="sheets"><h3>What to do, as written in the sheets</h3><p class="lead">These sheets are completed by those taking the full <a href="{PROG}" target="_blank" rel="noopener">Friend of Allah programme</a>. There, each sheet is practised for <b>30 days</b>, not just for one day, so that the quality becomes part of who you are.</p><div id="tasks"></div></section>
+<div class="btns"><a class="btn" id="print" href="#" target="_blank" rel="noopener">Print the badge poster (PDF)</a><button class="btn light" id="share" type="button">Copy a link to this Name</button></div>
+<section class="root" id="root" hidden><h3 id="root-h"></h3><div id="root-b"></div></section></div></article>
+<section class="prog-pdf"><h2>The full programme</h2><p>Every tick sheet for the body, mind, heart and nafs, in one PDF of 30 pages.</p><div class="btns"><a class="btn" href="{PROG}" download>Download the full programme</a><a class="btn light" href="{PROG}" target="_blank" rel="noopener">Open it here</a></div></section>
+<details class="all"><summary>Browse all {len(N)} Names, by stage</summary>{allb}</details>
+<p class="mid ov"><a class="btn light" href="{FURL}/overview" rel="noopener">Full Immersion Overview</a></p></div>
+<section id="list" hidden><button class="btn light back" type="button">Back to Inspiration</button><h2 id="list-h" tabindex="-1">Names you have reflected</h2><p><b id="list-n">0</b> of {len(N)} Names reflected for a day. Your ticks are remembered on this phone or computer only.</p>
+<p id="list-0" hidden>You haven't ticked any Names yet. Go back and tick the box above a Name once you have reflected it for a day.</p><ul id="list-ul"></ul></section></div></section>''', ["names.js", "sheets.js", "inspiration.js"])
 
 def achievers(entries, path="/achievers"):
     li = ""
@@ -180,8 +194,12 @@ def write():
     (OUT / "img/brush1.svg").write_text(brush(3)); (OUT / "img/brush2.svg").write_text(brush(11)); (OUT / "img/brush3.svg").write_text(brush(8, 300, 100, 26))
     (OUT / "img/icon.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260"><polygon points="{star(128, 106)}" fill="#c9962e"/><polygon points="{star(112, 94)}" fill="#5a2487"/><g transform="translate(62 72) scale(1.150)" fill="none" stroke="#f4d58d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M60 10v14M60 24c5 14 34 20 34 42v14M60 24c-5 14-34 20-34 42v14"/></g></svg>')
     ways = [WAYS[n["w"]] for n in N]
-    slim = [{**{k: n[k] for k in ("id", "ar", "tr", "en", "c", "say", "e", "ea", "r", "p")}, "w": [["Work or school" if a == "Work" else a, b] for a, b in w]} for n, w in zip(N, ways)]
+    slim = [{**{k: n[k] for k in ("id", "ar", "tr", "en", "c", "say", "e", "ea", "r", "p", "rt")}, "n": n["w"], "w": [["Work or school" if a == "Work" else a, b] for a, b in w]} for n, w in zip(N, ways)]
     (OUT / "js/names.js").write_text("window.NAMES=" + json.dumps(slim, ensure_ascii=False, separators=(",", ":")), encoding="utf8", newline="\n")
+    sheets = [[{**x, "tl": [[l, FURL + u] for l, u in x.get("tl", [])]} for x in p] for p in SHEETS]   # English opens this site's own PDF copy
+    (OUT / "js/sheets.js").write_text("window.SHEETS=" + json.dumps(sheets, ensure_ascii=False, separators=(",", ":")), encoding="utf8", newline="\n")
+    (OUT / "downloads").mkdir(exist_ok=True); shutil.copy2(FOA / PROG[1:], OUT / PROG[1:]); (OUT / "roots").mkdir()
+    for r in {n["rt"] for n in N if n["rt"]}: shutil.copy2(FOA / f"js/roots/{r}.json", OUT / f"roots/{r}.json")
     for f in ["css/site.css", *("js/" + p.name for p in (OUT / "js").iterdir())]: VER[f] = hashlib.md5((OUT / f).read_bytes()).hexdigest()[:8]
     home(); badges(); inspiration(); achievers(json.loads((R / "achievers.json").read_text(encoding="utf8")))
     page("/404", "Page not found · Tazkiyah Village", "This page does not exist.", head("Page not found", "That address isn't on this website.") + '<section class="sec"><div class="wrap btns"><a class="btn" href="/">Go to the home page</a><a class="btn light" href="/badges">See all the badges</a></div></section>')
