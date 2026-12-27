@@ -180,15 +180,15 @@ def inspiration():
 <section id="sheets"><h3>What to do, as written in the sheets</h3><p class="lead">These sheets are completed by those taking the <a href="{PROG}" target="_blank" rel="noopener">full programme</a>. There, each sheet is practised for <b>30 days</b>, not just for one day, so that the quality becomes part of who you are.</p><div id="tasks"></div></section>
 <div class="btns"><a class="btn" id="print" href="#" target="_blank" rel="noopener">Print the badge poster (PDF)</a><a class="btn light" id="fill" href="/my-badge">Fill this badge</a><button class="btn light" id="share" type="button">Copy a link to this Name</button></div>
 <section class="root" id="root" hidden><h3 id="root-h"></h3><div id="root-b"></div></section></div></article>
-<section class="prog-pdf"><h2>The full programme</h2><p>Every tick sheet for the body, mind, heart and nafs, in one PDF of 30 pages.</p><div class="btns"><a class="btn" href="{PROG}" download>Download the full programme</a><a class="btn light" href="{PROG}" target="_blank" rel="noopener">Open it here</a></div></section>
-<details class="all"><summary>Browse all {len(N)} Names, by stage</summary>{allnames()}</details>
+<section class="browse"><h2>Browse all {len(N)} Names, by stage</h2><p>See every Name in the order of the tazkiyah journey, from the 3 simple steps to the body, mind, heart and nafs. Tap a Name to open it.</p>
+<button class="btn" id="names-b" type="button" aria-expanded="false" aria-controls="names">Show all the Names</button><div class="all" id="names" hidden>{allnames()}</div></section>
 <p class="mid ov"><a class="btn light" href="{FURL}/overview" rel="noopener">Full Immersion Overview</a></p></div>
 <section id="list" hidden><button class="btn light back" type="button">Back to Inspiration</button><h2 id="list-h" tabindex="-1">Names you have reflected</h2><p><b id="list-n">0</b> of {len(N)} Names reflected for a day. Your ticks are remembered on this phone or computer only.</p>
 <p id="list-0" hidden>You haven't ticked any Names yet. Go back and tick the box above a Name once you have reflected it for a day.</p><ul id="list-ul"></ul></section></div></section>''', ["common.js", "names.js", "sheets.js", "inspiration.js"], bg="clouds")
 
 def mybadge():
-    opts = "".join(f'<label><input type="radio" name="days" value="{d}"><span><b>{d}</b> days</span></label>' for d in (7, 14, 21, 30))
-    page("/my-badge", "My badge: fill it with colour, day by day · Tazkiyah Village", "Choose a Name of Allah and 7, 14, 21 or 30 days. Tick each day and watch your badge fill with colour, then print your certificate.",
+    opts = "".join(f'<label><input type="radio" name="days" value="{d}"><span><b>{d}</b> days</span></label>' for d in (3, 7, 14, 21, 30))
+    page("/my-badge", "My badge: fill it with colour, day by day · Tazkiyah Village", "Choose a Name of Allah and 3, 7, 14, 21 or 30 days. Tick each day and watch your badge fill with colour, then print your certificate.",
       f'''<section class="mine"><div class="wrap narrow"><h1>Fill your badge</h1><noscript>Please turn on JavaScript to fill a badge.</noscript>
 <div id="work"><div class="stick"><div class="fillb" id="fillb"><div class="under" id="under"></div><div class="over" id="over"></div></div>
 <p class="mid prog" id="state" aria-live="polite"></p></div>

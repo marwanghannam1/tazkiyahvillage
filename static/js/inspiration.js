@@ -127,6 +127,7 @@
   function close(i) { list.hidden = true; page.hidden = false; show(typeof i === "number" ? i : cur); card.scrollIntoView({ block: "start" }); }
   $("count-b").addEventListener("click", open); document.querySelectorAll(".back").forEach(function (b) { b.addEventListener("click", function () { close(); }); });
   // ---- start ----
+  $("names-b").addEventListener("click", function () { var n = $("names"); n.hidden = !n.hidden; this.setAttribute("aria-expanded", String(!n.hidden)); this.textContent = n.hidden ? "Show all the Names" : "Hide the Names"; });
   document.querySelectorAll(".all button").forEach(function (b) { b.addEventListener("click", function () { if (!busy) { show(+b.dataset.i); toCard(); } }); });
   function hash() { var h; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = ""; } return h; }
   function find(h) { return h ? N.findIndex(function (b) { return b.id === h; }) : -1; }
