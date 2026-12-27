@@ -34,6 +34,9 @@
     });
   }
   function finish(r) { if (r.d && got(r) === r.d) { if (!r.f) { r.f = today(); earned(cur.id); TV.celebrate(); } } else r.f = ""; }
+  function reveal() {   // once the badge has finished filling, bring the certificate section into view
+    var c = cur; setTimeout(function () { if (c !== cur || $("done").hidden) return; $("done").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); $("done-h").focus({ preventScroll: true }); }, 1500);
+  }
   function choose(b, move) {
     cur = b; S.last = b.id; if (!S.b[b.id] && S.days) S.b[b.id] = { d: S.days, t: [], f: "" };
     save(); draw(); paint(); try { history.replaceState(null, "", "#" + b.id); } catch (e) {}
@@ -44,7 +47,7 @@
   }); });
   $("ticks").addEventListener("click", function (e) {
     var t = e.target.closest("button"), r = rec(); if (!t || !r) return; var d = +t.dataset.d, i = r.t.indexOf(d);
-    if (i < 0) r.t.push(d); else r.t.splice(i, 1); finish(r); save(); paint();
+    if (i < 0) r.t.push(d); else r.t.splice(i, 1); finish(r); save(); paint(); if (i < 0 && r.f) reveal();
   });
   $("restart").addEventListener("click", function () { if (confirm("Clear every tick for " + cur.tr + "?")) { var r = rec(); r.t = []; r.f = ""; save(); paint(); } });
   $("who").value = S.who; $("who").addEventListener("input", function () { S.who = this.value.trim(); $("c-who").textContent = S.who; save(); });

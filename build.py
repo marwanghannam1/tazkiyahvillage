@@ -186,10 +186,10 @@ def mybadge():
 <p class="mid prog" id="state" aria-live="polite"></p></div>
 <fieldset class="days"><legend>How many days?</legend><div>{opts}</div></fieldset>
 <div id="ticks" class="ticks" role="group" aria-label="Your days"></div></div>
-<div id="info" class="mid" hidden><h2 id="m-tr"></h2><p class="en" id="m-en"></p><p id="m-how"></p><p><a id="m-more" href="/inspiration">Ideas for reflecting this Name</a></p></div>
-<div id="done" hidden><h2>Your badge is complete!</h2><p>Type your name, then print your certificate.</p><label class="find"><span>Name for the certificate</span><input id="who" type="text" maxlength="40" autocomplete="name"></label>
+<div id="done" hidden><h2 id="done-h" tabindex="-1">Your badge is complete!</h2><p>Well done. Type your name, then print your certificate.</p><label class="find"><span>Name for the certificate</span><input id="who" type="text" maxlength="40" autocomplete="name"></label>
 <div class="btns"><button class="btn" id="print" type="button">Print my certificate</button></div><p class="note">To save it instead, choose “Save as PDF” when the print window opens.</p>
 <div id="cert"><p class="c-top">Tazkiyah Village</p><h3>Certificate</h3><div id="c-badge"></div><p>This certifies that</p><p class="c-who" id="c-who"></p><p>reflected <b id="c-name"></b> for <b id="c-days"></b></p><p class="c-say" id="c-say"></p><p class="c-foot"><span>Completed <b id="c-date"></b></span><span class="c-sign">Mentor’s signature</span></p></div></div>
+<div id="info" class="mid" hidden><h2 id="m-tr"></h2><p class="en" id="m-en"></p><p id="m-how"></p><p><a id="m-more" href="/inspiration">Ideas for reflecting this Name</a></p></div>
 <p class="mid"><button class="linkish" id="restart" type="button" hidden>Clear these ticks and start again</button></p>
 <section class="all open" id="choose"><h2>Choose your badge</h2><p class="sub">Your ticks are remembered on this phone or computer only. You can work on more than one badge.</p>{allnames()}</section></div></section>''', ["common.js", "names.js", "mybadge.js"], bg="lake")
 
