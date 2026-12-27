@@ -9,8 +9,6 @@ To choose the Angel of the Week: add an entry to angels.json and the photo to ph
 import json, re, math, random, shutil, hashlib, html, datetime, pathlib
 R = pathlib.Path(__file__).parent; FOA = R.parent / "friendofallah-site"; OUT = R / "docs"
 SITE = "https://tazkiyahvillage.com"; FURL = "https://friendofallah.com"
-JOIN = (FURL, "Visit friendofallah.com")                         # the "Come and join us" button; for now the main site, a group link later
-SESSION = {}   # empty = hidden. To show it: {"day": "Every Monday", "time": "6:30pm", "place": "Masjid name", "postcode": "B00 0AA", "who": "Sisters only"}
 SOCIAL = {"Instagram": "", "Facebook": "https://www.facebook.com/profile.php?id=61597823624733"}                       # paste the page addresses here; links appear in the footer
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -109,9 +107,6 @@ def home():
              ("Share with the village", "Bring your finished poster and tell the village how it went, so that we can celebrate with you."),
              ("Move on to the next badge", 'Mark this one as earned on the <a href="/badges">badges page</a>, then choose another, until you have collected them all.')]
     start = [n for n in N if n["s"] == "steps"]
-    x = SESSION
-    when = (f'<ul class="bands"><li class="band">{icon("cal", 34)}<b>{e(x["day"])}</b></li><li class="band">{icon("clock", 34)}<b>{e(x["time"])}</b></li><li class="band">{icon("pin", 34)}<b>{e(x["place"])}<br>{e(x["postcode"])}</b></li></ul><p class="plaque">{e(x["who"])}</p>'
-            if x else '<p class="mid">Find out more about the community, and start your first badge, at friendofallah.com.</p>')
     body = f'''<section class="hero">{pic("A purple prayer mat, prayer beads and a book on a rock above a green river valley at sunrise")}
 <div class="lock"><div class="rule">{DOME}</div><p class="who">Tazkiyah Village</p>
 <h1><span class="names">Names of Allah</span> <span class="script">Badges</span><svg class="swash" viewBox="0 0 600 50" aria-hidden="true" preserveAspectRatio="none"><path d="M8 46C120 8 420-8 594 34 420 6 130 18 8 46z"/></svg></h1><p class="all-of">Collect them all!</p>{ORN}
@@ -138,11 +133,7 @@ def home():
 <ul class="paths">{"".join(f'<li><a href="/badges#{k}">{badge(face[k])}<span><b>{t}</b><small>{cnt(k)} badges</small></span></a></li>' for k, t, _ in STAGES)}</ul></div></section>
 
 <section class="sec"><div class="wrap"><h2 class="mid">Start with one of these</h2><p class="mid sub">Five Names to live with every hour and every day.</p>
-<ul class="bgrid five">{"".join(f'<li><a class="open" href="/inspiration#{n["id"]}">{badge(n)}<b>{e(n["en"])}</b><small>{e(n["say"])}</small></a></li>' for n in start)}</ul></div></section>
-
-<section class="meet"><div class="wrap"><h2 class="script">Come and join us</h2>
-{when}
-<div class="btns"><a class="btn" href="{JOIN[0]}" rel="noopener">{JOIN[1]}</a></div></div></section>'''
+<ul class="bgrid five">{"".join(f'<li><a class="open" href="/inspiration#{n["id"]}">{badge(n)}<b>{e(n["en"])}</b><small>{e(n["say"])}</small></a></li>' for n in start)}</ul></div></section>'''
     page("/", "Names of Allah Badges: collect them all! · Tazkiyah Village", "A community that helps you reflect the Names of Allah in your life. Practise one small act for 30 days, earn its badge, then choose the next.", body, cls="home")
 
 def badges():
