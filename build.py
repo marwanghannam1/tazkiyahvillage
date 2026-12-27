@@ -101,11 +101,11 @@ def home():
     row = [f("As-Samad"), f("Al-Wadud"), f("Ar-Rahman"), f("An-Nur"), f("As-Salam")]
     ex = f("As-Sittīr"); cnt = lambda k: sum(n["s"] == k for n in N)
     face = {"steps": f("Ar-Raqib"), "body": f("Al-Basit"), "mind": f("Al-Quddus"), "heart": f("Ash-Shakur"), "nafs": f("Al-Hakim"), "khalwa": f("Al-Qarib"), "beyond": f("Al-Jamil")}
-    steps = [("Choose one badge", "Pick a Name of Allah that speaks to something you want to change. The 3 simple steps are a good place to start."),
-             ("Print its poster", "Every badge has a poster that says exactly what to practise, with 30 circles to tick."),
-             ("Practise it for 30 days", "Do the same small act each day and tick a circle, until it becomes part of who you are."),
-             ("Share with the village", "Bring your finished poster and tell the village how it went, so that we can celebrate with you."),
-             ("Move on to the next badge", 'Mark this one as earned on the <a href="/badges">badges page</a>, then choose another, until you have collected them all.')]
+    steps = [("Choose one badge", 'Pick a Name of Allah that speaks to something you want to change, or go to the <a href="/inspiration">inspiration page</a> to select a Name at random. The 3 simple steps are a good place to start.'),
+             ("Choose your activity", "Select the specific activity you will be doing to reflect that Name of Allah."),
+             ("Select the number of days", 'Select how many days you can do it consistently. Then go to the <a href="/challenge">challenge page</a> every day until you have completed the task.'),
+             ("Print off the poster", "Take a photo holding up the poster, or at least take a photo of the poster with your hand pointing towards it."),
+             ("Share with the village", "Inspire others by sharing what you have achieved, and use this as motivation to keep progressing on your journey.")]
     start = [n for n in N if n["s"] == "steps"]
     body = f'''<section class="hero">{pic("A purple prayer mat, prayer beads and a book on a rock above a green river valley at sunrise")}
 <div class="lock"><div class="rule">{DOME}</div><p class="who">Tazkiyah Village</p>
