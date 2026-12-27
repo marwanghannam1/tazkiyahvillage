@@ -105,7 +105,7 @@ def home():
     start = [n for n in N if n["s"] == "steps"]
     body = f'''<section class="hero">{pic("A purple prayer mat, prayer beads and a book on a rock above a green river valley at sunrise")}
 <div class="lock"><div class="rule">{DOME}</div><p class="who">Tazkiyah Village</p>
-<h1><span class="script">Collect the Badges</span><svg class="swash" viewBox="0 0 600 50" aria-hidden="true" preserveAspectRatio="none"><path d="M8 46C120 8 420-8 594 34 420 6 130 18 8 46z"/></svg><span class="of">of the</span> <span class="names">Names of Allah</span></h1>{ORN}
+<h1><span class="names">Names of Allah</span> <span class="script">Badges</span><svg class="swash" viewBox="0 0 600 50" aria-hidden="true" preserveAspectRatio="none"><path d="M8 46C120 8 420-8 594 34 420 6 130 18 8 46z"/></svg></h1><p class="all-of">Collect them all!</p>{ORN}
 <p class="tag">One small act a day for 30 days, until a Name of Allah is reflected in your life</p>
 <div class="btns"><a class="btn" href="/badges">See all the badges</a><a class="btn light" href="/inspiration">Get inspired today</a></div></div>
 <div class="row" aria-hidden="true">{"".join(badge(n) for n in row)}</div></section>
@@ -136,7 +136,7 @@ def home():
 <p class="plaque">Sisters only</p>
 <p class="mid">Dates can change, so check the WhatsApp community before you set off.</p>
 <div class="btns"><a class="btn" href="{WHATSAPP}" rel="noopener">Join the WhatsApp community</a></div></div></section>'''
-    page("/", "Tazkiyah Village: collect the badges of the Names of Allah", "A community that helps you reflect the Names of Allah in your life. Practise one small act for 30 days, earn its badge, then choose the next.", body, cls="home")
+    page("/", "Names of Allah Badges: collect them all! · Tazkiyah Village", "A community that helps you reflect the Names of Allah in your life. Practise one small act for 30 days, earn its badge, then choose the next.", body, cls="home")
 
 def badges():
     chips = "".join(f'<a href="#{k}">{t}</a>' for k, t, _ in STAGES); secs = ""
