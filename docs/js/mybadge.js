@@ -1,4 +1,4 @@
-// My badge: pick a Name and a number of days; each day ticked uncovers more of the coloured badge. Kept on this device only.
+// My challenge: pick a Name and a number of days; each day ticked uncovers more of the coloured badge. Kept on this device only.
 (function () {
   var N = window.NAMES, KEY = "tv_fill_v1", EARNED = "tv_badges", el = TV.el, $ = function (id) { return document.getElementById(id); }, S, cur = null;
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}

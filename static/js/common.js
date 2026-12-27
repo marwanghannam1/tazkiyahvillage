@@ -1,4 +1,4 @@
-// Shared by the inspiration and my-badge pages: small element helper, badge drawing, confetti.
+// Shared by the inspiration and challenge pages: small element helper, badge drawing, confetti.
 window.TV = (function () {
   function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }

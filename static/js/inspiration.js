@@ -21,7 +21,7 @@
     face(b); $("say").textContent = "“" + b.say + "”";
     $("ayah").hidden = !b.e; $("ayah-ar").textContent = b.ea || ""; $("ayah-ar").hidden = !b.ea; $("ayah-en").textContent = b.e; $("ayah-r").textContent = b.r;
     $("ways-h").textContent = b.tr === "Dhikr" ? "5 ways to remember Allah today" : "5 ways to reflect " + b.tr + " (" + b.en + ") today";
-    ul.innerHTML = ""; b.w.forEach(function (w) { ul.appendChild(add(el("li"), el("b", null, w[0]), el("p", null, w[1]))); });
+    ul.innerHTML = ""; b.w.forEach(function (w) { ul.appendChild(add(el("li"), el("b", "iw-" + w[0].toLowerCase().split(" ")[0], w[0]), el("p", null, w[1]))); });
     $("ways-box").hidden = !b.w.length; $("sheets").hidden = !sh.length; box.innerHTML = "";
     sh.forEach(function (s) {   // one box per tick sheet, worded exactly as on the sheet
       var d = add(el("section", "task"), el("p", "stg", s.st === s.h ? s.k : s.st + ": " + s.k), el("h4", null, s.h));
@@ -30,7 +30,7 @@
       var ls = el("p", "langs"); ls.appendChild(link(null, "Open this sheet (page " + s.pg + ")", s.u));
       (s.tl || []).forEach(function (x) { ls.appendChild(link(null, x[0], x[1])); }); d.appendChild(ls); box.appendChild(d);
     });
-    $("print").href = b.p; $("fill").href = "/my-badge#" + b.id; $("print").setAttribute("aria-label", "Print the " + b.tr + " poster (PDF)");
+    $("print").href = b.p; $("fill").href = "/challenge#" + b.id; $("print").setAttribute("aria-label", "Print the " + b.tr + " poster (PDF)");
     paint(); root(b);
     try { history.replaceState(null, "", "#" + b.id); } catch (e) {}
   }

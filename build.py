@@ -70,7 +70,7 @@ IC = {"gift": '<path d="M4 11h16v10H4zM2.500 7h19v4h-19zM12 7v14M12 7c-2-5-7-5-6
 icon = lambda k, z=24: f'<svg viewBox="0 0 24 24" width="{z}" height="{z}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">{IC[k]}</svg>'
 
 # ---------- page shell ----------
-NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/my-badge", "My badge", "fill"), ("/inspiration", "Inspiration", "sun"), ("/angel", "Angel", "gift"), ("/achievers", "Achievers", "people")]
+NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/challenge", "Challenge", "fill"), ("/inspiration", "Inspiration", "sun"), ("/angel", "Angel", "gift"), ("/achievers", "Achievers", "people")]
 VER = {}
 def page(path, title, desc, body, scripts=(), cls="", bg=""):   # bg: the page's own scenery, static/img/<bg>-tall/-wide
     url = SITE + ("" if path == "/" else path); nav = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{icon(k, 22)}<span>{l}</span></a>' for h, l, k in NAV)
@@ -106,8 +106,8 @@ def home():
     steps = [("Choose one badge", "Pick a Name of Allah that speaks to something you want to change. The 3 simple steps are a good place to start."),
              ("Print its poster", "Every badge has a poster that says exactly what to practise, with 30 circles to tick."),
              ("Practise it for 30 days", "Do the same small act each day and tick a circle, until it becomes part of who you are."),
-             ("Show your mentor", "Bring the finished poster to your group mentor, who checks it with you and signs it."),
-             ("Collect your badge", 'Mark it as earned on the <a href="/badges">badges page</a>, then choose your next one.')]
+             ("Share with the village", "Bring your finished poster and tell the village how it went, so that we can celebrate with you."),
+             ("Move on to the next badge", 'Mark this one as earned on the <a href="/badges">badges page</a>, then choose another, until you have collected them all.')]
     start = [n for n in N if n["s"] == "steps"]
     x = SESSION
     when = (f'<ul class="bands"><li class="band">{icon("cal", 34)}<b>{e(x["day"])}</b></li><li class="band">{icon("clock", 34)}<b>{e(x["time"])}</b></li><li class="band">{icon("pin", 34)}<b>{e(x["place"])}<br>{e(x["postcode"])}</b></li></ul><p class="plaque">{e(x["who"])}</p>'
@@ -175,10 +175,11 @@ def inspiration():
 <button class="btn go" id="go" type="button">Click for a New Name of Allah</button>
 <div class="big" id="big"></div><h2 id="tr"></h2><p class="en" id="en-t"></p><p class="say" id="say"></p>
 <div class="refl"><button class="tick" id="tick" type="button" role="checkbox" aria-checked="false" aria-label="I reflected this Name for a day">✓</button><span>Reflected for a day</span><button class="count" id="count-b" type="button" aria-label="See the Names you have reflected"><b id="count">0</b>/{len(N)}</button></div>
+<a class="btn mine-go" id="fill" href="/challenge">Make this my challenge</a>
 <div class="rest"><figure class="ayah" id="ayah"><p id="ayah-ar" lang="ar" dir="rtl"></p><blockquote id="ayah-en"></blockquote><figcaption id="ayah-r"></figcaption></figure>
 <section id="ways-box"><h3 id="ways-h"></h3><ol class="ways" id="ways"></ol></section>
 <section id="sheets"><h3>What to do, as written in the sheets</h3><p class="lead">These sheets are completed by those taking the <a href="{PROG}" target="_blank" rel="noopener">full programme</a>. There, each sheet is practised for <b>30 days</b>, not just for one day, so that the quality becomes part of who you are.</p><div id="tasks"></div></section>
-<div class="btns"><a class="btn" id="print" href="#" target="_blank" rel="noopener">Print the badge poster (PDF)</a><a class="btn light" id="fill" href="/my-badge">Fill this badge</a><button class="btn light" id="share" type="button">Copy a link to this Name</button></div>
+<div class="btns"><a class="btn" id="print" href="#" target="_blank" rel="noopener">Print the badge poster (PDF)</a><button class="btn light" id="share" type="button">Copy a link to this Name</button></div>
 <section class="root" id="root" hidden><h3 id="root-h"></h3><div id="root-b"></div></section></div></article>
 <section class="browse"><h2>Browse all {len(N)} Names, by stage</h2><p>See every Name in the order of the tazkiyah journey, from the 3 simple steps to the body, mind, heart and nafs. Tap a Name to open it.</p>
 <button class="btn" id="names-b" type="button" aria-expanded="false" aria-controls="names">Show all the Names</button><div class="all" id="names" hidden>{allnames()}</div></section>
@@ -188,8 +189,8 @@ def inspiration():
 
 def mybadge():
     opts = "".join(f'<label><input type="radio" name="days" value="{d}"><span><b>{d}</b> days</span></label>' for d in (3, 7, 14, 21, 30))
-    page("/my-badge", "My badge: fill it with colour, day by day · Tazkiyah Village", "Choose a Name of Allah and 3, 7, 14, 21 or 30 days. Tick each day and watch your badge fill with colour, then print your certificate.",
-      f'''<section class="mine"><div class="wrap narrow"><h1>Fill your badge</h1><noscript>Please turn on JavaScript to fill a badge.</noscript>
+    page("/challenge", "My challenge: fill a badge with colour, day by day · Tazkiyah Village", "Choose a Name of Allah and 3, 7, 14, 21 or 30 days. Tick each day and watch your badge fill with colour, then print your certificate.",
+      f'''<section class="mine"><div class="wrap narrow"><h1>My challenge</h1><noscript>Please turn on JavaScript to take a challenge.</noscript>
 <div id="work"><div class="stick"><div class="fillb" id="fillb"><div class="under" id="under"></div><div class="over" id="over"></div></div>
 <p class="mid prog" id="state" aria-live="polite"></p></div>
 <fieldset class="days"><legend>How many days?</legend><div>{opts}</div></fieldset>
@@ -242,6 +243,7 @@ def write():
     home(); badges(); inspiration(); mybadge(); angel(json.loads((R / "angels.json").read_text(encoding="utf8"))); achievers(json.loads((R / "achievers.json").read_text(encoding="utf8")))
     page("/404", "Page not found · Tazkiyah Village", "This page does not exist.", head("Page not found", "That address isn't on this website.") + '<section class="sec"><div class="wrap btns"><a class="btn" href="/">Go to the home page</a><a class="btn light" href="/badges">See all the badges</a></div></section>', bg="lavender")
     (OUT / "CNAME").write_text("tazkiyahvillage.com"); (OUT / ".nojekyll").write_text("")
+    (OUT / "my-badge.html").write_text('<!doctype html><meta charset="utf-8"><title>My challenge</title><meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + '/challenge"><script>location.replace("/challenge" + location.hash)</script><p><a href="/challenge">My challenge</a></p>', encoding="utf8")   # its first address
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{'' if h == '/' else h}</loc></url>" for h, _, _ in NAV) + "</urlset>")
 if __name__ == "__main__": write(); print("Built", len(N), "badges")

@@ -87,7 +87,12 @@ body:not(.home) .brand { background: rgba(255,255,255,.72); border-radius: 0 0 1
 
 /* inspiration */
 .insp { padding: 56px 0 48px; } #card { text-align: center; } #card h2 { margin-top: 0; font-size: clamp(2rem, 1.7rem + 1.5vw, 2.6rem); line-height: 1.1; } #card .en { color: var(--gold); font-weight: 700; font-size: 1.2rem; line-height: 1.35; } #card .say { margin: 4px 0 8px; font-size: 1.45rem; line-height: 1.25; } #card .ayah { margin-top: 0; } #card h3 { font-size: 1.45rem; margin-top: 26px; }
-.ways { text-align: left; margin: 6px 0 22px; } .ways li { padding: 9px 0; border-bottom: 1px solid #dccdea; } .ways b { color: var(--purple); font-size: 1.15rem; }
+/* five ways: purple numbers, and a different colour for each part of life, as on friendofallah.com */
+.ways { list-style: none; counter-reset: w; text-align: left; margin: 12px 0 22px; padding: 0; } .ways li { counter-increment: w; position: relative; padding: 0 0 18px 48px; }
+.ways li::before { content: counter(w); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--purple); color: #fff; font-weight: 700; font-size: 1.05rem; }
+.ways b { display: inline-block; min-height: 34px; padding: 5px 14px; border-radius: 17px; font-size: 1.05rem; line-height: 24px; } .ways p { margin-top: 5px; }
+.iw-heart { background: #bfe9e2; color: #0b4f47; } .iw-family { background: #f9d3c4; color: #7c2c12; } .iw-work { background: #cadafb; color: #1f3f85; } .iw-health { background: #cfe6c6; color: #28521c; } .iw-daily { background: #fbe0a6; color: #654300; }
+.mine-go { margin: 12px auto 0; width: 100%; max-width: 400px; }
 .all { margin-top: 40px; border-top: 2px solid #dcc07e; } .all summary { min-height: 56px; display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--purple); cursor: pointer; } .all summary::after { content: ""; width: 9px; height: 9px; margin: -5px 0 0 12px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); } .all[open] summary::after { transform: rotate(225deg); margin-top: 6px; } .all h3 { margin: 20px 0 10px; font-size: 1.25rem; } .all p { display: flex; flex-wrap: wrap; gap: 8px; }
 .all button { min-height: 48px; padding: 6px 12px; border: 0; border-radius: 8px; background: var(--lilac); color: var(--purple); font: 600 1rem/1.2 var(--serif); text-align: left; cursor: pointer; } .all h4 { margin: 16px 0 8px; font-size: 1.1rem; color: var(--gold); } .all small { display: block; font-weight: 400; font-size: .9rem; color: var(--ink); }
 
