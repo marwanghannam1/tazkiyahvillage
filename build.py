@@ -24,7 +24,7 @@ N = []
 for b, i in zip(B, I):
     assert b["p"] == i["p"]
     N.append(dict(id=i["id"], ar=b["ar"], tr=b["tr"], en=b["en"], s=b["s"], g=b["g"], c=[nopink(x) for x in b["c"]],
-                  say=(b["pos"] or b["ln"]).strip(), e=i["e"], ea=i["ea"], r=i["r"], p=FURL + b["p"], w=i["nk"], rt=i.get("rt", ""), how=i["how"]))
+                  say=(b["pos"] or b["ln"]).strip(), e=i["e"], ea=i["ea"], r=i["r"], p=b["p"], w=i["nk"], rt=i.get("rt", ""), how=i["how"]))
 BY = {n["id"]: n for n in N}
 assert len(BY) == len(N) == 148 and all(n["say"] for n in N)
 STAGES = [("steps", "The 3 simple steps", "Five Names to live with every hour and every day. A good place to start."),
@@ -110,7 +110,7 @@ def home():
     body = f'''<section class="hero">{pic("A purple prayer mat, prayer beads and a book on a rock above a green river valley at sunrise")}
 <div class="lock"><div class="rule">{DOME}</div><p class="who">Tazkiyah Village</p>
 <h1><span class="names">Names of Allah</span> <span class="script">Badges</span><svg class="swash" viewBox="0 0 600 50" aria-hidden="true" preserveAspectRatio="none"><path d="M8 46C120 8 420-8 594 34 420 6 130 18 8 46z"/></svg></h1><p class="all-of">Collect them all!</p>{ORN}
-<p class="tag">One small act a day for 30 days, until a Name of Allah is reflected in your life</p>
+<p class="tag">One small act repeated each day, until a Name of Allah is reflected in your life</p>
 <div class="btns"><a class="btn" href="/badges">See all the badges</a><a class="btn light" href="/inspiration">Get inspired today</a></div></div>
 <div class="row" aria-hidden="true">{"".join(badge(n) for n in row)}</div></section>
 
@@ -134,7 +134,7 @@ def home():
 
 <section class="sec"><div class="wrap"><h2 class="mid">Start with one of these</h2><p class="mid sub">Five Names to live with every hour and every day.</p>
 <ul class="bgrid five">{"".join(f'<li><a class="open" href="/inspiration#{n["id"]}">{badge(n)}<b>{e(n["en"])}</b><small>{e(n["say"])}</small></a></li>' for n in start)}</ul></div></section>'''
-    page("/", "Names of Allah Badges: collect them all! · Tazkiyah Village", "A community that helps you reflect the Names of Allah in your life. Practise one small act for 30 days, earn its badge, then choose the next.", body, cls="home")
+    page("/", "Names of Allah Badges: collect them all! · Tazkiyah Village", "A community that helps you reflect the Names of Allah in your life. Repeat one small act each day, earn its badge, then choose the next.", body, cls="home")
 
 def badges():
     chips = "".join(f'<a href="#{k}">{t}</a>' for k, t, _ in STAGES); secs = ""
@@ -184,11 +184,10 @@ def mybadge():
       f'''<section class="mine"><div class="wrap narrow"><h1>My challenge</h1><noscript>Please turn on JavaScript to take a challenge.</noscript>
 <div id="work"><div class="stick"><div class="fillb" id="fillb"><div class="under" id="under"></div><div class="over" id="over"></div></div>
 <p class="mid prog" id="state" aria-live="polite"></p></div>
+<div id="done" hidden><h2 id="done-h" tabindex="-1">Your badge is complete!</h2><label class="find"><span>Name for the certificate</span><input id="who" type="text" maxlength="40" autocomplete="name"></label><button class="btn" id="print" type="button">Print my certificate</button><p class="note">To save it, choose “Save as PDF” when the print window opens.</p></div>
 <fieldset class="days"><legend>How many days?</legend><div>{opts}</div></fieldset>
 <div id="ticks" class="ticks" role="group" aria-label="Your days"></div></div>
-<div id="done" hidden><h2 id="done-h" tabindex="-1">Your badge is complete!</h2><p>Well done. Type your name, then print your certificate.</p><label class="find"><span>Name for the certificate</span><input id="who" type="text" maxlength="40" autocomplete="name"></label>
-<div class="btns"><button class="btn" id="print" type="button">Print my certificate</button></div><p class="note">To save it instead, choose “Save as PDF” when the print window opens.</p>
-<div id="cert"><p class="c-top">Tazkiyah Village</p><h3>Certificate</h3><div id="c-badge"></div><p>This certifies that</p><p class="c-who" id="c-who"></p><p>reflected <b id="c-name"></b> for <b id="c-days"></b></p><p class="c-say" id="c-say"></p><p class="c-foot"><span>Completed <b id="c-date"></b></span><span class="c-sign">Mentor’s signature</span></p></div></div>
+<div id="cert-box" hidden><div id="cert"><p class="c-top">Tazkiyah Village</p><h3>Certificate</h3><div id="c-badge"></div><p>This certifies that</p><p class="c-who" id="c-who"></p><p>reflected <b id="c-name"></b> for <b id="c-days"></b></p><p class="c-say" id="c-say"></p><p class="c-foot"><span>Completed <b id="c-date"></b></span></p></div></div>
 <div id="info" class="mid" hidden><h2 id="m-tr"></h2><p class="en" id="m-en"></p><p id="m-how"></p><p><a id="m-more" href="/inspiration">Ideas for reflecting this Name</a></p></div>
 <p class="mid"><button class="linkish" id="restart" type="button" hidden>Clear these ticks and start again</button></p>
 <section class="all open" id="choose"><h2>Choose your badge</h2><p class="sub">Your ticks are remembered on this phone or computer only. You can work on more than one badge.</p>{allnames()}</section></div></section>''', ["common.js", "names.js", "mybadge.js"], bg="lake")
@@ -198,7 +197,7 @@ def angel(entries, path="/angel"):
         d = datetime.date.fromisoformat(a["week"]); img = f'<img src="/photos/{e(a["photo"])}" alt="{e(a["name"])} holding their gift: {e(a["gift"])}" width="800" height="800"{"" if big else " loading=lazy"}>' if a.get("photo") else ""
         return f'{img}<h2>{e(a["name"])}</h2><p class="for">Gift of the week: {e(a["gift"])}</p>{f"<blockquote>“{e(a["words"])}”</blockquote>" if a.get("words") else ""}<time datetime="{a["week"]}">Week of {d.day} {d:%B %Y}</time>'
     es = sorted(entries, key=lambda a: a["week"], reverse=True)
-    body = f'<article class="angel">{one(es[0], True)}</article>' if es else f'''<div class="empty"><div class="giftpic">{icon("gift", 130)}</div><h2>Our first Angel of the Week is coming soon</h2><p>Their photo, holding their gift for the week, will be shown here.</p></div>'''
+    body = f'<article class="angel">{one(es[0], True)}</article>' if es else f'''<div class="empty"><div class="giftpic">{icon("gift", 84)}</div><h2>Our first Angel of the Week is coming soon</h2><p>Their photo, holding their gift for the week, will be shown here.</p></div>'''
     if len(es) > 1: body += '</div></section><section class="sec tint"><div class="wrap"><h2 class="mid">Angels of past weeks</h2><ul class="wall past">' + "".join(f"<li>{one(a, False)}</li>" for a in es[1:]) + "</ul>"
     page(path, "Angel of the Week · Tazkiyah Village", "Each week Tazkiyah Village celebrates one person, with a photo of them and their gift for the week.",
       head("Angel of the Week", "Each week we celebrate one person in the village with a gift.") + f'<section class="sec"><div class="wrap">{body}</div></section>', bg="garden")
@@ -209,11 +208,11 @@ def achievers(entries, path="/achievers"):
         n = BY[a["badge"]]; d = datetime.date.fromisoformat(a["date"])
         ph = f'<img src="/photos/{e(a["photo"])}" alt="{e(a["name"])} with the {e(n["tr"])} badge" loading="lazy" width="600" height="600">' if a.get("photo") else ""
         li += f'<li>{ph}<div class="abadge{" on" if ph else ""}">{badge(n)}</div><h2>{e(a["name"])}</h2><p class="for">earned {e(n["tr"])}, {e(n["en"])}</p>{f"<blockquote>“{e(a["words"])}”</blockquote>" if a.get("words") else ""}<time datetime="{a["date"]}">{d.day} {d:%B %Y}</time></li>'
-    wall = f'<ul class="wall">{li}</ul>' if li else f'''<div class="empty"><svg class="star" viewBox="0 0 260 260" aria-hidden="true"><use href="#so" fill="#efe6f7"/><use href="#si" fill="#fff" stroke="#6b2c91" stroke-width="2.500" stroke-dasharray="7 7"/><text x="130" y="142" class="st" font-size="30" fill="#5a2487" style="fill:#5a2487">Your name</text></svg>
-<h2>The first badge here could be yours</h2><p>When someone in the village finishes their 30 days, we celebrate it on this page.</p><a class="btn" href="/badges">Choose your badge</a></div>'''
+    wall = f'<ul class="wall">{li}</ul>' if li else f'''<div class="empty"><svg class="star" viewBox="0 0 260 260" aria-hidden="true"><use href="#so" fill="#d3e8d8"/><use href="#si" fill="#fff" stroke="#6b2c91" stroke-width="2.500" stroke-dasharray="7 7"/><text x="130" y="142" class="st" font-size="30" fill="#5a2487" style="fill:#5a2487">Your name</text></svg>
+<h2>The first badge here could be yours</h2><p>When someone in the village finishes their challenge, we celebrate it on this page.</p><a class="btn" href="/badges">Choose your badge</a></div>'''
     page(path, "Achievers · Tazkiyah Village", "Celebrating the people of Tazkiyah Village as they earn the badges of the Names of Allah.",
       head("Our achievers", "Celebrating everyone who has earned a badge of the Names of Allah.") + f'''<section class="sec"><div class="wrap">{wall}</div></section>
-<section class="sec tint"><div class="wrap narrow"><h2>How to get on this page</h2><ol class="plain"><li>Finish your 30 days and tick every circle on the poster.</li><li>Show the poster to your group mentor, who checks and signs it.</li><li>Tell your mentor if you are happy for us to share it. We only post your first name, and a photo only if you give us one.</li></ol></div></section>''', bg="summit")
+<section class="sec tint"><div class="wrap narrow"><h2>How to get on this page</h2><ol class="plain"><li>Finish your 3, 7, 14, 21 or 30-day <a href="/challenge">challenge</a>.</li><li>Print off the certificate and take a photo of you holding it or pointing to it.</li><li>Share it on Tazkiyah Village so that it can be posted onto this page.</li></ol></div></section>''', bg="summit")
 
 def write():
     OUT.mkdir(exist_ok=True)   # empty the folder but keep it, so a running preview does not block the build

@@ -25,7 +25,7 @@
     var box = $("ticks"), want = r ? r.d : 0;
     if (box.children.length !== want) { box.innerHTML = ""; for (var i = 1; i <= want; i++) { var t = el("button"); t.type = "button"; t.dataset.d = i; box.appendChild(t); } }
     [].forEach.call(box.children, function (t) { var on = r.t.indexOf(+t.dataset.d) >= 0; t.setAttribute("aria-pressed", on); t.setAttribute("aria-label", "Day " + t.dataset.d); t.textContent = on ? "✓" : t.dataset.d; });
-    $("done").hidden = !full; $("restart").hidden = !n;
+    $("done").hidden = $("cert-box").hidden = !full; $("state").hidden = full; $("restart").hidden = !n;
     if (full) { $("c-days").textContent = d + " days"; $("c-date").textContent = r.f; $("c-who").textContent = S.who; }
     document.querySelectorAll("#choose button").forEach(function (x) {
       var b = N[+x.dataset.i], q = S.b[b.id], k = got(q), m = x.querySelector("em"); if (m) m.remove();
@@ -34,8 +34,8 @@
     });
   }
   function finish(r) { if (r.d && got(r) === r.d) { if (!r.f) { r.f = today(); earned(cur.id); TV.celebrate(); } } else r.f = ""; }
-  function reveal() {   // once the badge has finished filling, bring the certificate section into view
-    var c = cur; setTimeout(function () { if (c !== cur || $("done").hidden) return; $("done").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); $("done-h").focus({ preventScroll: true }); }, 1500);
+  function reveal() {   // once the badge has finished filling, bring the badge and the certificate button into view
+    var c = cur; setTimeout(function () { if (c !== cur || $("done").hidden) return; $("work").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); $("done-h").focus({ preventScroll: true }); }, 1500);
   }
   function choose(b, move) {
     cur = b; S.last = b.id; if (!S.b[b.id] && S.days) S.b[b.id] = { d: S.days, t: [], f: "" };

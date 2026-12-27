@@ -6,7 +6,7 @@ window.TV = (function () {
     var L = b.ar.replace(/[\u064b-\u065f\u0670\u06e1]/g, "").length, T = b.tr.length;
     var a = L <= 7 ? 44 : L <= 9 ? 38 : L <= 12 ? 31 : L <= 16 ? 25 : 19, t = T <= 11 ? 18 : T <= 15 ? 15 : T <= 20 ? 12.5 : 10.5;
     return '<svg class="star" viewBox="0 0 260 260" aria-hidden="true"><radialGradient id="' + id + '" cx="45%" cy="35%"><stop offset="0" stop-color="' + b.c[0] + '"/><stop offset="1" stop-color="' + b.c[1] + '"/></radialGradient>' +
-      '<use href="#so" fill="' + (blank ? "#d9cde4" : "url(#gold)") + '"/><use href="#si" fill="' + (blank ? "#fff" : "url(#" + id + ")") + '"/><use href="#si" fill="url(#girih)"/><circle cx="130" cy="130" r="76" fill="none" stroke="url(#gold)" stroke-width="2.5"/><circle cx="130" cy="130" r="70" fill="' + (blank ? "#f6f0fb" : "rgba(0,0,0,.25)") + '"/>' +
+      '<use href="#so" fill="' + (blank ? "#bcd6c3" : "url(#gold)") + '"/><use href="#si" fill="' + (blank ? "#fff" : "url(#" + id + ")") + '"/><use href="#si" fill="url(#girih)"/><circle cx="130" cy="130" r="76" fill="none" stroke="url(#gold)" stroke-width="2.5"/><circle cx="130" cy="130" r="70" fill="' + (blank ? "#f0f9f1" : "rgba(0,0,0,.25)") + '"/>' +
       '<text x="130" y="129" class="sa" font-size="' + a + '" fill="url(#gold)">' + esc(b.ar) + '</text><text x="130" y="178" class="st" font-size="' + t + '">' + esc(b.tr) + "</text></svg>";
   }
   function celebrate() {
