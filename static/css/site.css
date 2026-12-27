@@ -5,7 +5,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 20px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.125rem/1.6 var(--serif); overflow-wrap: break-word; }
+body { margin: 0; background: #ecdff8; color: var(--ink); font: 400 1.125rem/1.6 var(--serif); overflow-wrap: break-word; }
 h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
 h1, h2, h3 { color: var(--forest); font-weight: 700; line-height: 1.15; text-wrap: balance; }
 h2 { font-size: clamp(1.75rem, 1.4rem + 1.7vw, 2.6rem); letter-spacing: -.01em; }
@@ -33,11 +33,11 @@ a { color: var(--purple); text-underline-offset: 3px; } img, svg { max-width: 10
 
 /* each page's own scenery: stays still behind the page, under a light green veil that is thinner towards the edges */
 .bg, .bg img { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; } .bg img { object-fit: cover; object-position: 50% 100%; }
-.bg::after { content: ""; position: fixed; inset: 0; height: 100lvh; z-index: -1; background: linear-gradient(rgba(226,245,229,.62), rgba(226,245,229,.74)); }
-@media (min-width: 48rem) { .bg::after { background: radial-gradient(60% 90% at 50% 45%, rgba(226,245,229,.82) 45%, rgba(226,245,229,.2)); } }
+.bg::after { content: ""; position: fixed; inset: 0; height: 100lvh; z-index: -1; background: linear-gradient(rgba(236,223,248,.5), rgba(236,223,248,.62)); }
+@media (min-width: 48rem) { .bg::after { background: radial-gradient(60% 90% at 50% 45%, rgba(236,223,248,.74) 45%, rgba(236,223,248,.12)); } }
 
 /* reading panels, so words stay clear over the scenery */
-.rest, .stage .wrap, .insp .all, .mine .all, #work, #info, #done, #list, .empty, .angel, .wall li, .bg ~ main .tools { background: rgba(240,249,241,.9); border-radius: 10px; }
+.rest, .stage .wrap, .insp .all, .mine .all, #work, #info, #done, #list, .empty, .angel, .wall li, .bg ~ main .tools { background: rgba(228,244,231,.94); border-radius: 10px; }
 .rest, #info, #done, #list, .empty, .angel { padding: 16px; } .wall li { padding: 14px 14px 20px; } .rest { margin: 10px -8px 0; } #work { background: var(--page); padding: 0 12px 14px; margin: 0 -8px; } .insp .all, .mine .all { margin-inline: -8px; padding: 0 14px 14px; }
 .stage .wrap { width: auto; margin-inline: 10px; padding: 18px 14px 26px; } .bg ~ main .tools { width: auto; margin-inline: 10px; padding: 14px; } .sub, .note { color: var(--ink); }
 body:not(.home) .brand { background: rgba(255,255,255,.72); border-radius: 0 0 10px 0; }
@@ -108,7 +108,7 @@ body:not(.home) .brand { background: rgba(255,255,255,.72); border-radius: 0 0 1
 .root { margin-top: 40px; padding: 22px 18px; border-radius: 8px; background: var(--forest); color: #fff; text-align: left; } #card .root h3 { margin-top: 0; color: #fff; font-size: 1.45rem; } #card .root h3 + * { margin-top: 10px; } #card .root #root-b h3 { margin-top: 26px; } .root .rt, .root .q-ar { font-family: Amiri, serif; color: #f4d58d; } .root .q-ar { display: block; font-size: 1.5rem; line-height: 2; text-align: right; } .root .hl { color: #fff; font-weight: 700; }
 .themes { display: grid; gap: 14px; margin-top: 14px; } .themes b, .form b { color: #f4d58d; } .pill { position: relative; min-height: 32px; margin: 2px 3px; padding: 2px 11px; border: 1.5px solid #f4d58d; border-radius: 16px; background: none; color: #f4d58d; font: 600 1rem/1.2 var(--serif); cursor: pointer; } .pill::after { content: ""; position: absolute; inset: -7px 0; } .pill[aria-expanded=true] { background: #f4d58d; color: var(--forest); } .pan { margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: rgba(0,0,0,.28); }
 .cp { min-height: 44px; margin: 10px 0 12px; padding: 6px 16px; border: 1.5px solid #fff; border-radius: 8px; background: none; color: #fff; font: 600 1rem/1.2 var(--serif); cursor: pointer; } .form { border-top: 1px solid rgba(244,213,141,.4); margin-top: 12px; } .form summary { cursor: pointer; padding: 12px 0; min-height: 48px; } .cnt { margin-left: 8px; white-space: nowrap; } .life, .form small { display: block; font-size: 1rem; margin-top: 4px; } .form small, .src { color: #d6eadd; } .one { border-top: 1px solid rgba(255,255,255,.2); } .one > summary { list-style: none; } .one > summary b { margin-right: 10px; } .src { font-size: 1rem; margin-top: 18px; }
-.browse { margin: 14px -8px 0; padding: 18px 16px; border-radius: 10px; background: rgba(240,249,241,.9); text-align: center; } .browse > p { margin: 8px auto 18px; max-width: 34em; } .browse .btn { width: 100%; max-width: 340px; } .insp .browse .all { margin: 22px 0 0; padding: 0; background: none; text-align: left; } .ov { margin-top: 16px; }
+.browse { margin: 14px -8px 0; padding: 18px 16px; border-radius: 10px; background: rgba(228,244,231,.94); text-align: center; } .browse > p { margin: 8px auto 18px; max-width: 34em; } .browse .btn { width: 100%; max-width: 340px; } .insp .browse .all { margin: 22px 0 0; padding: 0; background: none; text-align: left; } .ov { margin-top: 16px; }
 #list h2 { margin: 26px 0 6px; } #list h2:focus { outline: 0; } #list-0 { margin-top: 18px; } #list-ul { margin-top: 18px; } #list-ul li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid #c3dcc9; } #list-ul a { flex: 1; display: flex; align-items: center; gap: 14px; text-decoration: none; } #list-ul .star { width: 64px; flex: none; } #list-ul small { display: block; font-size: 1rem; color: var(--ink); } .conf { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
 
 /* my badge: the coloured badge is uncovered from the bottom up as days are ticked */

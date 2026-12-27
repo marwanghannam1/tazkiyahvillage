@@ -122,7 +122,7 @@ def home():
 
 <section class="sec tint"><div class="wrap two flip"><div class="big">{badge(ex)}</div><div><h2>What does a badge mean?</h2>
 <p class="lead">Take this one. {e(ex["tr"])} is {e(ex["en"])}: Allah covers our faults.</p>
-<p>To earn it, you spend 30 days covering the faults of others. No backbiting, not even a hint.</p>
+<p>To earn it, you choose 3, 7, 14, 21 or 30 days and spend them covering the faults of others. No backbiting, not even a hint.</p>
 <p class="say">“{e(ex["say"])}”</p><p>By the end, the badge is a reminder of something that has truly changed in you.</p>
 <p><a class="more" href="/inspiration#{ex["id"]}">Read more about {e(ex["tr"])}</a></p></div></div></section>
 
@@ -145,7 +145,7 @@ def badges():
             inner += f'<div class="grp">{f"<h3>{e(g)}</h3>" if len(groups) > 1 else ""}<ul class="bgrid">{li}</ul></div>'
         secs += f'<section class="stage" id="{k}"><div class="wrap"><h2>{t}</h2><p class="sub">{d}</p>{inner}</div></section>'
     page("/badges", "All the badges · Tazkiyah Village", f"All {len(N)} badges of the Names of Allah. Tap a badge to read about the Name, print its poster and mark it as earned.",
-      head("The badges", "Practise one badge for 30 days to earn it. Tap any badge to read about that Name of Allah.") +
+      head("The badges", "Practise a badge for 3, 7, 14, 21 or 30 days: you choose. Tap any badge to read about that Name.") +
       f'''<div class="tools wrap"><p class="prog" aria-live="polite"><b id="n">0</b> of {len(N)} earned<span class="bar"><i id="bar"></i></span></p>
 <p class="note">Your earned badges are remembered on this phone or computer only.</p>
 <label class="find"><span>Find a badge</span><input id="q" type="search" placeholder="Try patience, Al-Karim or tongue" autocomplete="off"></label>
@@ -169,12 +169,12 @@ def inspiration():
 <a class="btn mine-go" id="fill" href="/challenge">Make this my challenge</a>
 <div class="rest"><figure class="ayah" id="ayah"><p id="ayah-ar" lang="ar" dir="rtl"></p><blockquote id="ayah-en"></blockquote><figcaption id="ayah-r"></figcaption></figure>
 <section id="ways-box"><h3 id="ways-h"></h3><ol class="ways" id="ways"></ol></section>
-<section id="sheets"><h3>What to do, as written in the sheets</h3><p class="lead">These sheets are completed by those taking the <a href="{PROG}" target="_blank" rel="noopener">full programme</a>. There, each sheet is practised for <b>30 days</b>, not just for one day, so that the quality becomes part of who you are.</p><div id="tasks"></div></section>
+<section id="sheets"><h3>What to do, as written in the sheets</h3><p class="lead">These sheets are completed by those taking the <a href="{PROG}" target="_blank" rel="noopener">full programme</a>. Choose how long to practise each one: <b>3, 7, 14, 21 or 30 days</b>, not just one day, so that the quality becomes part of who you are.</p><div id="tasks"></div></section>
 <div class="btns"><a class="btn" id="print" href="#" target="_blank" rel="noopener">Print the badge poster (PDF)</a><button class="btn light" id="share" type="button">Copy a link to this Name</button></div>
 <section class="root" id="root" hidden><h3 id="root-h"></h3><div id="root-b"></div></section></div></article>
 <section class="browse"><h2>Browse all {len(N)} Names, by stage</h2><p>See every Name in the order of the tazkiyah journey, from the 3 simple steps to the body, mind, heart and nafs. Tap a Name to open it.</p>
 <button class="btn" id="names-b" type="button" aria-expanded="false" aria-controls="names">Show all the Names</button><div class="all" id="names" hidden>{allnames()}</div></section>
-<p class="mid ov"><a class="btn light" href="{FURL}/overview" rel="noopener">Full Immersion Overview</a></p></div>
+</div>
 <section id="list" hidden><button class="btn light back" type="button">Back to Inspiration</button><h2 id="list-h" tabindex="-1">Names you have reflected</h2><p><b id="list-n">0</b> of {len(N)} Names reflected for a day. Your ticks are remembered on this phone or computer only.</p>
 <p id="list-0" hidden>You haven't ticked any Names yet. Go back and tick the box above a Name once you have reflected it for a day.</p><ul id="list-ul"></ul></section></div></section>''', ["common.js", "names.js", "sheets.js", "inspiration.js"], bg="clouds")
 
