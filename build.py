@@ -80,9 +80,9 @@ def page(path, title, desc, body, scripts=(), cls=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Kaushan+Script&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap">
 <link rel="stylesheet" href="/css/site.css?v={VER['css/site.css']}"></head>
 <body class="{cls}"><a class="skip" href="#main">Skip to content</a>{DEFS}
-<header class="top"><a class="brand" href="/">{DOME}<span>My Tazkiyah Village</span></a><nav class="nav" aria-label="Main">{nav}</nav></header>
+<header class="top"><a class="brand" href="/">{DOME}<span>Tazkiyah Village</span></a><nav class="nav" aria-label="Main">{nav}</nav></header>
 <main id="main">{body}</main>
-<footer class="foot"><div class="wrap"><p class="script">My Tazkiyah Village</p>
+<footer class="foot"><div class="wrap"><p class="script">Tazkiyah Village</p>
 <p><a href="{WHATSAPP}" rel="noopener">WhatsApp community</a><a href="{FURL}" rel="noopener">The 40 Day Immersion at friendofallah.com</a>{soc}</p></div></footer>
 {"".join(f'<script src="/js/{x}?v={VER["js/" + x]}" defer></script>' for x in scripts)}</body></html>'''
     (OUT / ("index.html" if path == "/" else path[1:] + ".html")).write_text(s, encoding="utf8", newline="\n")
@@ -104,7 +104,7 @@ def home():
              ("Collect your badge", 'Mark it as earned on the <a href="/badges">badges page</a>, then choose your next one.')]
     start = [n for n in N if n["s"] == "steps"]
     body = f'''<section class="hero">{pic("A purple prayer mat, prayer beads and a book on a rock above a green river valley at sunrise")}
-<div class="lock"><div class="rule">{DOME}</div><p class="who">My Tazkiyah Village</p>
+<div class="lock"><div class="rule">{DOME}</div><p class="who">Tazkiyah Village</p>
 <h1><span class="script">Collect the Badges</span><svg class="swash" viewBox="0 0 600 50" aria-hidden="true" preserveAspectRatio="none"><path d="M8 46C120 8 420-8 594 34 420 6 130 18 8 46z"/></svg><span class="of">of the</span> <span class="names">Names of Allah</span></h1>{ORN}
 <p class="tag">One small act a day for 30 days, until a Name of Allah is reflected in your life</p>
 <div class="btns"><a class="btn" href="/badges">See all the badges</a><a class="btn light" href="/inspiration">Get inspired today</a></div></div>
@@ -112,7 +112,7 @@ def home():
 
 <section class="sec"><div class="wrap two"><div><h2>What is the village?</h2>
 <p class="lead">Tazkiyah means purifying the self. It is hard to do alone, so we do it together.</p>
-<p>My Tazkiyah Village is a community that meets every week to work on the heart and character, and to support one another in between.</p>
+<p>Tazkiyah Village is a community that meets every week to work on the heart and character, and to support one another in between.</p>
 <p>We do it through the Names of Allah. Allah is the Most Merciful, the Generous, the Patient. Each badge stands for one of His Names, and for one simple way to reflect it in how you speak, think and treat people.</p></div>
 <figure class="ayah"><p lang="ar" dir="rtl">وَلِلَّهِ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ فَٱدْعُوهُ بِهَا</p><blockquote>And to Allah belong the best names, so invoke Him by them.</blockquote><figcaption>Surah Al-A'raf 7:180</figcaption></figure></div></section>
 
@@ -136,7 +136,7 @@ def home():
 <p class="plaque">Sisters only</p>
 <p class="mid">Dates can change, so check the WhatsApp community before you set off.</p>
 <div class="btns"><a class="btn" href="{WHATSAPP}" rel="noopener">Join the WhatsApp community</a></div></div></section>'''
-    page("/", "My Tazkiyah Village: collect the badges of the Names of Allah", "A community that helps you reflect the Names of Allah in your life. Practise one small act for 30 days, earn its badge, then choose the next.", body, cls="home")
+    page("/", "Tazkiyah Village: collect the badges of the Names of Allah", "A community that helps you reflect the Names of Allah in your life. Practise one small act for 30 days, earn its badge, then choose the next.", body, cls="home")
 
 def badges():
     chips = "".join(f'<a href="#{k}">{t}</a>' for k, t, _ in STAGES); secs = ""
@@ -146,7 +146,7 @@ def badges():
             li = "".join(f'<li data-id="{n["id"]}" data-q="{e((n["tr"] + " " + n["en"] + " " + n["say"]).lower())}"><a class="open" href="/inspiration#{n["id"]}" aria-label="{e(n["tr"])}, {e(n["en"])}: open this Name">{badge(n)}<b>{e(n["en"])}</b><small>{e(n["say"])}</small></a><button class="earn" type="button" aria-pressed="false">I\'ve earned this</button><a class="print" href="{n["p"]}" target="_blank" rel="noopener" aria-label="Print the {e(n["tr"])} poster (PDF)">Print poster</a></li>' for n in N if n["s"] == k and n["g"] == g)
             inner += f'<div class="grp">{f"<h3>{e(g)}</h3>" if len(groups) > 1 else ""}<ul class="bgrid">{li}</ul></div>'
         secs += f'<section class="stage" id="{k}"><div class="wrap"><h2>{t}</h2><p class="sub">{d}</p>{inner}</div></section>'
-    page("/badges", "All the badges · My Tazkiyah Village", f"All {len(N)} badges of the Names of Allah. Tap a badge to read about the Name, print its poster and mark it as earned.",
+    page("/badges", "All the badges · Tazkiyah Village", f"All {len(N)} badges of the Names of Allah. Tap a badge to read about the Name, print its poster and mark it as earned.",
       head("The badges", "Practise one badge for 30 days to earn it. Tap any badge to read about that Name of Allah.") +
       f'''<div class="tools wrap"><p class="prog" aria-live="polite"><b id="n">0</b> of {len(N)} earned<span class="bar"><i id="bar"></i></span></p>
 <p class="note">Your earned badges are remembered on this phone or computer only.</p>
@@ -155,7 +155,7 @@ def badges():
 
 def inspiration():
     allb = "".join(f'<h3>{t}</h3><p>' + "".join(f'<button type="button" data-i="{i}">{e(n["tr"])}<small>{e(n["en"])}</small></button>' for i, n in enumerate(N) if n["s"] == k) + "</p>" for k, t, _ in STAGES)
-    page("/inspiration", "Inspiration: a Name of Allah for today · My Tazkiyah Village", "A Name of Allah to live with today, with an ayah or hadith and five simple ways to reflect it.",
+    page("/inspiration", "Inspiration: a Name of Allah for today · Tazkiyah Village", "A Name of Allah to live with today, with an ayah or hadith and five simple ways to reflect it.",
       head("Inspiration", "One Name of Allah to live with today.") + f'''<section class="insp"><div class="wrap narrow"><article id="card" aria-live="polite"><noscript>Please turn on JavaScript to see today's Name.</noscript></article>
 <details class="all"><summary>Choose from all {len(N)} badges</summary>{allb}</details></div></section>''', ["names.js", "inspiration.js"])
 
@@ -167,7 +167,7 @@ def achievers(entries, path="/achievers"):
         li += f'<li>{ph}<div class="abadge{" on" if ph else ""}">{badge(n)}</div><h2>{e(a["name"])}</h2><p class="for">earned {e(n["tr"])}, {e(n["en"])}</p>{f"<blockquote>“{e(a["words"])}”</blockquote>" if a.get("words") else ""}<time datetime="{a["date"]}">{d.day} {d:%B %Y}</time></li>'
     wall = f'<ul class="wall">{li}</ul>' if li else f'''<div class="empty"><svg class="star" viewBox="0 0 260 260" aria-hidden="true"><use href="#so" fill="#efe6f7"/><use href="#si" fill="#fff" stroke="#6b2c91" stroke-width="2.500" stroke-dasharray="7 7"/><text x="130" y="142" class="st" font-size="30" fill="#5a2487" style="fill:#5a2487">Your name</text></svg>
 <h2>The first badge here could be yours</h2><p>When someone in the village finishes their 30 days, we celebrate it on this page.</p><a class="btn" href="/badges">Choose your badge</a></div>'''
-    page(path, "Achievers · My Tazkiyah Village", "Celebrating the people of My Tazkiyah Village as they earn the badges of the Names of Allah.",
+    page(path, "Achievers · Tazkiyah Village", "Celebrating the people of Tazkiyah Village as they earn the badges of the Names of Allah.",
       head("Our achievers", "Celebrating everyone who has earned a badge of the Names of Allah.") + f'''<section class="sec"><div class="wrap">{wall}</div></section>
 <section class="sec tint"><div class="wrap narrow"><h2>How to get on this page</h2><ol class="plain"><li>Finish your 30 days and tick every circle on the poster.</li><li>Show the poster to your group mentor, who checks and signs it.</li><li>Tell your mentor if you are happy for us to share it. We only post your first name, and a photo only if you give us one.</li></ol></div></section>''')
 
@@ -182,7 +182,7 @@ def write():
     (OUT / "js/names.js").write_text("window.NAMES=" + json.dumps(slim, ensure_ascii=False, separators=(",", ":")), encoding="utf8", newline="\n")
     for f in ["css/site.css", *("js/" + p.name for p in (OUT / "js").iterdir())]: VER[f] = hashlib.md5((OUT / f).read_bytes()).hexdigest()[:8]
     home(); badges(); inspiration(); achievers(json.loads((R / "achievers.json").read_text(encoding="utf8")))
-    page("/404", "Page not found · My Tazkiyah Village", "This page does not exist.", head("Page not found", "That address isn't on this website.") + '<section class="sec"><div class="wrap btns"><a class="btn" href="/">Go to the home page</a><a class="btn light" href="/badges">See all the badges</a></div></section>')
+    page("/404", "Page not found · Tazkiyah Village", "This page does not exist.", head("Page not found", "That address isn't on this website.") + '<section class="sec"><div class="wrap btns"><a class="btn" href="/">Go to the home page</a><a class="btn light" href="/badges">See all the badges</a></div></section>')
     (OUT / "CNAME").write_text("tazkiyahvillage.com"); (OUT / ".nojekyll").write_text("")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{'' if h == '/' else h}</loc></url>" for h, _, _ in NAV) + "</urlset>")
