@@ -7,7 +7,8 @@ To add someone to the Achievers page: add an entry to achievers.json, photo (opt
 import json, re, math, random, shutil, hashlib, html, datetime, pathlib
 R = pathlib.Path(__file__).parent; FOA = R.parent / "friendofallah-site"; OUT = R / "docs"
 SITE = "https://tazkiyahvillage.com"; FURL = "https://friendofallah.com"
-WHATSAPP = "https://chat.whatsapp.com/KP9KJjJTYYQGTF67vCUouw"   # the public community link already on friendofallah.com
+JOIN = (FURL, "Visit friendofallah.com")                         # the "Come and join us" button; for now the main site, a group link later
+SESSION = {}   # empty = hidden. To show it: {"day": "Every Monday", "time": "6:30pm", "place": "Masjid name", "postcode": "B00 0AA", "who": "Sisters only"}
 SOCIAL = {"Instagram": "", "Facebook": ""}                       # paste the page addresses here; links appear in the footer
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -83,7 +84,7 @@ def page(path, title, desc, body, scripts=(), cls=""):
 <header class="top"><a class="brand" href="/">{DOME}<span>Tazkiyah Village</span></a><nav class="nav" aria-label="Main">{nav}</nav></header>
 <main id="main">{body}</main>
 <footer class="foot"><div class="wrap"><p class="script">Tazkiyah Village</p>
-<p><a href="{WHATSAPP}" rel="noopener">WhatsApp community</a><a href="{FURL}" rel="noopener">The 40 Day Immersion at friendofallah.com</a>{soc}</p></div></footer>
+<p><a href="{FURL}" rel="noopener">The 40 Day Immersion at friendofallah.com</a>{soc}</p></div></footer>
 {"".join(f'<script src="/js/{x}?v={VER["js/" + x]}" defer></script>' for x in scripts)}</body></html>'''
     (OUT / ("index.html" if path == "/" else path[1:] + ".html")).write_text(s, encoding="utf8", newline="\n")
 
@@ -103,6 +104,9 @@ def home():
              ("Show your mentor", "Bring the finished poster to your group mentor, who checks it with you and signs it."),
              ("Collect your badge", 'Mark it as earned on the <a href="/badges">badges page</a>, then choose your next one.')]
     start = [n for n in N if n["s"] == "steps"]
+    x = SESSION
+    when = (f'<ul class="bands"><li class="band">{icon("cal", 34)}<b>{e(x["day"])}</b></li><li class="band">{icon("clock", 34)}<b>{e(x["time"])}</b></li><li class="band">{icon("pin", 34)}<b>{e(x["place"])}<br>{e(x["postcode"])}</b></li></ul><p class="plaque">{e(x["who"])}</p>'
+            if x else '<p class="mid">Find out more about the community, and start your first badge, at friendofallah.com.</p>')
     body = f'''<section class="hero">{pic("A purple prayer mat, prayer beads and a book on a rock above a green river valley at sunrise")}
 <div class="lock"><div class="rule">{DOME}</div><p class="who">Tazkiyah Village</p>
 <h1><span class="names">Names of Allah</span> <span class="script">Badges</span><svg class="swash" viewBox="0 0 600 50" aria-hidden="true" preserveAspectRatio="none"><path d="M8 46C120 8 420-8 594 34 420 6 130 18 8 46z"/></svg></h1><p class="all-of">Collect them all!</p>{ORN}
@@ -112,7 +116,7 @@ def home():
 
 <section class="sec"><div class="wrap two"><div><h2>What is the village?</h2>
 <p class="lead">Tazkiyah means purifying the self. It is hard to do alone, so we do it together.</p>
-<p>Tazkiyah Village is a community that meets every week to work on the heart and character, and to support one another in between.</p>
+<p>Tazkiyah Village is a community that comes together to work on the heart and character, and to support one another in between.</p>
 <p>We do it through the Names of Allah. Allah is the Most Merciful, the Generous, the Patient. Each badge stands for one of His Names, and for one simple way to reflect it in how you speak, think and treat people.</p></div>
 <figure class="ayah"><p lang="ar" dir="rtl">وَلِلَّهِ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ فَٱدْعُوهُ بِهَا</p><blockquote>And to Allah belong the best names, so invoke Him by them.</blockquote><figcaption>Surah Al-A'raf 7:180</figcaption></figure></div></section>
 
@@ -132,10 +136,8 @@ def home():
 <ul class="bgrid five">{"".join(f'<li><a class="open" href="/inspiration#{n["id"]}">{badge(n)}<b>{e(n["en"])}</b><small>{e(n["say"])}</small></a></li>' for n in start)}</ul></div></section>
 
 <section class="meet"><div class="wrap"><h2 class="script">Come and join us</h2>
-<ul class="bands"><li class="band">{icon("cal", 34)}<b>Every Monday</b></li><li class="band">{icon("clock", 34)}<b>6:30pm</b></li><li class="band">{icon("pin", 34)}<b>SIEA Highlands Masjid<br>B90 4LE</b></li></ul>
-<p class="plaque">Sisters only</p>
-<p class="mid">Dates can change, so check the WhatsApp community before you set off.</p>
-<div class="btns"><a class="btn" href="{WHATSAPP}" rel="noopener">Join the WhatsApp community</a></div></div></section>'''
+{when}
+<div class="btns"><a class="btn" href="{JOIN[0]}" rel="noopener">{JOIN[1]}</a></div></div></section>'''
     page("/", "Names of Allah Badges: collect them all! · Tazkiyah Village", "A community that helps you reflect the Names of Allah in your life. Practise one small act for 30 days, earn its badge, then choose the next.", body, cls="home")
 
 def badges():
