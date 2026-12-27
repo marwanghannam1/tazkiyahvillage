@@ -82,7 +82,7 @@ a { color: var(--purple); text-underline-offset: 3px; } img, svg { max-width: 10
 .refl { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; scroll-margin-top: 12px; } .tick { flex: none; width: 48px; height: 48px; border: 2px solid var(--purple); border-radius: 8px; background: #fff; color: transparent; font: 700 1.6rem/1 var(--serif); cursor: pointer; } .tick[aria-checked=true] { background: var(--purple); color: #fff; }
 .count { min-height: 48px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--lilac); color: var(--purple); font: 600 1.05rem var(--serif); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .go { width: 100%; max-width: 400px; margin: 14px auto 12px; font-size: 1.15rem; min-height: 58px; } .go[aria-disabled] { cursor: progress; }
-.big .star { width: min(70vw, 300px, max(170px, 27svh)); }
+.big .star { display: block; margin: 0 auto; width: min(70vw, 300px, max(170px, 27svh)); }
 .nar { font: 700 2rem/1.5 Amiri, serif; color: var(--purple); margin-top: 4px; } #card .nar + h2 { margin-top: 0; }
 .flipping .big { transform: scale(.95); } .flipping .say, .flipping .rest { opacity: .25; } .landed .big { animation: land .55s cubic-bezier(.2, 1.4, .4, 1); } @keyframes land { from { transform: scale(.85) rotate(-10deg); } }
 .lead { max-width: 36em; margin: 10px auto 0; } .task { text-align: left; margin-top: 18px; padding: 18px 18px 8px; border: 1px solid #cdb8e0; border-radius: 8px; background: #fff; } .task h4 { margin: 0; font-size: 1.3rem; line-height: 1.25; color: var(--forest); } .stg { font-size: 1rem; font-weight: 600; color: var(--gold); }
