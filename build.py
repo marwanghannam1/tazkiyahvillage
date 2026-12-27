@@ -1,0 +1,189 @@
+# -*- coding: utf-8 -*-
+"""tazkiyahvillage.com: run `python build.py` to write the finished website into docs/ (GitHub Pages serves docs/).
+Badge names, ayahs and "5 ways" come from the friendofallah.com copy in ../friendofallah-site, so both sites say the same.
+To add someone to the Achievers page: add an entry to achievers.json, photo (optional) in photos/, then build and push.
+  {"name": "First name", "badge": "<badge id, see docs/js/names.js>", "date": "2027-01-04", "photo": "file.webp", "words": "optional quote"}
+"""
+import json, re, math, random, shutil, hashlib, html, datetime, pathlib
+R = pathlib.Path(__file__).parent; FOA = R.parent / "friendofallah-site"; OUT = R / "docs"
+SITE = "https://tazkiyahvillage.com"; FURL = "https://friendofallah.com"
+WHATSAPP = "https://chat.whatsapp.com/KP9KJjJTYYQGTF67vCUouw"   # the public community link already on friendofallah.com
+SOCIAL = {"Instagram": "", "Facebook": ""}                       # paste the page addresses here; links appear in the footer
+e = lambda s: html.escape(str(s), quote=True)
+
+# ---------- badge data ----------
+def grab(f, n):
+    t = (FOA / f).read_text(encoding="utf8"); k = "window." + n + "="
+    return json.JSONDecoder().raw_decode(t[t.index(k) + len(k):])[0]
+B, I, WAYS = grab("badges.html", "BADGES"), grab("inspiration.html", "INSP"), grab("inspiration.html", "INSP_WAYS")
+def nopink(c):   # this site uses purple instead of pink: move pink enamel to violet
+    m = re.match(r"hsl\((\d+),(.*)", c); h = int(m[1])
+    return f"hsl({258 + round((h - 305) * 32 / 47)},{m[2]}" if 305 <= h <= 352 else c
+N = []
+for b, i in zip(B, I):
+    assert b["p"] == i["p"]
+    N.append(dict(id=i["id"], ar=b["ar"], tr=b["tr"], en=b["en"], s=b["s"], g=b["g"], c=[nopink(x) for x in b["c"]],
+                  say=(b["pos"] or b["ln"]).strip(), e=i["e"], ea=i["ea"], r=i["r"], p=FURL + b["p"], w=i["nk"]))
+BY = {n["id"]: n for n in N}
+assert len(BY) == len(N) == 148 and all(n["say"] for n in N)
+STAGES = [("steps", "The 3 simple steps", "Five Names to live with every hour and every day. A good place to start."),
+          ("body", "Body", "Purify each part of the body by reflecting a Name of Allah through it."),
+          ("mind", "Mind", "Clear the mind of harmful thoughts and fill it with the Names of Allah."),
+          ("heart", "Heart", "Build the qualities of the heart that the Names of Allah call us to."),
+          ("nafs", "Nafs", "Bring every desire of the self into the presence of the Names of Allah."),
+          ("khalwa", "In-person gathering", "Names to carry into time set aside for Allah alone."),
+          ("beyond", "Beyond the 40 days", "Generosity, purpose, love and connection, and more Names from the Qur'an and Sunnah.")]
+
+# ---------- drawing ----------
+def star(R_, r):
+    return " ".join(f"{130 + (r if i % 2 else R_) * math.cos(math.pi / 8 * i - math.pi / 2):.1f},{130 + (r if i % 2 else R_) * math.sin(math.pi / 8 * i - math.pi / 2):.1f}" for i in range(16))
+DEFS = ('<svg width="0" height="0" class="defs" aria-hidden="true"><defs>'
+  '<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#e9bf62"/><stop offset=".6" stop-color="#b9822f"/><stop offset=".85" stop-color="#f1d184"/><stop offset="1" stop-color="#9b6a24"/></linearGradient>'
+  '<pattern id="girih" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10 0L13 7L20 10L13 13L10 20L7 13L0 10L7 7Z" fill="none" stroke="rgba(244,213,141,.14)"/></pattern>'
+  f'<polygon id="so" points="{star(124, 104)}"/><polygon id="si" points="{star(114, 96)}"/></defs></svg>')
+_u = [0]
+def badge(n):
+    _u[0] += 1; u = f"e{_u[0]}"; L = len(re.sub("[\u064b-\u065f\u0670\u06e1]", "", n["ar"])); T = len(n["tr"])
+    a = 44 if L <= 7 else 38 if L <= 9 else 31 if L <= 12 else 25 if L <= 16 else 19
+    t = 18 if T <= 11 else 15 if T <= 15 else 12.5 if T <= 20 else 10.5
+    return (f'<svg class="star" viewBox="0 0 260 260" aria-hidden="true"><radialGradient id="{u}" cx="45%" cy="35%"><stop offset="0" stop-color="{n["c"][0]}"/><stop offset="1" stop-color="{n["c"][1]}"/></radialGradient>'
+      f'<use href="#so" fill="url(#gold)"/><use href="#si" fill="url(#{u})"/><use href="#si" fill="url(#girih)"/><circle cx="130" cy="130" r="76" fill="none" stroke="url(#gold)" stroke-width="2.5"/><circle cx="130" cy="130" r="70" fill="rgba(0,0,0,.25)"/>'
+      f'<text x="130" y="129" class="sa" font-size="{a}" fill="url(#gold)">{e(n["ar"])}</text><text x="130" y="178" class="st" font-size="{t}">{e(n["tr"])}</text></svg>')
+def brush(seed, w=600, h=100, rag=30):   # a paint stroke with bristle-thin ragged ends, used as a CSS mask
+    q = random.Random(seed); rows = 44; rh = h / rows; d = []; l = r = .5
+    for k in range(rows):
+        y = k * rh; edge = abs(k / (rows - 1) - .5) * 2
+        l = min(1, max(0, l + q.uniform(-.34, .34))); r = min(1, max(0, r + q.uniform(-.34, .34)))
+        x0 = l * rag + edge ** 5 * 26; x1 = w - r * rag - edge ** 5 * 34; m = y + rh / 2; bow = q.uniform(-1, 1)
+        d.append(f"M{x0:.1f} {m:.1f}L{x0 + 26:.1f} {y - .5:.1f}Q{w/2} {y - .5 + bow:.1f} {x1 - 26:.1f} {y - .5:.1f}L{x1:.1f} {m:.1f}L{x1 - 26:.1f} {y + rh + .5:.1f}Q{w/2} {y + rh + .5 + bow:.1f} {x0 + 26:.1f} {y + rh + .5:.1f}z")
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 {w} {h + 4}" preserveAspectRatio="none"><path d="{"".join(d)}"/></svg>'
+DOME = ('<svg class="dome" viewBox="0 0 120 84" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">'
+  '<path d="M64 3a7 7 0 1 0 4 11a8 8 0 0 1-4-11z" fill="currentColor" stroke="none"/><path d="M60 20v7M60 27c5 13 31 17 31 38v14M60 27c-5 13-31 17-31 38v14M10 79V62l9-9 6 6M110 79V62l-9-9-6 6"/></svg>')
+ORN = '<div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 3l6 9 11-5-5 11 9 6-9 6 5 11-11-5-6 9-6-9-11 5 5-11-9-6 9-6-5-11 11 5z"/><path d="M24 13l11 11-11 11-11-11zM16.200 16.200h15.600v15.600H16.200z"/></svg><i></i></div>'
+IC = {"home": '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', "badge": '<path d="M12 2l2.700 3.500 4.400-.6-.6 4.400L22 12l-3.500 2.700.6 4.400-4.400-.6L12 22l-2.700-3.500-4.400.6.6-4.400L2 12l3.500-2.700-.6-4.400 4.400.6z"/>',
+  "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', "people": '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M16 5a3.500 3.500 0 0 1 0 6.500M18 14c2.300.8 3.700 3 3.700 6"/>',
+  "cal": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/>', "clock": '<circle cx="12" cy="12" r="9.500"/><path d="M12 6v6l4 3"/>', "pin": '<path d="M12 22s7-7.500 7-12.500a7 7 0 0 0-14 0C5 14.500 12 22 12 22z"/><circle cx="12" cy="9.500" r="2.500"/>'}
+icon = lambda k, z=24: f'<svg viewBox="0 0 24 24" width="{z}" height="{z}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">{IC[k]}</svg>'
+
+# ---------- page shell ----------
+NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/inspiration", "Inspiration", "sun"), ("/achievers", "Achievers", "people")]
+VER = {}
+def page(path, title, desc, body, scripts=(), cls=""):
+    url = SITE + ("" if path == "/" else path); nav = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{icon(k, 22)}<span>{l}</span></a>' for h, l, k in NAV)
+    soc = "".join(f'<a href="{e(u)}" rel="noopener">{n}</a>' for n, u in SOCIAL.items() if u)
+    s = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5a2487"><link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Kaushan+Script&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap">
+<link rel="stylesheet" href="/css/site.css?v={VER['css/site.css']}"></head>
+<body class="{cls}"><a class="skip" href="#main">Skip to content</a>{DEFS}
+<header class="top"><a class="brand" href="/">{DOME}<span>My Tazkiyah Village</span></a><nav class="nav" aria-label="Main">{nav}</nav></header>
+<main id="main">{body}</main>
+<footer class="foot"><div class="wrap"><p class="script">My Tazkiyah Village</p>
+<p><a href="{WHATSAPP}" rel="noopener">WhatsApp community</a><a href="{FURL}" rel="noopener">The 40 Day Immersion at friendofallah.com</a>{soc}</p></div></footer>
+{"".join(f'<script src="/js/{x}?v={VER["js/" + x]}" defer></script>' for x in scripts)}</body></html>'''
+    (OUT / ("index.html" if path == "/" else path[1:] + ".html")).write_text(s, encoding="utf8", newline="\n")
+
+def pic(alt=""):
+    return f'<picture class="scene"><source media="(min-width: 48rem)" srcset="/img/valley-wide-1600.webp 1600w, /img/valley-wide-2400.webp 2400w" sizes="100vw"><img src="/img/valley-tall-900.webp" srcset="/img/valley-tall-600.webp 600w, /img/valley-tall-900.webp 900w" sizes="100vw" width="900" height="1350" alt="{alt}" fetchpriority="high"></picture>'
+def head(h1, p): return f'<section class="phead">{pic()}<div class="wrap"><h1>{h1}</h1><p>{p}</p></div></section>'
+
+# ---------- pages ----------
+def home():
+    f = lambda t, s=None: next(n for n in N if n["tr"] == t and (s is None or n["s"] == s))
+    row = [f("As-Samad"), f("Al-Wadud"), f("Ar-Rahman"), f("An-Nur"), f("As-Salam")]
+    ex = f("As-Sittīr"); cnt = lambda k: sum(n["s"] == k for n in N)
+    face = {"steps": f("Ar-Raqib"), "body": f("Al-Basit"), "mind": f("Al-Quddus"), "heart": f("Ash-Shakur"), "nafs": f("Al-Hakim"), "khalwa": f("Al-Qarib"), "beyond": f("Al-Jamil")}
+    steps = [("Choose one badge", "Pick a Name of Allah that speaks to something you want to change. The 3 simple steps are a good place to start."),
+             ("Print its poster", "Every badge has a poster that says exactly what to practise, with 30 circles to tick."),
+             ("Practise it for 30 days", "Do the same small act each day and tick a circle, until it becomes part of who you are."),
+             ("Show your mentor", "Bring the finished poster to your group mentor, who checks it with you and signs it."),
+             ("Collect your badge", 'Mark it as earned on the <a href="/badges">badges page</a>, then choose your next one.')]
+    start = [n for n in N if n["s"] == "steps"]
+    body = f'''<section class="hero">{pic("A purple prayer mat, prayer beads and a book on a rock above a green river valley at sunrise")}
+<div class="lock"><div class="rule">{DOME}</div><p class="who">My Tazkiyah Village</p>
+<h1><span class="script">Collect the Badges</span><svg class="swash" viewBox="0 0 600 50" aria-hidden="true" preserveAspectRatio="none"><path d="M8 46C120 8 420-8 594 34 420 6 130 18 8 46z"/></svg><span class="of">of the</span> <span class="names">Names of Allah</span></h1>{ORN}
+<p class="tag">One small act a day for 30 days, until a Name of Allah is reflected in your life</p>
+<div class="btns"><a class="btn" href="/badges">See all the badges</a><a class="btn light" href="/inspiration">Get inspired today</a></div></div>
+<div class="row" aria-hidden="true">{"".join(badge(n) for n in row)}</div></section>
+
+<section class="sec"><div class="wrap two"><div><h2>What is the village?</h2>
+<p class="lead">Tazkiyah means purifying the self. It is hard to do alone, so we do it together.</p>
+<p>My Tazkiyah Village is a community that meets every week to work on the heart and character, and to support one another in between.</p>
+<p>We do it through the Names of Allah. Allah is the Most Merciful, the Generous, the Patient. Each badge stands for one of His Names, and for one simple way to reflect it in how you speak, think and treat people.</p></div>
+<figure class="ayah"><p lang="ar" dir="rtl">وَلِلَّهِ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ فَٱدْعُوهُ بِهَا</p><blockquote>And to Allah belong the best names, so invoke Him by them.</blockquote><figcaption>Surah Al-A'raf 7:180</figcaption></figure></div></section>
+
+<section class="sec tint"><div class="wrap two flip"><div class="big">{badge(ex)}</div><div><h2>What does a badge mean?</h2>
+<p class="lead">Take this one. {e(ex["tr"])} is {e(ex["en"])}: Allah covers our faults.</p>
+<p>To earn it, you spend 30 days covering the faults of others. No backbiting, not even a hint.</p>
+<p class="say">“{e(ex["say"])}”</p><p>By the end, the badge is a reminder of something that has truly changed in you.</p>
+<p><a class="more" href="/inspiration#{ex["id"]}">Read more about {e(ex["tr"])}</a></p></div></div></section>
+
+<section class="sec"><div class="wrap"><h2 class="mid">How the village helps you collect them</h2>
+<ol class="steps">{"".join(f'<li><div class="band"><b>{a}</b></div><p>{b}</p></li>' for a, b in steps)}</ol></div></section>
+
+<section class="sec tint"><div class="wrap"><h2 class="mid">{len(N)} badges, for every part of you</h2>
+<ul class="paths">{"".join(f'<li><a href="/badges#{k}">{badge(face[k])}<span><b>{t}</b><small>{cnt(k)} badges</small></span></a></li>' for k, t, _ in STAGES)}</ul></div></section>
+
+<section class="sec"><div class="wrap"><h2 class="mid">Start with one of these</h2><p class="mid sub">Five Names to live with every hour and every day.</p>
+<ul class="bgrid five">{"".join(f'<li><a class="open" href="/inspiration#{n["id"]}">{badge(n)}<b>{e(n["en"])}</b><small>{e(n["say"])}</small></a></li>' for n in start)}</ul></div></section>
+
+<section class="meet"><div class="wrap"><h2 class="script">Come and join us</h2>
+<ul class="bands"><li class="band">{icon("cal", 34)}<b>Every Monday</b></li><li class="band">{icon("clock", 34)}<b>6:30pm</b></li><li class="band">{icon("pin", 34)}<b>SIEA Highlands Masjid<br>B90 4LE</b></li></ul>
+<p class="plaque">Sisters only</p>
+<p class="mid">Dates can change, so check the WhatsApp community before you set off.</p>
+<div class="btns"><a class="btn" href="{WHATSAPP}" rel="noopener">Join the WhatsApp community</a></div></div></section>'''
+    page("/", "My Tazkiyah Village: collect the badges of the Names of Allah", "A community that helps you reflect the Names of Allah in your life. Practise one small act for 30 days, earn its badge, then choose the next.", body, cls="home")
+
+def badges():
+    chips = "".join(f'<a href="#{k}">{t}</a>' for k, t, _ in STAGES); secs = ""
+    for k, t, d in STAGES:
+        groups = list(dict.fromkeys(n["g"] for n in N if n["s"] == k)); inner = ""
+        for g in groups:
+            li = "".join(f'<li data-id="{n["id"]}" data-q="{e((n["tr"] + " " + n["en"] + " " + n["say"]).lower())}"><a class="open" href="/inspiration#{n["id"]}" aria-label="{e(n["tr"])}, {e(n["en"])}: open this Name">{badge(n)}<b>{e(n["en"])}</b><small>{e(n["say"])}</small></a><button class="earn" type="button" aria-pressed="false">I\'ve earned this</button><a class="print" href="{n["p"]}" target="_blank" rel="noopener" aria-label="Print the {e(n["tr"])} poster (PDF)">Print poster</a></li>' for n in N if n["s"] == k and n["g"] == g)
+            inner += f'<div class="grp">{f"<h3>{e(g)}</h3>" if len(groups) > 1 else ""}<ul class="bgrid">{li}</ul></div>'
+        secs += f'<section class="stage" id="{k}"><div class="wrap"><h2>{t}</h2><p class="sub">{d}</p>{inner}</div></section>'
+    page("/badges", "All the badges · My Tazkiyah Village", f"All {len(N)} badges of the Names of Allah. Tap a badge to read about the Name, print its poster and mark it as earned.",
+      head("The badges", "Practise one badge for 30 days to earn it. Tap any badge to read about that Name of Allah.") +
+      f'''<div class="tools wrap"><p class="prog" aria-live="polite"><b id="n">0</b> of {len(N)} earned<span class="bar"><i id="bar"></i></span></p>
+<p class="note">Your earned badges are remembered on this phone or computer only.</p>
+<label class="find"><span>Find a badge</span><input id="q" type="search" placeholder="Try patience, Al-Karim or tongue" autocomplete="off"></label>
+<nav class="chips" aria-label="Badge sections">{chips}</nav><p id="none" hidden>No badge matches that. Try a shorter word, or clear the box to see them all.</p></div>{secs}''', ["badges.js"])
+
+def inspiration():
+    allb = "".join(f'<h3>{t}</h3><p>' + "".join(f'<button type="button" data-i="{i}">{e(n["tr"])}<small>{e(n["en"])}</small></button>' for i, n in enumerate(N) if n["s"] == k) + "</p>" for k, t, _ in STAGES)
+    page("/inspiration", "Inspiration: a Name of Allah for today · My Tazkiyah Village", "A Name of Allah to live with today, with an ayah or hadith and five simple ways to reflect it.",
+      head("Inspiration", "One Name of Allah to live with today.") + f'''<section class="insp"><div class="wrap narrow"><article id="card" aria-live="polite"><noscript>Please turn on JavaScript to see today's Name.</noscript></article>
+<details class="all"><summary>Choose from all {len(N)} badges</summary>{allb}</details></div></section>''', ["names.js", "inspiration.js"])
+
+def achievers(entries, path="/achievers"):
+    li = ""
+    for a in sorted(entries, key=lambda a: a["date"], reverse=True):
+        n = BY[a["badge"]]; d = datetime.date.fromisoformat(a["date"])
+        ph = f'<img src="/photos/{e(a["photo"])}" alt="{e(a["name"])} with the {e(n["tr"])} badge" loading="lazy" width="600" height="600">' if a.get("photo") else ""
+        li += f'<li>{ph}<div class="abadge{" on" if ph else ""}">{badge(n)}</div><h2>{e(a["name"])}</h2><p class="for">earned {e(n["tr"])}, {e(n["en"])}</p>{f"<blockquote>“{e(a["words"])}”</blockquote>" if a.get("words") else ""}<time datetime="{a["date"]}">{d.day} {d:%B %Y}</time></li>'
+    wall = f'<ul class="wall">{li}</ul>' if li else f'''<div class="empty"><svg class="star" viewBox="0 0 260 260" aria-hidden="true"><use href="#so" fill="#efe6f7"/><use href="#si" fill="#fff" stroke="#6b2c91" stroke-width="2.500" stroke-dasharray="7 7"/><text x="130" y="142" class="st" font-size="30" fill="#5a2487" style="fill:#5a2487">Your name</text></svg>
+<h2>The first badge here could be yours</h2><p>When someone in the village finishes their 30 days, we celebrate it on this page.</p><a class="btn" href="/badges">Choose your badge</a></div>'''
+    page(path, "Achievers · My Tazkiyah Village", "Celebrating the people of My Tazkiyah Village as they earn the badges of the Names of Allah.",
+      head("Our achievers", "Celebrating everyone who has earned a badge of the Names of Allah.") + f'''<section class="sec"><div class="wrap">{wall}</div></section>
+<section class="sec tint"><div class="wrap narrow"><h2>How to get on this page</h2><ol class="plain"><li>Finish your 30 days and tick every circle on the poster.</li><li>Show the poster to your group mentor, who checks and signs it.</li><li>Tell your mentor if you are happy for us to share it. We only post your first name, and a photo only if you give us one.</li></ol></div></section>''')
+
+def write():
+    OUT.mkdir(exist_ok=True)   # empty the folder but keep it, so a running preview does not block the build
+    for x in OUT.iterdir(): shutil.rmtree(x) if x.is_dir() else x.unlink()
+    shutil.copytree(R / "static", OUT, dirs_exist_ok=True); shutil.copytree(R / "photos", OUT / "photos")
+    (OUT / "img/brush1.svg").write_text(brush(3)); (OUT / "img/brush2.svg").write_text(brush(11)); (OUT / "img/brush3.svg").write_text(brush(8, 300, 100, 26))
+    (OUT / "img/icon.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260"><polygon points="{star(128, 106)}" fill="#c9962e"/><polygon points="{star(112, 94)}" fill="#5a2487"/><g transform="translate(62 72) scale(1.150)" fill="none" stroke="#f4d58d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M60 10v14M60 24c5 14 34 20 34 42v14M60 24c-5 14-34 20-34 42v14"/></g></svg>')
+    ways = [WAYS[n["w"]] for n in N]
+    slim = [{**{k: n[k] for k in ("id", "ar", "tr", "en", "c", "say", "e", "ea", "r", "p")}, "w": [["Work or school" if a == "Work" else a, b] for a, b in w]} for n, w in zip(N, ways)]
+    (OUT / "js/names.js").write_text("window.NAMES=" + json.dumps(slim, ensure_ascii=False, separators=(",", ":")), encoding="utf8", newline="\n")
+    for f in ["css/site.css", *("js/" + p.name for p in (OUT / "js").iterdir())]: VER[f] = hashlib.md5((OUT / f).read_bytes()).hexdigest()[:8]
+    home(); badges(); inspiration(); achievers(json.loads((R / "achievers.json").read_text(encoding="utf8")))
+    page("/404", "Page not found · My Tazkiyah Village", "This page does not exist.", head("Page not found", "That address isn't on this website.") + '<section class="sec"><div class="wrap btns"><a class="btn" href="/">Go to the home page</a><a class="btn light" href="/badges">See all the badges</a></div></section>')
+    (OUT / "CNAME").write_text("tazkiyahvillage.com"); (OUT / ".nojekyll").write_text("")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{'' if h == '/' else h}</loc></url>" for h, _, _ in NAV) + "</urlset>")
+if __name__ == "__main__": write(); print("Built", len(N), "badges")
