@@ -70,7 +70,7 @@ IC = {"gift": '<path d="M4 11h16v10H4zM2.500 7h19v4h-19zM12 7v14M12 7c-2-5-7-5-6
 icon = lambda k, z=24: f'<svg viewBox="0 0 24 24" width="{z}" height="{z}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">{IC[k]}</svg>'
 
 # ---------- page shell ----------
-NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/challenge", "Challenge", "fill"), ("/inspiration", "Inspiration", "sun"), ("/angel", "Angel", "gift"), ("/achievers", "Achievers", "people")]
+NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/challenge", "Challenge", "fill"), ("/inspiration", "Inspiration", "sun"), ("/angel", "Angels", "gift"), ("/achievers", "Share", "people")]
 VER = {}
 def page(path, title, desc, body, scripts=(), cls="", bg=""):   # bg: the page's own scenery, static/img/<bg>-tall/-wide
     url = SITE + ("" if path == "/" else path); nav = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{icon(k, 22)}<span>{l}</span></a>' for h, l, k in NAV)
@@ -107,7 +107,7 @@ def home():
              ("Choose your activity", "Select the specific activity you will be doing to reflect that Name of Allah."),
              ("Select the number of days", 'Select how many days you can do it consistently. Then go to the <a href="/challenge">challenge page</a> every day until you have completed the task.'),
              ("Print off or take a photo of your phone", "Take a photo holding up the poster, or at least take a photo of the poster with your hand pointing towards it. The poster can be on paper or an image on your phone."),
-             ("Share with the village", 'Inspire others by sharing what you have achieved, and use this as motivation to keep progressing on your journey. Send us your photo from the <a href="/achievers#share">achievers page</a>.')]
+             ("Share with the village", 'Inspire others by sharing what you have achieved, and use this as motivation to keep progressing on your journey. Send us your photo from the <a href="/achievers#share">Share page</a>.')]
     start = [n for n in N if n["s"] == "steps"]
     body = f'''<section class="hero">{pic("A purple prayer mat, prayer beads and a book on a rock above a green river valley at sunrise")}
 <div class="lock"><div class="rule">{DOME}</div><p class="who">Tazkiyah Village</p>
@@ -190,7 +190,7 @@ def mybadge():
       f'''<section class="mine"><div class="wrap narrow"><h1>My challenge</h1><noscript>Please turn on JavaScript to take a challenge.</noscript>
 <div id="work"><div class="stick"><div class="fillb" id="fillb"><div class="under" id="under"></div><div class="over" id="over"></div></div>
 <p class="mid prog" id="state" aria-live="polite"></p></div>
-<div id="done" hidden><h2 id="done-h" tabindex="-1">Your badge is complete!</h2><label class="find"><span>Name for the certificate</span><input id="who" type="text" maxlength="40" autocomplete="name"></label><button class="btn" id="print" type="button">Print my certificate</button><a class="btn light" id="tell" href="/achievers#share">Get on the achievers page</a><p class="note">To save it, choose “Save as PDF” when the print window opens.</p></div>
+<div id="done" hidden><h2 id="done-h" tabindex="-1">Your badge is complete!</h2><label class="find"><span>Name for the certificate</span><input id="who" type="text" maxlength="40" autocomplete="name"></label><button class="btn" id="print" type="button">Print my certificate</button><a class="btn light" id="tell" href="/achievers#share">Share my badge</a><p class="note">To save it, choose “Save as PDF” when the print window opens.</p></div>
 <fieldset class="days"><legend>How many days?</legend><div>{opts}</div></fieldset>
 <div id="ticks" class="ticks" role="group" aria-label="Your days"></div></div>
 <div id="cert-box" hidden><div id="cert"><p class="c-top">Tazkiyah Village</p><h3>Certificate</h3><div id="c-badge"></div><p>This certifies that</p><p class="c-who" id="c-who"></p><p>reflected <b id="c-name"></b> for <b id="c-days"></b></p><p class="c-say" id="c-say"></p><p class="c-foot"><span>Completed <b id="c-date"></b></span></p></div></div>
@@ -203,10 +203,10 @@ def angel(entries, path="/angel"):
         d = datetime.date.fromisoformat(a["week"]); img = f'<img src="/photos/{e(a["photo"])}" alt="{e(a["name"])} holding their gift: {e(a["gift"])}" width="800" height="800"{"" if big else " loading=lazy"}>' if a.get("photo") else ""
         return f'{img}<h2>{e(a["name"])}</h2><p class="for">Gift of the week: {e(a["gift"])}</p>{f"<blockquote>“{e(a["words"])}”</blockquote>" if a.get("words") else ""}<time datetime="{a["week"]}">Week of {d.day} {d:%B %Y}</time>'
     es = sorted(entries, key=lambda a: a["week"], reverse=True)
-    body = f'<article class="angel">{one(es[0], True)}</article>' if es else f'''<div class="empty"><div class="giftpic">{icon("gift", 84)}</div><h2>Our first Angel of the Week is coming soon</h2><p>Their photo, holding their gift for the week, will be shown here.</p></div>'''
-    if len(es) > 1: body += '</div></section><section class="sec tint"><div class="wrap"><h2 class="mid">Angels of past weeks</h2><ul class="wall past">' + "".join(f"<li>{one(a, False)}</li>" for a in es[1:]) + "</ul>"
-    page(path, "Angel of the Week · Tazkiyah Village", "Each week Tazkiyah Village celebrates one person, with a photo of them and their gift for the week.",
-      head("Angel of the Week", "Each week we celebrate one person in the village with a gift.") + f'<section class="sec"><div class="wrap">{body}</div></section>', bg="garden")
+    body = f'<article class="angel">{one(es[0], True)}</article>' if es else f'''<div class="empty"><div class="giftpic">{icon("gift", 84)}</div><h2>Our first success story is coming soon</h2><p>Their photo and their story will be shown here.</p></div>'''
+    if len(es) > 1: body += '</div></section><section class="sec tint"><div class="wrap"><h2 class="mid">More success stories</h2><ul class="wall past">' + "".join(f"<li>{one(a, False)}</li>" for a in es[1:]) + "</ul>"
+    page(path, "Angels of the village · Tazkiyah Village", "The page where we share success stories in Tazkiyah Village.",
+      head("Angels of the village", "This is the page where we share success stories in the village.") + f'<section class="sec"><div class="wrap">{body}</div></section>', bg="garden")
 
 MAIL = "info@tazkiyahvillage.com"
 ASK = ["Name:", "Which badge I have completed:", "I have attached the photo of me pointing to my certificate, or to the poster on my phone (yes or no):", "A few words of reflection on my experience:"]   # static/js/achievers.js fills in the first two
@@ -219,8 +219,8 @@ def achievers(entries, path="/achievers"):
         li += f'<li>{ph}<div class="abadge{" on" if ph else ""}">{badge(n)}</div><h2>{e(a["name"])}</h2><p class="for">earned {e(n["tr"])}, {e(n["en"])}</p>{f"<blockquote>“{e(a["words"])}”</blockquote>" if a.get("words") else ""}<time datetime="{a["date"]}">{d.day} {d:%B %Y}</time></li>'
     wall = f'<ul class="wall">{li}</ul>' if li else f'''<div class="empty"><svg class="star" viewBox="0 0 260 260" aria-hidden="true"><use href="#so" fill="#d3e8d8"/><use href="#si" fill="#fff" stroke="#6b2c91" stroke-width="2.500" stroke-dasharray="7 7"/><text x="130" y="142" class="st" font-size="30" fill="#5a2487" style="fill:#5a2487">Your name</text></svg>
 <h2>The first badge here could be yours</h2><p>When someone in the village finishes their challenge, we celebrate it on this page.</p><a class="btn" href="/badges">Choose your badge</a></div>'''
-    page(path, "Achievers · Tazkiyah Village", "Celebrating the people of Tazkiyah Village as they earn the badges of the Names of Allah.",
-      head("Our achievers", "Celebrating everyone who has earned a badge of the Names of Allah.") + f'''<section class="sec" id="share"><div class="wrap narrow"><div class="empty send"><h2>Completed a badge? Get on this page</h2>
+    page(path, "Share your badge · Tazkiyah Village", "Celebrating the people of Tazkiyah Village as they earn the badges of the Names of Allah.",
+      head("Share your badge", "Celebrating everyone who has earned a badge of the Names of Allah.") + f'''<section class="sec" id="share"><div class="wrap narrow"><div class="empty send"><h2>Completed a badge? Get on this page</h2>
 <ol class="plain"><li>Take a photo of you pointing to your certificate, or to the poster on your phone.</li><li>Email it to us with a few words on your experience.</li></ol>
 <a class="btn xl" id="send" href="{e(mail)}">Click here to email my progress</a><p class="addr">or tap <a id="send-2" href="{e(mail)}">{MAIL}</a></p>
 <div class="tmpl"><p>Your email needs to include this. Tap the button or the address and these lines will be ready for you to complete.</p><p><b>Subject:</b> My badge submission</p><ul>{"".join(f"<li>{e(x)}</li>" for x in ASK)}</ul></div>
