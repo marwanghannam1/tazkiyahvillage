@@ -70,7 +70,7 @@ IC = {"gift": '<path d="M4 11h16v10H4zM2.500 7h19v4h-19zM12 7v14M12 7c-2-5-7-5-6
 icon = lambda k, z=24: f'<svg viewBox="0 0 24 24" width="{z}" height="{z}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">{IC[k]}</svg>'
 
 # ---------- page shell ----------
-NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/challenge", "Challenge", "fill"), ("/inspiration", "Inspiration", "sun"), ("/angel", "Angels", "gift"), ("/achievers", "Share", "share"), ("/about", "About", "people")]
+NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/challenge", "Challenge", "fill"), ("/inspiration", "Inspiration", "sun"), ("/angel", "Angels", "gift"), ("/about", "About", "people"), ("/achievers", "Share", "share")]
 VER = {}
 def page(path, title, desc, body, scripts=(), cls="", bg=""):   # bg: the page's own scenery, static/img/<bg>-tall/-wide
     url = SITE + ("" if path == "/" else path); nav = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{icon(k, 22)}<span>{l}</span></a>' for h, l, k in NAV)
