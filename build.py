@@ -65,12 +65,12 @@ DOME = ('<svg class="dome" viewBox="0 0 120 84" aria-hidden="true" fill="none" s
 ORN = '<div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 3l6 9 11-5-5 11 9 6-9 6 5 11-11-5-6 9-6-9-11 5 5-11-9-6 9-6-5-11 11 5z"/><path d="M24 13l11 11-11 11-11-11zM16.200 16.200h15.600v15.600H16.200z"/></svg><i></i></div>'
 IC = {"gift": '<path d="M4 11h16v10H4zM2.500 7h19v4h-19zM12 7v14M12 7c-2-5-7-5-6.500-2 .3 2 4 2 6.500 2 2.500 0 6.200 0 6.500-2C19 2 14 2 12 7z"/>', "fill": '<circle cx="12" cy="12" r="9.500"/><path d="M2.800 14h18.400A9.500 9.500 0 0 1 2.800 14z" fill="currentColor"/>',
   "home": '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', "badge": '<path d="M12 2l2.700 3.500 4.400-.6-.6 4.400L22 12l-3.500 2.700.6 4.400-4.400-.6L12 22l-2.700-3.500-4.400.6.6-4.400L2 12l3.500-2.700-.6-4.400 4.400.6z"/>',
-  "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', "info": '<path stroke-width="2.400" d="M7 7.800a5 5 0 1 1 7.700 4.200c-1.900 1.200-2.700 2.100-2.700 4.200"/><circle cx="12" cy="20.700" r="1.500" fill="currentColor" stroke="none"/>', "people": '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M16 5a3.500 3.500 0 0 1 0 6.500M18 14c2.300.8 3.700 3 3.700 6"/>',
+  "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', "share": '<path d="M13.500 5.200v4C7 9.800 3.600 13.500 2.500 19c2.700-3.500 6-5 11-5v4.300l8-6.600z"/>', "people": '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M16 5a3.500 3.500 0 0 1 0 6.500M18 14c2.300.8 3.700 3 3.700 6"/>',
   "cal": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/>', "clock": '<circle cx="12" cy="12" r="9.500"/><path d="M12 6v6l4 3"/>', "pin": '<path d="M12 22s7-7.500 7-12.500a7 7 0 0 0-14 0C5 14.500 12 22 12 22z"/><circle cx="12" cy="9.500" r="2.500"/>'}
 icon = lambda k, z=24: f'<svg viewBox="0 0 24 24" width="{z}" height="{z}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">{IC[k]}</svg>'
 
 # ---------- page shell ----------
-NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/challenge", "Challenge", "fill"), ("/inspiration", "Inspiration", "sun"), ("/angel", "Angels", "gift"), ("/achievers", "Share", "people"), ("/about", "About", "info")]
+NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/challenge", "Challenge", "fill"), ("/inspiration", "Inspiration", "sun"), ("/angel", "Angels", "gift"), ("/achievers", "Share", "share"), ("/about", "About", "people")]
 VER = {}
 def page(path, title, desc, body, scripts=(), cls="", bg=""):   # bg: the page's own scenery, static/img/<bg>-tall/-wide
     url = SITE + ("" if path == "/" else path); nav = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{icon(k, 22)}<span>{l}</span></a>' for h, l, k in NAV)
@@ -123,7 +123,7 @@ def home():
 <p>We know that it is hard to do this alone, which is why we have created a village. Tazkiyah Village is a community that comes together to work on developing ourselves and to support one another in between.</p></div></div></section>
 
 <section class="sec tint"><div class="wrap two right"><div class="big">{badge(ex)}</div><div><h2>What does a badge mean?</h2>
-<p class="lead">Each badge stands for one of His Names, and for one simple way to reflect it in how you speak, think and treat people.</p>
+<p class="lead">Each badge stands for one of Allah’s Names, and for one simple way to reflect it in how you speak, think and treat people.</p>
 <p>Take this one. {e(ex["tr"])} is {e(ex["en"])}: Allah covers our faults.</p>
 <p>To earn it, you choose 3, 7, 14, 21 or 30 days and spend them covering the faults of others. No backbiting, not even a hint.</p>
 <p class="say">“{e(ex["say"])}”</p><p>By the end, the badge is a reminder of something that has truly changed in you.</p>
