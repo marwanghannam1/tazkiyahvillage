@@ -105,7 +105,7 @@ def home():
     steps = [("Choose one badge", 'Pick a Name of Allah that speaks to something you want to change, or go to the <a href="/inspiration">inspiration page</a> to select a Name at random. The 3 simple steps are a good place to start.'),
              ("Choose your activity", "Select the specific activity you will be doing to reflect that Name of Allah."),
              ("Select the number of days", 'Select how many days you can do it consistently. Then go to the <a href="/challenge">challenge page</a> every day until you have completed the task.'),
-             ("Print off or take a photo of your phone", "Take a photo holding up the poster, or at least take a photo of the poster with your hand pointing towards it."),
+             ("Print off or take a photo of your phone", "Take a photo holding up the poster, or at least take a photo of the poster with your hand pointing towards it. The poster can be on paper or an image on your phone."),
              ("Share with the village", 'Inspire others by sharing what you have achieved, and use this as motivation to keep progressing on your journey. Send us your photo from the <a href="/achievers#share">achievers page</a>.')]
     start = [n for n in N if n["s"] == "steps"]
     body = f'''<section class="hero">{pic("A purple prayer mat, prayer beads and a book on a rock above a green river valley at sunrise")}
@@ -119,7 +119,7 @@ def home():
 <div><h2>What is the village?</h2>
 <p class="lead">When Allah announced our creation to the angels, the ayah says that Allah is creating a Khalifah.</p>
 <p>A khalifah is a representative of Allah and the way we fulfill this mission is by reflecting Allah’s attributes. Allah is All-Merciful so we have mercy with our family. Allah is The Absolute Truth, Al-Haqq, so we never tell a lie.</p>
-<p>Tazkiyah Village is a community that comes together to work on the heart and character, and to support one another in between.</p>
+<p>We know that it is hard to do this alone, which is why we have created a village. Tazkiyah Village is a community that comes together to work on the heart and character, and to support one another in between.</p>
 <p>We do it through the Names of Allah. Allah is the Most Merciful, the Generous, the Patient. Each badge stands for one of His Names, and for one simple way to reflect it in how you speak, think and treat people.</p></div></div></section>
 
 <section class="sec tint"><div class="wrap two flip"><div class="big">{badge(ex)}</div><div><h2>What does a badge mean?</h2>
