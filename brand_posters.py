@@ -12,7 +12,10 @@ def one(a):
         for q in r: p.add_redact_annot(q + (0, 1, 0, -1), fill=False)
     days = p.search_for("30 consecutive days")[0]; top = p.search_for("30 DAYS COMPLETED")[0].y0
     p.add_redact_annot(days + (0, 1, 0, -1), fill=False); p.add_redact_annot(pymupdf.Rect(51, top - 2, 545, top + 79), fill=(1, 1, 1))
+    where = next((l for l in p.get_text().splitlines() if l.startswith("Beyond the 40 days")), None)   # this group is "An endless journey" here
+    if where: w = p.search_for(where)[0]; p.add_redact_annot(w + (0, 1, 0, -1), fill=False)
     p.apply_redactions(images=0, graphics=0)
+    if where: t = where.replace("Beyond the 40 days", "An endless journey").strip(); p.insert_text((mid - B.text_length(t, 9.5) / 2, w.y1 - 2.2), t, fontname="tb", fontfile=BOLD, fontsize=9.5, color=GREY)
     for l in p.get_links(): p.delete_link(l)
     p.draw_rect(pymupdf.Rect(245, 36, 350, 57), color=None, fill=(1, 1, 1)); p.draw_rect(pymupdf.Rect(50, 769, 546, 773), color=None, fill=(1, 1, 1))
     p.show_pdf_page(pymupdf.Rect(mid - 61, 30, mid + 65, 58), L, 0)
@@ -28,7 +31,7 @@ def one(a):
     for r in small: z = min(6, r.width / F.text_length("tazkiyahvillage.com", 1)); put("tazkiyahvillage.com", r.y1 - 1.9, z, (.66, .6, .55), r.x0)
     m = d.metadata; m["title"] = m["title"].replace("Friend of Allah", "Tazkiyah Village"); m["author"] = "Tazkiyah Village"; d.set_metadata(m); d.subset_fonts()
     d.save(OUT / name, garbage=4, deflate=True); d = pymupdf.open(OUT / name); t = d[0].get_text()
-    return name if len(d) != 1 or any(w in t for w in ("mentor", "Signature", "30 consecutive", "30 DAYS COMPLETED", "riend of Allah", "friendofallah")) or "tazkiyahvillage.com/badges" not in t else None
+    return name if len(d) != 1 or any(w in t for w in ("mentor", "Signature", "30 consecutive", "30 DAYS COMPLETED", "40 days", "riend of Allah", "friendofallah")) or "tazkiyahvillage.com/badges" not in t else None
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True); logo = brand_pdf.logo()[0].tobytes(); fs = sorted(f.name for f in SRC.glob("*.pdf"))[:int(sys.argv[1]) if len(sys.argv) > 1 else None]
     with ProcessPoolExecutor(4) as x: bad = [r for r in x.map(one, [(f, logo) for f in fs], chunksize=8) if r]
