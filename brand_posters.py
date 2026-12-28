@@ -12,10 +12,10 @@ def one(a):
         for q in r: p.add_redact_annot(q + (0, 1, 0, -1), fill=False)
     days = p.search_for("30 consecutive days")[0]; top = p.search_for("30 DAYS COMPLETED")[0].y0
     p.add_redact_annot(days + (0, 1, 0, -1), fill=False); p.add_redact_annot(pymupdf.Rect(51, top - 2, 545, top + 79), fill=(1, 1, 1))
-    where = next((l for l in p.get_text().splitlines() if l.startswith("Beyond the 40 days")), None)   # this group is "An endless journey" here
+    where = next((l for l in p.get_text().splitlines() if l.startswith("Beyond the 40 days")), None)   # this group is "A journey to truly love Allah" here
     if where: w = p.search_for(where)[0]; p.add_redact_annot(w + (0, 1, 0, -1), fill=False)
     p.apply_redactions(images=0, graphics=0)
-    if where: t = where.replace("Beyond the 40 days", "An endless journey").strip(); p.insert_text((mid - B.text_length(t, 9.5) / 2, w.y1 - 2.2), t, fontname="tb", fontfile=BOLD, fontsize=9.5, color=GREY)
+    if where: t = where.replace("Beyond the 40 days", "A journey to truly love Allah").strip(); p.insert_text((mid - B.text_length(t, 9.5) / 2, w.y1 - 2.2), t, fontname="tb", fontfile=BOLD, fontsize=9.5, color=GREY)
     for l in p.get_links(): p.delete_link(l)
     p.draw_rect(pymupdf.Rect(245, 36, 350, 57), color=None, fill=(1, 1, 1)); p.draw_rect(pymupdf.Rect(50, 769, 546, 773), color=None, fill=(1, 1, 1))
     p.show_pdf_page(pymupdf.Rect(mid - 61, 30, mid + 65, 58), L, 0)
