@@ -6,6 +6,7 @@ To add someone to the Achievers page: add an entry to achievers.json, photo (opt
 To choose the Angel of the Week: add an entry to angels.json and the photo to photos/ (the newest week shows large, older ones below).
   {"name": "First name", "gift": "what the gift is", "week": "2027-01-04", "photo": "file.webp", "words": "optional: why they were chosen"}
 """
+from urllib.parse import quote
 import json, re, math, random, shutil, hashlib, html, datetime, pathlib
 R = pathlib.Path(__file__).parent; FOA = R.parent / "friendofallah-site"; OUT = R / "docs"
 SITE = "https://tazkiyahvillage.com"; FURL = "https://friendofallah.com"
@@ -105,7 +106,7 @@ def home():
              ("Choose your activity", "Select the specific activity you will be doing to reflect that Name of Allah."),
              ("Select the number of days", 'Select how many days you can do it consistently. Then go to the <a href="/challenge">challenge page</a> every day until you have completed the task.'),
              ("Print off the poster", "Take a photo holding up the poster, or at least take a photo of the poster with your hand pointing towards it."),
-             ("Share with the village", "Inspire others by sharing what you have achieved, and use this as motivation to keep progressing on your journey.")]
+             ("Share with the village", 'Inspire others by sharing what you have achieved, and use this as motivation to keep progressing on your journey. Send us your photo from the <a href="/achievers#share">achievers page</a>.')]
     start = [n for n in N if n["s"] == "steps"]
     body = f'''<section class="hero">{pic("A purple prayer mat, prayer beads and a book on a rock above a green river valley at sunrise")}
 <div class="lock"><div class="rule">{DOME}</div><p class="who">Tazkiyah Village</p>
@@ -184,7 +185,7 @@ def mybadge():
       f'''<section class="mine"><div class="wrap narrow"><h1>My challenge</h1><noscript>Please turn on JavaScript to take a challenge.</noscript>
 <div id="work"><div class="stick"><div class="fillb" id="fillb"><div class="under" id="under"></div><div class="over" id="over"></div></div>
 <p class="mid prog" id="state" aria-live="polite"></p></div>
-<div id="done" hidden><h2 id="done-h" tabindex="-1">Your badge is complete!</h2><label class="find"><span>Name for the certificate</span><input id="who" type="text" maxlength="40" autocomplete="name"></label><button class="btn" id="print" type="button">Print my certificate</button><p class="note">To save it, choose “Save as PDF” when the print window opens.</p></div>
+<div id="done" hidden><h2 id="done-h" tabindex="-1">Your badge is complete!</h2><label class="find"><span>Name for the certificate</span><input id="who" type="text" maxlength="40" autocomplete="name"></label><button class="btn" id="print" type="button">Print my certificate</button><a class="btn light" id="tell" href="/achievers#share">Get on the achievers page</a><p class="note">To save it, choose “Save as PDF” when the print window opens.</p></div>
 <fieldset class="days"><legend>How many days?</legend><div>{opts}</div></fieldset>
 <div id="ticks" class="ticks" role="group" aria-label="Your days"></div></div>
 <div id="cert-box" hidden><div id="cert"><p class="c-top">Tazkiyah Village</p><h3>Certificate</h3><div id="c-badge"></div><p>This certifies that</p><p class="c-who" id="c-who"></p><p>reflected <b id="c-name"></b> for <b id="c-days"></b></p><p class="c-say" id="c-say"></p><p class="c-foot"><span>Completed <b id="c-date"></b></span></p></div></div>
@@ -202,7 +203,10 @@ def angel(entries, path="/angel"):
     page(path, "Angel of the Week · Tazkiyah Village", "Each week Tazkiyah Village celebrates one person, with a photo of them and their gift for the week.",
       head("Angel of the Week", "Each week we celebrate one person in the village with a gift.") + f'<section class="sec"><div class="wrap">{body}</div></section>', bg="garden")
 
+MAIL = "info@tazkiyahvillage.com"
+ASK = ["Name:", "Which badge I have completed:", "I have attached the photo of me pointing to my certificate, or to the poster on my phone (yes or no):", "A few words of reflection on my experience:"]   # static/js/achievers.js fills in the first two
 def achievers(entries, path="/achievers"):
+    mail = f"mailto:{MAIL}?subject={quote('My badge submission')}&body={quote((chr(13) + chr(10)).join(x + ' ' + chr(13) + chr(10) for x in ASK))}"
     li = ""
     for a in sorted(entries, key=lambda a: a["date"], reverse=True):
         n = BY[a["badge"]]; d = datetime.date.fromisoformat(a["date"])
@@ -211,8 +215,11 @@ def achievers(entries, path="/achievers"):
     wall = f'<ul class="wall">{li}</ul>' if li else f'''<div class="empty"><svg class="star" viewBox="0 0 260 260" aria-hidden="true"><use href="#so" fill="#d3e8d8"/><use href="#si" fill="#fff" stroke="#6b2c91" stroke-width="2.500" stroke-dasharray="7 7"/><text x="130" y="142" class="st" font-size="30" fill="#5a2487" style="fill:#5a2487">Your name</text></svg>
 <h2>The first badge here could be yours</h2><p>When someone in the village finishes their challenge, we celebrate it on this page.</p><a class="btn" href="/badges">Choose your badge</a></div>'''
     page(path, "Achievers · Tazkiyah Village", "Celebrating the people of Tazkiyah Village as they earn the badges of the Names of Allah.",
-      head("Our achievers", "Celebrating everyone who has earned a badge of the Names of Allah.") + f'''<section class="sec"><div class="wrap">{wall}</div></section>
-<section class="sec tint"><div class="wrap narrow"><h2>How to get on this page</h2><ol class="plain"><li>Finish your 3, 7, 14, 21 or 30-day <a href="/challenge">challenge</a>.</li><li>Print off the certificate and take a photo of you holding it or pointing to it.</li><li>Share it on Tazkiyah Village so that it can be posted onto this page.</li></ol></div></section>''', bg="summit")
+      head("Our achievers", "Celebrating everyone who has earned a badge of the Names of Allah.") + f'''<section class="sec" id="share"><div class="wrap narrow"><div class="empty send"><h2>Completed a badge? Get on this page</h2>
+<ol class="plain"><li>Take a photo of you pointing to your certificate, or to the poster on your phone.</li><li>Email it to us with a few words on your experience.</li></ol>
+<a class="btn xl" id="send" href="{e(mail)}">Email my badge</a><p class="addr">or write to <a id="send-2" href="{e(mail)}">{MAIL}</a></p>
+<p class="note">Please attach your photo before you send it. We will share your name, photo and words on this page. For a child, a parent should send it.</p></div></div></section>
+<section class="sec"><div class="wrap">{wall}</div></section>''', ["achievers.js"], bg="summit")
 
 def write():
     OUT.mkdir(exist_ok=True)   # empty the folder but keep it, so a running preview does not block the build

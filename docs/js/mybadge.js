@@ -8,6 +8,7 @@
   function got(r) { return r ? r.t.filter(function (x) { return x <= r.d; }).length : 0; }
   function today() { return new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); }
   function earned(id) { try { var a = JSON.parse(localStorage.getItem(EARNED) || "[]"); if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(EARNED, JSON.stringify(a)); } } catch (e) {} }
+  function share() { var r = rec(); try { localStorage.setItem("tv_share", cur.tr + ", " + cur.en + " (" + r.d + " days)"); } catch (e) {} }   // fills in the achievers page email
   var blank = { ar: "", tr: "", c: ["#7a3bb0", "#5a2487"] };
 
   function draw() {   // badge, words and certificate for the chosen Name
@@ -33,7 +34,7 @@
       if (b === cur) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current");
     });
   }
-  function finish(r) { if (r.d && got(r) === r.d) { if (!r.f) { r.f = today(); earned(cur.id); TV.celebrate(); } } else r.f = ""; }
+  function finish(r) { if (r.d && got(r) === r.d) { if (!r.f) { r.f = today(); earned(cur.id); share(); TV.celebrate(); } } else r.f = ""; }
   function reveal() {   // once the badge has finished filling, bring the badge and the certificate button into view
     var c = cur; setTimeout(function () { if (c !== cur || $("done").hidden) return; $("work").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); $("done-h").focus({ preventScroll: true }); }, 1500);
   }
@@ -52,6 +53,7 @@
   $("restart").addEventListener("click", function () { if (confirm("Clear every tick for " + cur.tr + "?")) { var r = rec(); r.t = []; r.f = ""; save(); paint(); } });
   $("who").value = S.who; $("who").addEventListener("input", function () { S.who = this.value.trim(); $("c-who").textContent = S.who; save(); });
   $("print").addEventListener("click", function () { document.body.classList.add("printing"); window.print(); });
+  $("tell").addEventListener("click", share);
   addEventListener("afterprint", function () { document.body.classList.remove("printing"); });
   document.querySelectorAll("#choose button").forEach(function (x) { x.addEventListener("click", function () { choose(N[+x.dataset.i], true); }); });
   function find(id) { return N.find(function (b) { return b.id === id; }); }

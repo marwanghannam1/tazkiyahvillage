@@ -10,6 +10,11 @@
   function paint(li) {
     var on = got.has(li.dataset.id), b = li.querySelector(".earn");
     li.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.textContent = on ? "✓ Earned" : "I've earned this";
+    var a = li.querySelector(".tell");
+    if (on && !a) {
+      a = document.createElement("a"); a.className = "print tell"; a.href = "/achievers#share"; a.textContent = "Share it"; li.appendChild(a);
+      a.addEventListener("click", function () { try { localStorage.setItem("tv_share", li.querySelector(".open").getAttribute("aria-label").replace(/: open this Name$/, "")); } catch (e) {} });
+    } else if (!on && a) a.remove();
   }
   items.forEach(function (li) {
     paint(li);
