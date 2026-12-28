@@ -35,6 +35,7 @@ STAGES = [("steps", "The 3 simple steps", "Five Names to live with every hour an
           ("nafs", "Nafs", "Bring every desire of the self into the presence of the Names of Allah."),
           ("khalwa", "In-person gathering", "Names to carry into time set aside for Allah alone."),
           ("beyond", "Beyond the 40 days", "Generosity, purpose, love and connection, and more Names from the Qur'an and Sunnah.")]
+YOUR = {"mind": ", your thoughts", "heart": ", your character", "nafs": ", your emotions"}   # shown on the home page
 
 # ---------- drawing ----------
 def star(R_, r):
@@ -86,7 +87,7 @@ def page(path, title, desc, body, scripts=(), cls="", bg=""):   # bg: the page's
 <header class="top"><a class="brand" href="/">{DOME}<span>Tazkiyah Village</span></a><nav class="nav" aria-label="Main">{nav}</nav></header>
 {scene(bg) if bg else ""}<main id="main">{body}</main>
 <footer class="foot"><div class="wrap"><p class="script">Tazkiyah Village</p>
-<p><a href="{FURL}" rel="noopener">The 40 Day Immersion at friendofallah.com</a>{soc}</p></div></footer>
+<p>{soc}</p></div></footer>
 {"".join(f'<script src="/js/{x}?v={VER["js/" + x]}" defer></script>' for x in scripts)}</body></html>'''
     (OUT / ("index.html" if path == "/" else path[1:] + ".html")).write_text(s, encoding="utf8", newline="\n")
 
@@ -132,7 +133,7 @@ def home():
 <ol class="steps">{"".join(f'<li><div class="band"><b>{a}</b></div><p>{b}</p></li>' for a, b in steps)}</ol></div></section>
 
 <section class="sec tint"><div class="wrap"><h2 class="mid">{len(N)} badges, for every part of you</h2>
-<ul class="paths">{"".join(f'<li><a href="/badges#{k}">{badge(face[k])}<span><b>{t}</b><small>{cnt(k)} badges</small></span></a></li>' for k, t, _ in STAGES)}</ul></div></section>
+<ul class="paths">{"".join(f'<li><a href="/badges#{k}">{badge(face[k])}<span><b>{t}{YOUR.get(k, "")}</b><small>{cnt(k)} badges</small></span></a></li>' for k, t, _ in STAGES)}</ul></div></section>
 
 <section class="sec"><div class="wrap"><h2 class="mid">Start with one of these</h2><p class="mid sub">Five Names to live with every hour and every day.</p>
 <ul class="bgrid five">{"".join(f'<li><a class="open" href="/inspiration#{n["id"]}">{badge(n)}<b>{e(n["en"])}</b><small>{e(n["say"])}</small></a></li>' for n in start)}</ul></div></section>'''
