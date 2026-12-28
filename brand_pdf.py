@@ -16,9 +16,9 @@ def logo():
 if __name__ == "__main__":
     L = logo()
     for s in ("", "-ar", "-ur", "-bn"):
-        d = pymupdf.open(SRC / f"Friend-of-Allah-Full-Programme{s}.pdf" if s else R / "sources/Full-Programme-en.pdf"); rtl = s in ("-ar", "-ur")   # English: made by programme_en.py, with the right Arabic font
+        d = pymupdf.open(R / f"sources/Tazkiyah-{s[1:] or 'en'}.pdf"); rtl = s in ("-ar", "-ur")   # made by `programme_en.py tazkiyah`
         for p in d:
-            w = p.rect.width; box = pymupdf.Rect(20, 12, 20 + W1, {"-ar": 44, "-ur": 42.5}.get(s, 40.5)); links = [l for l in p.get_links() if "friendofallah.com" in l.get("uri", "")]
+            w = p.rect.width; box = pymupdf.Rect(20, 12, 20 + W1, {"-ar": 44, "-ur": 42.5 if p.number else 45.2}.get(s, 40.5)); links = [l for l in p.get_links() if "friendofallah.com" in l.get("uri", "")]
             if rtl: box = pymupdf.Rect(w - box.x1, box.y0, w - box.x0, box.y1)
             urls = [(r, "/badges" if r.width > 1.25 * F.text_length("friendofallah.com", r.height / 1.36) else "") for r in p.search_for("friendofallah.com/badges") + [q for q in p.search_for("friendofallah.com") if q.y0 > 568]]
             for r, _ in urls: p.add_redact_annot(r + (0, 1.5, 0, -1.5), fill=False)

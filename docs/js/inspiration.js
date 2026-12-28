@@ -52,7 +52,7 @@
   // ---- the Name's root in the Qur'an ----
   var RC = {};
   function root(b) {
-    var box = $("root"), body = $("root-b"), rt = b.rt || ""; box.dataset.rt = rt; box.hidden = !rt; body.innerHTML = ""; if (!rt) return;
+    var box = $("root"), body = $("root-b"), rt = b.rt || ""; box.dataset.rt = rt; box.hidden = $("root-t").hidden = !rt; body.innerHTML = ""; if (!rt) return;
     $("root-h").textContent = "The root of " + b.tr + " in the Qur'an";
     var put = function (d) { if (box.dataset.rt === rt) { body.innerHTML = ""; fill(body, d, b); } };
     if (RC[rt]) return put(RC[rt]);

@@ -120,11 +120,11 @@ def home():
 <div><h2>What is the village?</h2>
 <p class="lead">When Allah announced our creation to the angels, the ayah says that Allah is creating a Khalifah.</p>
 <p>A khalifah is a representative of Allah and the way we fulfill this mission is by reflecting Allah’s attributes. Allah is All-Merciful so we have mercy with our family. Allah is The Absolute Truth, Al-Haqq, so we never tell a lie.</p>
-<p>We know that it is hard to do this alone, which is why we have created a village. Tazkiyah Village is a community that comes together to work on the heart and character, and to support one another in between.</p>
-<p>We do it through the Names of Allah. Allah is the Most Merciful, the Generous, the Patient. Each badge stands for one of His Names, and for one simple way to reflect it in how you speak, think and treat people.</p></div></div></section>
+<p>We know that it is hard to do this alone, which is why we have created a village. Tazkiyah Village is a community that comes together to work on developing ourselves and to support one another in between.</p></div></div></section>
 
-<section class="sec tint"><div class="wrap two flip"><div class="big">{badge(ex)}</div><div><h2>What does a badge mean?</h2>
-<p class="lead">Take this one. {e(ex["tr"])} is {e(ex["en"])}: Allah covers our faults.</p>
+<section class="sec tint"><div class="wrap two right"><div class="big">{badge(ex)}</div><div><h2>What does a badge mean?</h2>
+<p class="lead">Each badge stands for one of His Names, and for one simple way to reflect it in how you speak, think and treat people.</p>
+<p>Take this one. {e(ex["tr"])} is {e(ex["en"])}: Allah covers our faults.</p>
 <p>To earn it, you choose 3, 7, 14, 21 or 30 days and spend them covering the faults of others. No backbiting, not even a hint.</p>
 <p class="say">“{e(ex["say"])}”</p><p>By the end, the badge is a reminder of something that has truly changed in you.</p>
 <p><a class="more" href="/inspiration#{ex["id"]}">Read more about {e(ex["tr"])}</a></p></div></div></section>
@@ -176,6 +176,7 @@ def inspiration():
 <section id="ways-box"><h3 id="ways-h"></h3><ol class="ways" id="ways"></ol></section>
 <section id="sheets"><h3>The full tazkiyah transformation programme</h3><p class="lead">If you want to become a Friend of Allah, you need to complete each task for <b>30 days</b>, for proper transformation. The items below are part of this programme. You can download the full programme using the PDF link below.</p><a class="btn" id="prog" href="{PROG}" target="_blank" rel="noopener">Download the full programme (PDF)</a><div id="tasks"></div></section>
 <div class="btns"><a class="btn" id="print" href="#" target="_blank" rel="noopener">Print the badge poster (PDF)</a><button class="btn light" id="share" type="button">Copy a link to this Name</button></div>
+<h3 id="root-t" hidden>The Quran and this Name of Allah</h3>
 <section class="root" id="root" hidden><h3 id="root-h"></h3><div id="root-b"></div></section></div></article>
 <section class="browse"><h2>Browse all {len(N)} Names, by stage</h2><p>See every Name in the order of the tazkiyah journey, from the 3 simple steps to the body, mind, heart and nafs. Tap a Name to open it.</p>
 <button class="btn" id="names-b" type="button" aria-expanded="false" aria-controls="names">Show all the Names</button><div class="all" id="names" hidden>{allnames()}</div></section>
