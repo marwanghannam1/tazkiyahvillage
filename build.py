@@ -148,6 +148,8 @@ def badges():
     page("/badges", "All the badges · Tazkiyah Village", f"All {len(N)} badges of the Names of Allah. Tap a badge to read about the Name, print its poster and mark it as earned.",
       head("The badges", "Practise a badge for 3, 7, 14, 21 or 30 days: you choose. Tap any badge to read about that Name.") +
       f'''<div class="tools wrap"><p class="prog" aria-live="polite"><b id="n">0</b> of {len(N)} earned<span class="bar"><i id="bar"></i></span></p>
+<button class="btn won-go" id="won-b" type="button" aria-expanded="false" aria-controls="won">See the badges I’ve achieved</button>
+<div id="won" hidden><p id="won-0">No badges yet. Finish a <a href="/challenge">challenge</a>, or tap “I’ve earned this” under a badge below.</p><ul id="won-ul"></ul></div>
 <p class="note">Your earned badges are remembered on this phone or computer only.</p>
 <label class="find"><span>Find a badge</span><input id="q" type="search" placeholder="Try patience, Al-Karim or tongue" autocomplete="off"></label>
 <nav class="chips" aria-label="Badge sections">{chips}</nav><p id="none" hidden>No badge matches that. Try a shorter word, or clear the box to see them all.</p></div>{secs}''', ["badges.js"], bg="lavender")
