@@ -65,12 +65,12 @@ DOME = ('<svg class="dome" viewBox="0 0 120 84" aria-hidden="true" fill="none" s
 ORN = '<div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 3l6 9 11-5-5 11 9 6-9 6 5 11-11-5-6 9-6-9-11 5 5-11-9-6 9-6-5-11 11 5z"/><path d="M24 13l11 11-11 11-11-11zM16.200 16.200h15.600v15.600H16.200z"/></svg><i></i></div>'
 IC = {"gift": '<path d="M4 11h16v10H4zM2.500 7h19v4h-19zM12 7v14M12 7c-2-5-7-5-6.500-2 .3 2 4 2 6.500 2 2.500 0 6.200 0 6.500-2C19 2 14 2 12 7z"/>', "fill": '<circle cx="12" cy="12" r="9.500"/><path d="M2.800 14h18.400A9.500 9.500 0 0 1 2.800 14z" fill="currentColor"/>',
   "home": '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', "badge": '<path d="M12 2l2.700 3.500 4.400-.6-.6 4.400L22 12l-3.500 2.700.6 4.400-4.400-.6L12 22l-2.700-3.500-4.400.6.6-4.400L2 12l3.500-2.700-.6-4.400 4.400.6z"/>',
-  "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', "people": '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M16 5a3.500 3.500 0 0 1 0 6.500M18 14c2.300.8 3.700 3 3.700 6"/>',
+  "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.1"/>', "people": '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M16 5a3.500 3.500 0 0 1 0 6.500M18 14c2.300.8 3.700 3 3.700 6"/>',
   "cal": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/>', "clock": '<circle cx="12" cy="12" r="9.500"/><path d="M12 6v6l4 3"/>', "pin": '<path d="M12 22s7-7.500 7-12.500a7 7 0 0 0-14 0C5 14.500 12 22 12 22z"/><circle cx="12" cy="9.500" r="2.500"/>'}
 icon = lambda k, z=24: f'<svg viewBox="0 0 24 24" width="{z}" height="{z}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">{IC[k]}</svg>'
 
 # ---------- page shell ----------
-NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/challenge", "Challenge", "fill"), ("/inspiration", "Inspiration", "sun"), ("/angel", "Angels", "gift"), ("/achievers", "Share", "people")]
+NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/challenge", "Challenge", "fill"), ("/inspiration", "Inspiration", "sun"), ("/angel", "Angels", "gift"), ("/achievers", "Share", "people"), ("/about", "About", "info")]
 VER = {}
 def page(path, title, desc, body, scripts=(), cls="", bg=""):   # bg: the page's own scenery, static/img/<bg>-tall/-wide
     url = SITE + ("" if path == "/" else path); nav = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{icon(k, 22)}<span>{l}</span></a>' for h, l, k in NAV)
@@ -227,6 +227,18 @@ def achievers(entries, path="/achievers"):
 <p class="note">Please attach your photo before you send it. We will share your name, photo and words on this page. For a child, a parent should send it.</p></div></div></section>
 <section class="sec"><div class="wrap">{wall}</div></section>''', ["achievers.js"], bg="summit")
 
+def about(path="/about"):
+    page(path, "About us · Tazkiyah Village", "Tazkiyah Village was founded by Ustadha Muna Al-Rawi, supported by her husband Marwan Ghannam.",
+      head("About us", "Tazkiyah Village was founded by Ustadha <span class=nb>Muna Al-Rawi</span>, supported by her husband, Marwan Ghannam.") + '''<section class="sec"><div class="wrap bios">
+<article class="bio"><h2>Ustadha Muna Al-Rawi</h2><p class="role">Founder</p>
+<p>Ustadha Muna Al-Rawi completed her six-year Alimiyyah programme, through which she obtained ijazah (authorisation) to teach all the Islamic sciences.</p>
+<p>She also holds an ijazah in Qur’anic recitation and currently serves as Headteacher at Edgbaston Arabic School and Hafidh Al-Qur’an Academy, which has taught Quran to several thousand students over 15 years.</p>
+<p>In addition, she is a registered dietitian and nutritionist, as well as being a neuro-linguistic programming (NLP) practitioner, with 16 years of experience as a self development and transformation coach.</p>
+<p>Professionally, she set up Diet Specialist with her husband, where she has taught nutrition science to over 30,000 students over 15 years.</p></article>
+<article class="bio"><h2>Marwan Ghannam</h2><p class="role">Supporting the village</p>
+<p>Marwan Ghannam is a Chartered Accountant. He also completed a six-year Alimiyyah programme and holds an ijazah in the Qur’an.</p>
+<p>He works alongside his wife, Ustadha Muna, at Edgbaston Arabic School and Diet Specialist, and also runs <a href="https://lifecoachingdiploma.com" rel="noopener">lifecoachingdiploma.com</a>.</p></article></div></section>''', bg="garden")
+
 def write():
     OUT.mkdir(exist_ok=True)   # empty the folder but keep it, so a running preview does not block the build
     for x in OUT.iterdir(): shutil.rmtree(x) if x.is_dir() else x.unlink()
@@ -244,6 +256,7 @@ def write():
     for r in {n["rt"] for n in N if n["rt"]}: shutil.copy2(FOA / f"js/roots/{r}.json", OUT / f"roots/{r}.json")
     for f in ["css/site.css", *("js/" + p.name for p in (OUT / "js").iterdir())]: VER[f] = hashlib.md5((OUT / f).read_bytes()).hexdigest()[:8]
     home(); badges(); inspiration(); mybadge(); angel(json.loads((R / "angels.json").read_text(encoding="utf8"))); achievers(json.loads((R / "achievers.json").read_text(encoding="utf8")))
+    about()
     page("/404", "Page not found · Tazkiyah Village", "This page does not exist.", head("Page not found", "That address isn't on this website.") + '<section class="sec"><div class="wrap btns"><a class="btn" href="/">Go to the home page</a><a class="btn light" href="/badges">See all the badges</a></div></section>', bg="lavender")
     (OUT / "CNAME").write_text("tazkiyahvillage.com"); (OUT / ".nojekyll").write_text("")
     (OUT / "my-badge.html").write_text('<!doctype html><meta charset="utf-8"><title>My challenge</title><meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + '/challenge"><script>location.replace("/challenge" + location.hash)</script><p><a href="/challenge">My challenge</a></p>', encoding="utf8")   # its first address
