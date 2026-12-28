@@ -217,7 +217,8 @@ def achievers(entries, path="/achievers"):
     page(path, "Achievers · Tazkiyah Village", "Celebrating the people of Tazkiyah Village as they earn the badges of the Names of Allah.",
       head("Our achievers", "Celebrating everyone who has earned a badge of the Names of Allah.") + f'''<section class="sec" id="share"><div class="wrap narrow"><div class="empty send"><h2>Completed a badge? Get on this page</h2>
 <ol class="plain"><li>Take a photo of you pointing to your certificate, or to the poster on your phone.</li><li>Email it to us with a few words on your experience.</li></ol>
-<a class="btn xl" id="send" href="{e(mail)}">Email my badge</a><p class="addr">or write to <a id="send-2" href="{e(mail)}">{MAIL}</a></p>
+<a class="btn xl" id="send" href="{e(mail)}">Email my badge</a><p class="addr">or tap <a id="send-2" href="{e(mail)}">{MAIL}</a></p>
+<div class="tmpl"><p>Your email needs to include this. Tap the button or the address and these lines will be ready for you to complete.</p><p><b>Subject:</b> My badge submission</p><ul>{"".join(f"<li>{e(x)}</li>" for x in ASK)}</ul></div>
 <p class="note">Please attach your photo before you send it. We will share your name, photo and words on this page. For a child, a parent should send it.</p></div></div></section>
 <section class="sec"><div class="wrap">{wall}</div></section>''', ["achievers.js"], bg="summit")
 
