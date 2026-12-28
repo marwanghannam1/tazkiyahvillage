@@ -106,7 +106,7 @@ def home():
     steps = [("Choose one badge", 'Pick a Name of Allah that speaks to something you want to change, or go to the <a href="/inspiration">inspiration page</a> to select a Name at random. The 3 simple steps are a good place to start.'),
              ("Choose your activity", "Select the specific activity you will be doing to reflect that Name of Allah."),
              ("Select the number of days", 'Select how many days you can do it consistently. Then go to the <a href="/challenge">challenge page</a> every day until you have completed the task.'),
-             ("Print off or take a photo of your phone", "Take a photo holding up the poster, or at least take a photo of the poster with your hand pointing towards it. The poster can be on paper or an image on your phone."),
+             ("Print off or take a photo of your phone", "Take a photo holding up the poster or holding your phone with an image of the badge. By sharing, you will inspire members of the Tazkiyah Village."),
              ("Share with the village", 'Inspire others by sharing what you have achieved, and use this as motivation to keep progressing on your journey. Send us your photo from the <a href="/achievers#share">Share page</a>.')]
     start = [n for n in N if n["s"] == "steps"]
     body = f'''<section class="hero">{pic("A purple prayer mat, prayer beads and a book on a rock above a green river valley at sunrise")}
@@ -228,8 +228,8 @@ def achievers(entries, path="/achievers"):
 <section class="sec"><div class="wrap">{wall}</div></section>''', ["achievers.js"], bg="summit")
 
 def about(path="/about"):
-    page(path, "About us · Tazkiyah Village", "Tazkiyah Village was founded by Ustadha Muna Al-Rawi, supported by her husband Marwan Ghannam.",
-      head("About us", "Tazkiyah Village was founded by Ustadha <span class=nb>Muna Al-Rawi</span>, supported by her husband, Marwan Ghannam.") + '''<section class="sec"><div class="wrap bios">
+    page(path, "About us · Tazkiyah Village", "Tazkiyah Village was founded by Ustadha Muna Al-Rawi, alongside her husband Marwan Ghannam.",
+      head("About us", "Tazkiyah Village was founded by Ustadha <span class=nb>Muna Al-Rawi</span>, alongside her husband, Marwan Ghannam.") + '''<section class="sec"><div class="wrap bios">
 <article class="bio"><h2>Ustadha Muna Al-Rawi</h2><p class="role">Founder</p>
 <p>Ustadha Muna Al-Rawi completed her six-year Alimiyyah programme, through which she obtained ijazah (authorisation) to teach all the Islamic sciences.</p>
 <p>She also holds an ijazah in Qur’anic recitation and currently serves as Headteacher at Edgbaston Arabic School and Hafidh Al-Qur’an Academy, which has taught Quran to several thousand students over 15 years.</p>
