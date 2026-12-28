@@ -34,8 +34,8 @@ STAGES = [("steps", "The 3 simple steps", "Five Names to live with every hour an
           ("heart", "Heart", "Build the qualities of the heart that the Names of Allah call us to."),
           ("nafs", "Nafs", "Bring every desire of the self into the presence of the Names of Allah."),
           ("khalwa", "In-person gathering", "Names to carry into time set aside for Allah alone."),
-          ("beyond", "Beyond the 40 days", "Generosity, purpose, love and connection, and more Names from the Qur'an and Sunnah.")]
-YOUR = {"mind": ", your thoughts", "heart": ", your character", "nafs": ", your emotions"}   # shown on the home page
+          ("beyond", "An endless journey", "Generosity, purpose, love and connection, and more Names from the Qur'an and Sunnah.")]
+YOUR = {"body": ", your actions", "mind": ", your thoughts", "heart": ", your character", "nafs": ", your emotions"}   # shown on the home page
 
 # ---------- drawing ----------
 def star(R_, r):
