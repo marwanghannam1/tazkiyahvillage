@@ -16,7 +16,7 @@ def logo():
 if __name__ == "__main__":
     L = logo()
     for s in ("", "-ar", "-ur", "-bn"):
-        d = pymupdf.open(SRC / f"Friend-of-Allah-Full-Programme{s}.pdf"); rtl = s in ("-ar", "-ur")
+        d = pymupdf.open(SRC / f"Friend-of-Allah-Full-Programme{s}.pdf" if s else R / "sources/Full-Programme-en.pdf"); rtl = s in ("-ar", "-ur")   # English: made by programme_en.py, with the right Arabic font
         for p in d:
             w = p.rect.width; box = pymupdf.Rect(20, 12, 20 + W1, {"-ar": 44, "-ur": 42.5}.get(s, 40.5)); links = [l for l in p.get_links() if "friendofallah.com" in l.get("uri", "")]
             if rtl: box = pymupdf.Rect(w - box.x1, box.y0, w - box.x0, box.y1)

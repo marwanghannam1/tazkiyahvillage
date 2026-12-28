@@ -170,7 +170,7 @@ def inspiration():
 <a class="btn mine-go" id="fill" href="/challenge">Make this my challenge</a>
 <div class="rest"><figure class="ayah" id="ayah"><p id="ayah-ar" lang="ar" dir="rtl"></p><blockquote id="ayah-en"></blockquote><figcaption id="ayah-r"></figcaption></figure>
 <section id="ways-box"><h3 id="ways-h"></h3><ol class="ways" id="ways"></ol></section>
-<section id="sheets"><h3>What to do, as written in the sheets</h3><p class="lead">These sheets are completed by those taking the <a href="{PROG}" target="_blank" rel="noopener">full programme</a>. Choose how long to practise each one: <b>3, 7, 14, 21 or 30 days</b>, not just one day, so that the quality becomes part of who you are.</p><div id="tasks"></div></section>
+<section id="sheets"><h3>The full tazkiyah transformation programme</h3><p class="lead">If you want to become a Friend of Allah, you need to complete each task for <b>30 days</b>, for proper transformation. The items below are part of this programme. You can download the full programme using the PDF link below.</p><a class="btn" id="prog" href="{PROG}" target="_blank" rel="noopener">Download the full programme (PDF)</a><div id="tasks"></div></section>
 <div class="btns"><a class="btn" id="print" href="#" target="_blank" rel="noopener">Print the badge poster (PDF)</a><button class="btn light" id="share" type="button">Copy a link to this Name</button></div>
 <section class="root" id="root" hidden><h3 id="root-h"></h3><div id="root-b"></div></section></div></article>
 <section class="browse"><h2>Browse all {len(N)} Names, by stage</h2><p>See every Name in the order of the tazkiyah journey, from the 3 simple steps to the body, mind, heart and nafs. Tap a Name to open it.</p>
