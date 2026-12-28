@@ -105,7 +105,7 @@ def home():
     steps = [("Choose one badge", 'Pick a Name of Allah that speaks to something you want to change, or go to the <a href="/inspiration">inspiration page</a> to select a Name at random. The 3 simple steps are a good place to start.'),
              ("Choose your activity", "Select the specific activity you will be doing to reflect that Name of Allah."),
              ("Select the number of days", 'Select how many days you can do it consistently. Then go to the <a href="/challenge">challenge page</a> every day until you have completed the task.'),
-             ("Print off the poster", "Take a photo holding up the poster, or at least take a photo of the poster with your hand pointing towards it."),
+             ("Print off or take a photo of your phone", "Take a photo holding up the poster, or at least take a photo of the poster with your hand pointing towards it."),
              ("Share with the village", 'Inspire others by sharing what you have achieved, and use this as motivation to keep progressing on your journey. Send us your photo from the <a href="/achievers#share">achievers page</a>.')]
     start = [n for n in N if n["s"] == "steps"]
     body = f'''<section class="hero">{pic("A purple prayer mat, prayer beads and a book on a rock above a green river valley at sunrise")}
@@ -115,11 +115,12 @@ def home():
 <div class="btns"><a class="btn" href="/badges">See all the badges</a><a class="btn light" href="/inspiration">Get inspired today</a></div></div>
 <div class="row" aria-hidden="true">{"".join(badge(n) for n in row)}</div></section>
 
-<section class="sec"><div class="wrap two"><div><h2>What is the village?</h2>
-<p class="lead">Tazkiyah means purifying the self. It is hard to do alone, so we do it together.</p>
+<section class="sec"><div class="wrap two flip"><figure class="ayah"><p lang="ar" dir="rtl">وَإِذْ قَالَ رَبُّكَ لِلْمَلَٰٓئِكَةِ إِنِّى جَاعِلٌ فِى ٱلْأَرْضِ خَلِيفَةً</p><blockquote>And when your Lord said to the angels, “Indeed, I will make upon the earth a khalifah.”</blockquote><figcaption>Surah Al-Baqarah 2:30</figcaption></figure>
+<div><h2>What is the village?</h2>
+<p class="lead">When Allah announced our creation to the angels, the ayah says that Allah is creating a Khalifah.</p>
+<p>A khalifah is a representative of Allah and the way we fulfill this mission is by reflecting Allah’s attributes. Allah is All-Merciful so we have mercy with our family. Allah is The Absolute Truth, Al-Haqq, so we never tell a lie.</p>
 <p>Tazkiyah Village is a community that comes together to work on the heart and character, and to support one another in between.</p>
-<p>We do it through the Names of Allah. Allah is the Most Merciful, the Generous, the Patient. Each badge stands for one of His Names, and for one simple way to reflect it in how you speak, think and treat people.</p></div>
-<figure class="ayah"><p lang="ar" dir="rtl">وَلِلَّهِ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ فَٱدْعُوهُ بِهَا</p><blockquote>And to Allah belong the best names, so invoke Him by them.</blockquote><figcaption>Surah Al-A'raf 7:180</figcaption></figure></div></section>
+<p>We do it through the Names of Allah. Allah is the Most Merciful, the Generous, the Patient. Each badge stands for one of His Names, and for one simple way to reflect it in how you speak, think and treat people.</p></div></div></section>
 
 <section class="sec tint"><div class="wrap two flip"><div class="big">{badge(ex)}</div><div><h2>What does a badge mean?</h2>
 <p class="lead">Take this one. {e(ex["tr"])} is {e(ex["en"])}: Allah covers our faults.</p>
@@ -219,7 +220,7 @@ def achievers(entries, path="/achievers"):
     page(path, "Achievers · Tazkiyah Village", "Celebrating the people of Tazkiyah Village as they earn the badges of the Names of Allah.",
       head("Our achievers", "Celebrating everyone who has earned a badge of the Names of Allah.") + f'''<section class="sec" id="share"><div class="wrap narrow"><div class="empty send"><h2>Completed a badge? Get on this page</h2>
 <ol class="plain"><li>Take a photo of you pointing to your certificate, or to the poster on your phone.</li><li>Email it to us with a few words on your experience.</li></ol>
-<a class="btn xl" id="send" href="{e(mail)}">Email my badge</a><p class="addr">or tap <a id="send-2" href="{e(mail)}">{MAIL}</a></p>
+<a class="btn xl" id="send" href="{e(mail)}">Click here to email my progress</a><p class="addr">or tap <a id="send-2" href="{e(mail)}">{MAIL}</a></p>
 <div class="tmpl"><p>Your email needs to include this. Tap the button or the address and these lines will be ready for you to complete.</p><p><b>Subject:</b> My badge submission</p><ul>{"".join(f"<li>{e(x)}</li>" for x in ASK)}</ul></div>
 <p class="note">Please attach your photo before you send it. We will share your name, photo and words on this page. For a child, a parent should send it.</p></div></div></section>
 <section class="sec"><div class="wrap">{wall}</div></section>''', ["achievers.js"], bg="summit")
