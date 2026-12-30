@@ -230,16 +230,16 @@ def achievers(entries, path="/achievers"):
 def about(path="/about"):
     page(path, "About us · Tazkiyah Village", "Tazkiyah Village was founded by Ustadha Muna Al-Rawi, alongside her husband Marwan Ghannam.",
       head("About us", "Tazkiyah Village was founded by Ustadha <span class=nb>Muna Al-Rawi</span>, alongside her husband, Marwan Ghannam.") + '''<section class="sec"><div class="wrap bios">
-<article class="bio"><h2>Ustadha Muna Al-Rawi</h2><p class="role">Founder</p>
-<p>Ustadha Muna Al-Rawi completed her six-year Alimiyyah programme, through which she obtained ijazah (authorisation) to teach all the Islamic sciences.</p>
-<p>She also holds an ijazah in Qur’anic recitation and currently serves as Headteacher at Edgbaston Arabic School and Hafidh Al-Qur’an Academy, which has taught Quran to several thousand students over 15 years.</p>
-<p>In addition, she is a registered dietitian and nutritionist, as well as being a neuro-linguistic programming (NLP) practitioner, with 16 years of experience as a self development and transformation coach.</p>
-<p>Professionally, she set up Diet Specialist with her husband, where she has taught nutrition science to over 30,000 students over 15 years.</p></article>
 <article class="bio"><h2>Marwan Ghannam</h2><p class="role">Director</p>
 <p>Marwan Ghannam completed his six-year Alimiyyah programme, through which he obtained ijazah (authorisation) to teach all the Islamic sciences.</p>
 <p>He holds an ijazah in the Qur’an and currently serves as Headteacher at Edgbaston Arabic School. He also helps to run Hafidh Al-Qur’an Academy. Together, the two have taught Quran to several thousand students over 15 years.</p>
 <p>In addition, he is a Chartered Accountant and runs the Life Coaching Diploma at <a href="https://lifecoachingdiploma.com" rel="noopener">lifecoachingdiploma.com</a>.</p>
-<p>Professionally, he co-founded Diet Specialist, which has taught nutrition science to over 30,000 students over 15 years.</p></article></div></section>''', bg="garden")
+<p>Professionally, he co-founded Diet Specialist, which has taught nutrition science to over 30,000 students over 15 years.</p></article>
+<article class="bio"><h2>Ustadha Muna Al-Rawi</h2><p class="role">Founder</p>
+<p>Ustadha Muna Al-Rawi completed her six-year Alimiyyah programme, through which she obtained ijazah (authorisation) to teach all the Islamic sciences.</p>
+<p>She also holds an ijazah in Qur’anic recitation and currently serves as Headteacher at Edgbaston Arabic School and Hafidh Al-Qur’an Academy, which has taught Quran to several thousand students over 15 years.</p>
+<p>In addition, she is a registered dietitian and nutritionist, as well as being a neuro-linguistic programming (NLP) practitioner, with 16 years of experience as a self development and transformation coach.</p>
+<p>Professionally, she set up Diet Specialist with her husband, where she has taught nutrition science to over 30,000 students over 15 years.</p></article></div></section>''', bg="garden")
 
 def write():
     OUT.mkdir(exist_ok=True)   # empty the folder but keep it, so a running preview does not block the build
