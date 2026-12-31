@@ -158,3 +158,4 @@ body { display: flex; flex-direction: column; min-height: 100svh; } body > main 
 .bios { display: grid; gap: 16px; max-width: 760px; } .bio { background: rgba(228,244,231,.94); border-radius: 10px; padding: 18px 18px 20px; } .bio .role { color: var(--gold); font-weight: 700; margin-top: 2px; } .bio p + p { margin-top: 10px; }
 .nb, .brand { white-space: nowrap; }
 @media (min-width: 48rem) and (max-width: 60rem) { .nav { gap: 1px; } .nav a { padding: 0 7px; font-size: .9rem; } body .brand { font-size: 1.02rem; padding-inline: 10px; } }   /* room for seven tabs on tablets */
+.vs { margin: 6px 0 8px; font-size: .95rem; line-height: 1.3; color: var(--ink); text-align: center; text-wrap: balance; } .vs span { display: block; color: var(--gold); font-weight: 700; }

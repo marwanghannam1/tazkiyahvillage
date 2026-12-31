@@ -35,6 +35,13 @@ STAGES = [("steps", "The 3 simple steps", "Five Names to live with every hour an
           ("nafs", "Nafs", "Bring every desire of the self into the presence of the Names of Allah."),
           ("khalwa", "In-person gathering", "Names to carry into time set aside for Allah alone."),
           ("beyond", "A journey to truly love Allah", "Generosity, purpose, love and connection, and more Names from the Qur'an and Sunnah.")]
+# Starter Names on /badges: (badge id, the major sin it guards against). These badges also appear in their own sections, so the page shows them twice.
+STARTER = [("the-private-parts-al-hafiz", "Unlawful sexual relations"), ("the-stomach-at-tayyib", "Alcohol, drugs and unlawful food"), ("the-tongue-al-aqq", "Lying and writing lies"),
+           ("the-tongue-ash-shah-d", "Giving false witness"), ("the-tongue-al-al-m-2", "Lying about Allah, His prophets or angels"), ("the-tongue-as-sitt-r", "Slander and backbiting"),
+           ("the-ears-al-hakam", "Listening to backbiting"), ("the-tongue-al-qawiyy", "Swearing a false oath"), ("the-tongue-an-n-fi", "Carrying tales between people"),
+           ("the-ears-al-wakil", "Eavesdropping"), ("the-hands-an-nafi", "Stealing"), ("the-tongue-al-malik", "Making false promises"),
+           ("the-feet-al-jalil", "Being alone with a non-mahram"), ("the-hands-al-muid", "Touching a non-mahram")]
+assert all(i in BY for i, _ in STARTER)
 YOUR = {"body": ", your actions", "mind": ", your thoughts", "heart": ", your character", "nafs": ", your emotions"}   # shown on the home page
 
 # ---------- drawing ----------
@@ -140,13 +147,15 @@ def home():
     page("/", "Names of Allah Badges: collect them all! · Tazkiyah Village", "A community that helps you reflect the Names of Allah in your life. Repeat one small act each day, earn its badge, then choose the next.", body, cls="home")
 
 def badges():
-    chips = "".join(f'<a href="#{k}">{t}</a>' for k, t, _ in STAGES); secs = ""
+    chips = "".join(f'<a href="#{k}">{t}</a>' for k, t, _ in [STAGES[0], ("starter", "Starter Names", ""), *STAGES[1:]]); secs = ""
+    def item(n, sin=""): return f'<li data-id="{n["id"]}" data-q="{e((n["tr"] + " " + n["en"] + " " + n["say"] + " " + sin).lower())}"><a class="open" href="/inspiration#{n["id"]}" aria-label="{e(n["tr"])}, {e(n["en"])}: open this Name">{badge(n)}<b>{e(n["en"])}</b><small>{e(n["say"])}</small></a>{f'<p class="vs"><span>Guards against</span> {e(sin)}</p>' if sin else ""}<button class="earn" type="button" aria-pressed="false">I\'ve earned this</button><a class="print" href="{n["p"]}" target="_blank" rel="noopener" aria-label="Print the {e(n["tr"])} poster (PDF)">Print poster</a></li>'
     for k, t, d in STAGES:
         groups = list(dict.fromkeys(n["g"] for n in N if n["s"] == k)); inner = ""
         for g in groups:
-            li = "".join(f'<li data-id="{n["id"]}" data-q="{e((n["tr"] + " " + n["en"] + " " + n["say"]).lower())}"><a class="open" href="/inspiration#{n["id"]}" aria-label="{e(n["tr"])}, {e(n["en"])}: open this Name">{badge(n)}<b>{e(n["en"])}</b><small>{e(n["say"])}</small></a><button class="earn" type="button" aria-pressed="false">I\'ve earned this</button><a class="print" href="{n["p"]}" target="_blank" rel="noopener" aria-label="Print the {e(n["tr"])} poster (PDF)">Print poster</a></li>' for n in N if n["s"] == k and n["g"] == g)
+            li = "".join(item(n) for n in N if n["s"] == k and n["g"] == g)
             inner += f'<div class="grp">{f"<h3>{e(g)}</h3>" if len(groups) > 1 else ""}<ul class="bgrid">{li}</ul></div>'
         secs += f'<section class="stage" id="{k}"><div class="wrap"><h2>{t}</h2><p class="sub">{d}</p>{inner}</div></section>'
+        if k == "steps": secs += f'<section class="stage" id="starter"><div class="wrap"><h2>Starter Names</h2><p class="sub">We chose these Names to start with because going against them means falling into a major sin.</p><div class="grp"><ul class="bgrid">{"".join(item(BY[i], x) for i, x in STARTER)}</ul></div></div></section>'
     page("/badges", "All the badges · Tazkiyah Village", f"All {len(N)} badges of the Names of Allah. Tap a badge to read about the Name, print its poster and mark it as earned.",
       head("The badges", "Practise a badge for 3, 7, 14, 21 or 30 days: you choose. Tap any badge to read about that Name.") +
       f'''<div class="tools wrap"><p class="prog" aria-live="polite"><b id="n">0</b> of {len(N)} earned<span class="bar"><i id="bar"></i></span></p>

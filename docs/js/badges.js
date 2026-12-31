@@ -3,9 +3,9 @@
   var KEY = "tv_badges", items = [].slice.call(document.querySelectorAll(".stage li")), got;
   try { got = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) { got = new Set(); }
   function count() {
-    var n = items.filter(function (li) { return got.has(li.dataset.id); }).length;
+    var all = new Set(items.map(function (li) { return li.dataset.id; })), n = 0; all.forEach(function (id) { if (got.has(id)) n++; });   // a starter Name is on the page twice but counts once
     document.getElementById("n").textContent = n;
-    document.getElementById("bar").style.width = n / items.length * 100 + "%";
+    document.getElementById("bar").style.width = n / all.size * 100 + "%";
   }
   function title(li) { return li.querySelector(".open").getAttribute("aria-label").replace(/: open this Name$/, ""); }
   function share(li, extra) { try { localStorage.setItem("tv_share", title(li) + extra); } catch (e) {} }   // fills in the achievers page email
@@ -42,7 +42,7 @@
       var id = li.dataset.id;
       if (got.has(id)) got.delete(id); else { got.add(id); li.classList.remove("pop"); void li.offsetWidth; li.classList.add("pop"); }
       try { localStorage.setItem(KEY, JSON.stringify(Array.from(got))); } catch (e) {}
-      paint(li); count(); if (!won.hidden) wonList();
+      items.forEach(function (x) { if (x.dataset.id === id) paint(x); }); count(); if (!won.hidden) wonList();
     });
   });
   count();
