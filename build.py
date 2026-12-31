@@ -41,7 +41,9 @@ STARTER = [("the-private-parts-al-hafiz", "Unlawful sexual relations"), ("the-st
            ("the-ears-al-hakam", "Listening to backbiting"), ("the-tongue-al-qawiyy", "Swearing a false oath"), ("the-tongue-an-n-fi", "Carrying tales between people"),
            ("the-ears-al-wakil", "Eavesdropping"), ("the-hands-an-nafi", "Stealing"), ("the-tongue-al-malik", "Making false promises"),
            ("the-feet-al-jalil", "Being alone with a non-mahram"), ("the-hands-al-muid", "Touching a non-mahram")]
-assert all(i in BY for i, _ in STARTER)
+EV = json.loads((R / "evidence.json").read_text(encoding="utf8"))   # Quran 4:31 and the evidences for each starter Name: [source, Arabic, English, note]
+SIN = dict(STARTER); assert len(SIN) == len(STARTER) and set(SIN) == set(EV["ev"]) and set(SIN) <= set(BY)
+MAJOR = f'<figure class="ayah"><p lang="ar" dir="rtl">{EV["ayah"][1]}</p><blockquote>{e(EV["ayah"][2])}</blockquote><figcaption>{EV["ayah"][0]}</figcaption></figure>'
 YOUR = {"body": ", your actions", "mind": ", your thoughts", "heart": ", your character", "nafs": ", your emotions"}   # shown on the home page
 
 # ---------- drawing ----------
@@ -155,7 +157,7 @@ def badges():
             li = "".join(item(n) for n in N if n["s"] == k and n["g"] == g)
             inner += f'<div class="grp">{f"<h3>{e(g)}</h3>" if len(groups) > 1 else ""}<ul class="bgrid">{li}</ul></div>'
         secs += f'<section class="stage" id="{k}"><div class="wrap"><h2>{t}</h2><p class="sub">{d}</p>{inner}</div></section>'
-        if k == "steps": secs += f'<section class="stage" id="starter"><div class="wrap"><h2>Starter Names</h2><p class="sub">We chose these Names to start with because going against them means falling into a major sin.</p><div class="grp"><ul class="bgrid">{"".join(item(BY[i], x) for i, x in STARTER)}</ul></div></div></section>'
+        if k == "steps": secs += f'<section class="stage" id="starter"><div class="wrap"><h2>Starter Names</h2>{MAJOR}<p class="sub">Allah promises that if we avoid the major sins, He will forgive our lesser ones. We chose these Names to start with because going against them means falling into a major sin. Tap a Name to read the evidences.</p><div class="grp"><ul class="bgrid">{"".join(item(BY[i], x) for i, x in STARTER)}</ul></div></div></section>'
     page("/badges", "All the badges · Tazkiyah Village", f"All {len(N)} badges of the Names of Allah. Tap a badge to read about the Name, print its poster and mark it as earned.",
       head("The badges", "Practise a badge for 3, 7, 14, 21 or 30 days: you choose. Tap any badge to read about that Name.") +
       f'''<div class="tools wrap"><p class="prog" aria-live="polite"><b id="n">0</b> of {len(N)} earned<span class="bar"><i id="bar"></i></span></p>
@@ -182,6 +184,7 @@ def inspiration():
 <div class="refl"><button class="tick" id="tick" type="button" role="checkbox" aria-checked="false" aria-label="I reflected this Name for a day">✓</button><span>Reflected for a day</span><button class="count" id="count-b" type="button" aria-label="See the Names you have reflected"><b id="count">0</b>/{len(N)}</button></div>
 <a class="btn mine-go" id="fill" href="/challenge">Make this my challenge</a>
 <div class="rest"><figure class="ayah" id="ayah"><p id="ayah-ar" lang="ar" dir="rtl"></p><blockquote id="ayah-en"></blockquote><figcaption id="ayah-r"></figcaption></figure>
+<section id="major" hidden><h3>Why this Name is essential</h3><p id="major-p"></p>{MAJOR}<h4>The evidences</h4><div id="ev"></div></section>
 <section id="ways-box"><h3 id="ways-h"></h3><ol class="ways" id="ways"></ol></section>
 <section id="sheets"><h3>The full tazkiyah transformation programme</h3><p class="lead">If you want to become a Friend of Allah, you need to complete each task for <b>30 days</b>, for proper transformation. The items below are part of this programme. You can download the full programme using the PDF link below.</p><a class="btn" id="prog" href="{PROG}" target="_blank" rel="noopener">Download the full programme (PDF)</a><div id="tasks"></div></section>
 <div class="btns"><a class="btn" id="print" href="#" target="_blank" rel="noopener">Print the badge poster (PDF)</a><button class="btn light" id="share" type="button">Copy a link to this Name</button></div>
@@ -257,7 +260,7 @@ def write():
     (OUT / "img/brush1.svg").write_text(brush(3)); (OUT / "img/brush2.svg").write_text(brush(11)); (OUT / "img/brush3.svg").write_text(brush(8, 300, 100, 26))
     (OUT / "img/icon.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260"><polygon points="{star(128, 106)}" fill="#c9962e"/><polygon points="{star(112, 94)}" fill="#5a2487"/><g transform="translate(62 72) scale(1.150)" fill="none" stroke="#f4d58d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M60 10v14M60 24c5 14 34 20 34 42v14M60 24c-5 14-34 20-34 42v14"/></g></svg>')
     ways = [WAYS[n["w"]] for n in N]
-    slim = [{**{k: n[k] for k in ("id", "ar", "tr", "en", "c", "say", "e", "ea", "r", "p", "rt", "how")}, "n": n["w"], "w": [["Work or school" if a == "Work" else a, b] for a, b in w]} for n, w in zip(N, ways)]
+    slim = [{**{k: n[k] for k in ("id", "ar", "tr", "en", "c", "say", "e", "ea", "r", "p", "rt", "how")}, **({"sin": SIN[n["id"]], "ev": EV["ev"][n["id"]]} if n["id"] in SIN else {}), "n": n["w"], "w": [["Work or school" if a == "Work" else a, b] for a, b in w]} for n, w in zip(N, ways)]
     (OUT / "js/names.js").write_text("window.NAMES=" + json.dumps(slim, ensure_ascii=False, separators=(",", ":")), encoding="utf8", newline="\n")
     tv = lambda u: u.replace("Friend-of-Allah-", "Tazkiyah-Village-")   # this site's own copies, made by brand_pdf.py
     sheets = [[{**x, "u": tv(x["u"]), "tl": [[l, tv(u)] for l, u in x.get("tl", [])]} for x in p] for p in SHEETS]
