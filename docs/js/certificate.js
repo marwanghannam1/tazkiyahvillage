@@ -45,9 +45,9 @@ window.CERT = (function () {
       add(40, function (y) { line("This certifies that", y, "400", 38, SERIF, ink); });
       add(110, function (y) { if (d.who) line(d.who, y - 12, "400", 96, SCRIPT, dark, 940); x.fillStyle = gold(x, 300, 0, 940, 0); x.fillRect(300, y + 10, 640, 4); });
       if (d.country) add(104, function (y) {
-        var fw = flag ? 132 : 0, size = fit(d.country, "700", 46, SERIF, 940 - fw), w = x.measureText(d.country).width, l = (W - fw - (fw ? 26 : 0) - w) / 2;
+        var place = "from " + d.country, fw = flag ? 132 : 0, size = fit(place, "700", 46, SERIF, 940 - fw), w = x.measureText(place).width, l = (W - fw - (fw ? 26 : 0) - w) / 2;
         if (flag) { x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 10; x.fillStyle = "#fff"; x.fillRect(l - 3, y - 92, fw + 6, 105); x.restore(); x.save(); x.shadowColor = "transparent"; x.drawImage(flag, l, y - 89, fw, 99); x.restore(); }
-        x.textAlign = "left"; x.fillStyle = ink; x.fillText(d.country, l + fw + (fw ? 26 : 0), y - 39 + size * .34); x.textAlign = "center";
+        x.textAlign = "left"; x.fillStyle = ink; x.fillText(place, l + fw + (fw ? 26 : 0), y - 39 + size * .34); x.textAlign = "center";
       });
       add(44, function (y) { line("reflected the Name of Allah", y, "400", 38, SERIF, ink); });
       add(58, function (y) { line(b.tr + ", " + b.en, y, "700", 54, SERIF, dark); });

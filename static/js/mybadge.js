@@ -22,7 +22,7 @@
   function byHand() { keep(); $("c-msg").textContent = "Your certificate has been saved as a picture. Open WhatsApp, choose a chat and attach it from your photos or downloads."; }
   function cert(wait) {
     var r = rec(); if (!r || !r.f) return; var land = $("land"), name = land.value ? land.options[land.selectedIndex].text : "", b = cur, k = [b.id, S.who, land.value, r.d, r.f].join("|");
-    if (k === made) return; made = k; pic = null; $("send").disabled = $("save").disabled = true; $("c-msg").textContent = ""; clearTimeout(timer); var me = ++turn;
+    if (k === made) return; made = k; pic = null; $("send").disabled = $("save").disabled = true; $("c-msg").textContent = land.value ? "" : "Choose your country above to add its flag to your certificate."; clearTimeout(timer); var me = ++turn;
     timer = setTimeout(function () {
       CERT.draw({ b: b, who: S.who, flag: land.value, country: name, days: r.d, date: r.f }).then(function (o) {
         if (me !== turn) return; pic = new File([o], "Tazkiyah-Village-" + b.tr.normalize("NFD").replace(/[^A-Za-z-]/g, "") + ".jpg", { type: "image/jpeg" });
@@ -39,7 +39,7 @@
     var box = $("ticks"), want = r ? r.d : 0;
     if (box.children.length !== want) { box.innerHTML = ""; for (var i = 1; i <= want; i++) { var t = el("button"); t.type = "button"; t.dataset.d = i; box.appendChild(t); } }
     [].forEach.call(box.children, function (t) { var on = r.t.indexOf(+t.dataset.d) >= 0; t.setAttribute("aria-pressed", on); t.setAttribute("aria-label", "Day " + t.dataset.d); t.textContent = on ? "✓" : t.dataset.d; });
-    $("done").hidden = !full; $("state").hidden = full; $("restart").hidden = !n;
+    $("done").hidden = $("done-h").hidden = !full; $("you-n").hidden = full; $("state").hidden = full; $("restart").hidden = !n;
     if (full) cert(); else { made = ""; pic = null; }
     document.querySelectorAll("#choose button").forEach(function (x) {
       var b = N[+x.dataset.i], q = S.b[b.id], k = got(q), m = x.querySelector("em"); if (m) m.remove();
