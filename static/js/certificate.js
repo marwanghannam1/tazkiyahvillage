@@ -42,7 +42,7 @@ window.CERT = (function () {
       x.textAlign = "center"; x.textBaseline = "alphabetic"; x.shadowColor = "rgba(255,255,255,.95)"; x.shadowBlur = 16;
       function fit(t, style, size, fam, max) { do x.font = style + " " + size + "px " + fam; while (x.measureText(t).width > max && (size -= 2) > 20); return size; }
       function line(t, y, style, size, fam, col, max) { fit(t, style, size, fam, max || 980); x.fillStyle = col; x.fillText(t, W / 2, y); }
-      line("Tazkiyah Village", 116, "400", 34, SCRIPT, "#0f3b2e"); line("Certificate", 206, "400", 100, SCRIPT, dark);
+      line("Tazkiyah Village", 116, "400", 34, SCRIPT, "#000"); line("Certificate", 206, "400", 100, SCRIPT, dark);
       star(x, b, W / 2, 622, 784, true);
       // the words below the badge, spread evenly over the space that is left
       var A = [], ink = "#21392f", say; function add(h, f) { A.push([h, f]); }
