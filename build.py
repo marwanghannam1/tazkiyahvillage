@@ -35,12 +35,12 @@ STAGES = [("steps", "The 3 simple steps", "Five Names to live with every hour an
           ("nafs", "Nafs", "Bring every desire of the self into the presence of the Names of Allah."),
           ("khalwa", "In-person gathering", "Names to carry into time set aside for Allah alone."),
           ("beyond", "A journey to truly love Allah", "Generosity, purpose, love and connection, and more Names from the Qur'an and Sunnah.")]
-# Starter Names on /badges: (badge id, the major sin it guards against). These badges also appear in their own sections, so the page shows them twice.
+# Essential Names of Allah on /badges: (badge id, the major sin it guards against). These badges also appear in their own sections, so the page shows them twice.
 STARTER = [("the-private-parts-al-hafiz", "Unlawful sexual relations"), ("the-stomach-at-tayyib", "Alcohol, drugs and unlawful food"), ("the-tongue-al-aqq", "Lying and writing lies"),
            ("the-tongue-ash-shah-d", "Giving false witness"), ("the-tongue-al-al-m-2", "Lying about Allah, His prophets or angels"), ("the-tongue-as-sitt-r", "Slander and backbiting"),
-           ("the-ears-al-hakam", "Listening to backbiting"), ("the-tongue-al-qawiyy", "Swearing a false oath"), ("the-tongue-an-n-fi", "Carrying tales between people"),
-           ("the-ears-al-wakil", "Eavesdropping"), ("the-hands-an-nafi", "Stealing"), ("the-tongue-al-malik", "Making false promises"),
-           ("the-feet-al-jalil", "Being alone with a non-mahram"), ("the-hands-al-muid", "Touching a non-mahram")]
+           ("the-ears-al-hakam", "Listening to backbiting"), ("the-tongue-al-qawiyy", "Swearing a false oath"), ("the-tongue-an-n-fi", "Carrying tales between people, and stealing"),
+           ("the-ears-al-wakil", "Eavesdropping"), ("the-tongue-al-malik", "Making false promises"),
+           ("the-feet-al-jalil", "Being alone with, or touching, a non-mahram")]
 EV = json.loads((R / "evidence.json").read_text(encoding="utf8"))   # Quran 4:31 and the evidences for each starter Name: [source, Arabic, English, note]
 SIN = dict(STARTER); assert len(SIN) == len(STARTER) and set(SIN) == set(EV["ev"]) and set(SIN) <= set(BY)
 MAJOR = f'<figure class="ayah"><p lang="ar" dir="rtl">{EV["ayah"][1]}</p><blockquote>{e(EV["ayah"][2])}</blockquote><figcaption>{EV["ayah"][0]}</figcaption></figure>'
@@ -149,15 +149,15 @@ def home():
     page("/", "Names of Allah Badges: collect them all! · Tazkiyah Village", "A community that helps you reflect the Names of Allah in your life. Repeat one small act each day, earn its badge, then choose the next.", body, cls="home")
 
 def badges():
-    chips = "".join(f'<a href="#{k}">{t}</a>' for k, t, _ in [STAGES[0], ("starter", "Starter Names", ""), *STAGES[1:]]); secs = ""
-    def item(n, sin=""): return f'<li data-id="{n["id"]}" data-q="{e((n["tr"] + " " + n["en"] + " " + n["say"] + " " + sin).lower())}"><a class="open" href="/inspiration#{n["id"]}" aria-label="{e(n["tr"])}, {e(n["en"])}: open this Name">{badge(n)}<b>{e(n["en"])}</b><small>{e(n["say"])}</small></a>{f'<p class="vs"><span>Guards against</span> {e(sin)}</p>' if sin else ""}<button class="earn" type="button" aria-pressed="false">I\'ve earned this</button><a class="print" href="{n["p"]}" target="_blank" rel="noopener" aria-label="Print the {e(n["tr"])} poster (PDF)">Print poster</a></li>'
+    chips = "".join(f'<a href="#{k}">{t}</a>' for k, t, _ in [STAGES[0], ("starter", "Essential Names of Allah", ""), *STAGES[1:]]); secs = ""
+    def item(n, sin=""): return f'<li data-id="{n["id"]}" data-q="{e((n["tr"] + " " + n["en"] + " " + n["say"] + (" essential " + sin if sin else "")).lower())}"><a class="open" href="/inspiration#{n["id"]}" aria-label="{e(n["tr"])}, {e(n["en"])}: open this Name">{badge(n)}<b>{e(n["en"])}</b><small>{e(n["say"])}</small></a>{f'<p class="vs"><span>Guards against</span> {e(sin)}</p>' if sin else ""}<button class="earn" type="button" aria-pressed="false">I\'ve earned this</button><a class="print" href="{n["p"]}" target="_blank" rel="noopener" aria-label="Print the {e(n["tr"])} poster (PDF)">Print poster</a></li>'
     for k, t, d in STAGES:
         groups = list(dict.fromkeys(n["g"] for n in N if n["s"] == k)); inner = ""
         for g in groups:
             li = "".join(item(n) for n in N if n["s"] == k and n["g"] == g)
             inner += f'<div class="grp">{f"<h3>{e(g)}</h3>" if len(groups) > 1 else ""}<ul class="bgrid">{li}</ul></div>'
         secs += f'<section class="stage" id="{k}"><div class="wrap"><h2>{t}</h2><p class="sub">{d}</p>{inner}</div></section>'
-        if k == "steps": secs += f'<section class="stage" id="starter"><div class="wrap"><h2>Starter Names</h2>{MAJOR}<p class="sub">Allah promises that if we avoid the major sins, He will forgive our lesser ones. We chose these Names to start with because going against them means falling into a major sin. Tap a Name to read the evidences.</p><div class="grp"><ul class="bgrid">{"".join(item(BY[i], x) for i, x in STARTER)}</ul></div></div></section>'
+        if k == "steps": secs += f'<section class="stage" id="starter"><div class="wrap"><h2>Essential Names of Allah</h2>{MAJOR}<p class="sub">Allah promises that if we avoid the major sins, He will forgive our lesser ones. These Names are essential because going against them means falling into a major sin. Tap a Name to read the evidences.</p><div class="grp"><ul class="bgrid">{"".join(item(BY[i], x) for i, x in STARTER)}</ul></div></div></section>'
     page("/badges", "All the badges · Tazkiyah Village", f"All {len(N)} badges of the Names of Allah. Tap a badge to read about the Name, print its poster and mark it as earned.",
       head("The badges", "Practise a badge for 3, 7, 14, 21 or 30 days: you choose. Tap any badge to read about that Name.") +
       f'''<div class="tools wrap"><p class="prog" aria-live="polite"><b id="n">0</b> of {len(N)} earned<span class="bar"><i id="bar"></i></span></p>

@@ -22,7 +22,7 @@
     $("ayah").hidden = !b.e; $("ayah-ar").textContent = b.ea || ""; $("ayah-ar").hidden = !b.ea; $("ayah-en").textContent = b.e; $("ayah-r").textContent = b.r;
     $("major").hidden = !b.ev; $("ev").innerHTML = "";
     if (b.ev) {   // a starter Name: the major sin it guards against, and the evidences
-      $("major-p").innerHTML = ""; add($("major-p"), b.tr + " guards against a major sin: ", el("b", null, b.sin.charAt(0).toLowerCase() + b.sin.slice(1)), ". Allah promises that if we avoid the major sins, He will forgive our lesser ones.");
+      $("major-p").innerHTML = ""; add($("major-p"), b.tr + " guards against major sin: ", el("b", null, b.sin.charAt(0).toLowerCase() + b.sin.slice(1)), ". Allah promises that if we avoid the major sins, He will forgive our lesser ones.");
       b.ev.forEach(function (x) { var d = add(el("div", "evi"), rtl(el("p", null, x[1])), el("p", null, x[2])); if (x[3]) d.appendChild(el("p", "evn", x[3])); d.appendChild(el("p", "src", x[0])); $("ev").appendChild(d); });
     }
     $("ways-h").textContent = b.tr === "Dhikr" ? "5 ways to remember Allah today" : "5 ways to reflect " + b.tr + " (" + b.en + ") today";
