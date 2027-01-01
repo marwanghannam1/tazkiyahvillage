@@ -14,10 +14,13 @@ window.CERT = (function () {
       x.save(); x.clip(); x.strokeStyle = "rgba(244,213,141,.14)"; x.lineWidth = 1;
       for (var i = 0; i < 260; i += 20) for (var j = 0; j < 260; j += 20) { x.beginPath();[[10, 0], [13, 7], [20, 10], [13, 13], [10, 20], [7, 13], [0, 10], [7, 7]].forEach(function (p, n) { x[n ? "lineTo" : "moveTo"](i + p[0], j + p[1]); }); x.closePath(); x.stroke(); }
       x.restore();
-      x.beginPath(); x.arc(130, 130, 70, 0, 7); x.fillStyle = "rgba(0,0,0,.25)"; x.fill(); x.beginPath(); x.arc(130, 130, 76, 0, 7); x.strokeStyle = g; x.lineWidth = 2.5; x.stroke();
-      var L = b.ar.replace(/[\u064b-\u065f\u0670\u06e1]/g, "").length, T = b.tr.length;
-      x.textAlign = "center"; x.direction = "rtl"; x.fillStyle = gold(x, 70, 90, 190, 140); x.font = "700 " + (L <= 7 ? 44 : L <= 9 ? 38 : L <= 12 ? 31 : L <= 16 ? 25 : 19) + "px Amiri, serif"; x.fillText(b.ar, 130, 129);
-      x.direction = "ltr"; x.fillStyle = "#fbe9b8"; x.font = "700 " + (T <= 11 ? 18 : T <= 15 ? 15 : T <= 20 ? 12.5 : 10.5) + "px " + SERIF; x.fillText(b.tr, 130, 178);
+      x.beginPath(); x.arc(130, 130, 86, 0, 7); x.fillStyle = "rgba(0,0,0,.34)"; x.fill(); x.strokeStyle = g; x.lineWidth = 2.5; x.stroke();
+      // the writing is as large as the circle allows: Arabic in the upper part, English below it
+      var z = 76, m; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.direction = "rtl";
+      do { x.font = "700 " + z + "px Amiri, serif"; m = x.measureText(b.ar); } while ((m.width > 148 || m.actualBoundingBoxAscent + m.actualBoundingBoxDescent > 88) && --z > 16);
+      m.g = x.createLinearGradient(60, 66, 200, 152); m.g.addColorStop(0, "#fff6d6"); m.g.addColorStop(.5, "#f7d27c"); m.g.addColorStop(1, "#ffecb0"); x.fillStyle = m.g; x.fillText(b.ar, 130, 109 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+      z = 25; x.direction = "ltr"; do x.font = "700 " + z + "px " + SERIF; while (x.measureText(b.tr).width > 126 && (z -= .5) > 9);
+      x.fillStyle = "#fff4d2"; x.fillText(b.tr, 130, 180);
     }
     x.restore();
   }
@@ -31,7 +34,7 @@ window.CERT = (function () {
       var c = document.createElement("canvas"), x = c.getContext("2d"), bg = r[0], flag = r[1], dark = b.c[1], g, s; c.width = W; c.height = H;
       x.fillStyle = "#eef6ef"; x.fillRect(0, 0, W, H);
       if (bg) { s = Math.max(W / bg.width, H / bg.height); x.drawImage(bg, (W - bg.width * s) / 2, (H - bg.height * s) / 2, bg.width * s, bg.height * s); }
-      g = x.createLinearGradient(0, 0, 0, H);[[0, .22], [.18, .3], [.45, .34], [.55, .6], [.9, .62], [1, .4]].forEach(function (p) { g.addColorStop(p[0], "rgba(255,255,255," + p[1] + ")"); }); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      g = x.createLinearGradient(0, 0, 0, H);[[0, .22], [.18, .3], [.56, .34], [.63, .62], [.9, .62], [1, .4]].forEach(function (p) { g.addColorStop(p[0], "rgba(255,255,255," + p[1] + ")"); }); x.fillStyle = g; x.fillRect(0, 0, W, H);
       // border in the badge's own colours
       g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, b.c[0]); g.addColorStop(.5, dark); g.addColorStop(1, b.c[0]);
       x.strokeStyle = g; x.lineWidth = 44; x.strokeRect(22, 22, W - 44, H - 44); x.strokeStyle = gold(x, 0, 0, W, H); x.lineWidth = 7; x.strokeRect(47, 47, W - 94, H - 94); x.strokeStyle = b.c[0]; x.lineWidth = 3; x.strokeRect(64, 64, W - 128, H - 128);
@@ -39,24 +42,23 @@ window.CERT = (function () {
       x.textAlign = "center"; x.textBaseline = "alphabetic"; x.shadowColor = "rgba(255,255,255,.95)"; x.shadowBlur = 16;
       function fit(t, style, size, fam, max) { do x.font = style + " " + size + "px " + fam; while (x.measureText(t).width > max && (size -= 2) > 20); return size; }
       function line(t, y, style, size, fam, col, max) { fit(t, style, size, fam, max || 980); x.fillStyle = col; x.fillText(t, W / 2, y); }
-      line("Tazkiyah Village", 168, "400", 58, SCRIPT, "#0f3b2e"); line("Certificate", 288, "400", 118, SCRIPT, dark);
-      star(x, b, W / 2, 580, 520, true);
+      line("Tazkiyah Village", 142, "400", 48, SCRIPT, "#0f3b2e"); line("Certificate", 238, "400", 100, SCRIPT, dark);
+      star(x, b, W / 2, 656, 784, true);
       // the words below the badge, spread evenly over the space that is left
       var A = [], ink = "#21392f", say; function add(h, f) { A.push([h, f]); }
       add(40, function (y) { line("This certifies that", y, "400", 38, SERIF, ink); });
-      add(110, function (y) { if (d.who) line(d.who, y - 12, "400", 96, SCRIPT, dark, 940); x.fillStyle = gold(x, 300, 0, 940, 0); x.fillRect(300, y + 10, 640, 4); });
-      if (d.country) add(104, function (y) {
+      add(100, function (y) { if (d.who) line(d.who, y - 12, "400", 96, SCRIPT, dark, 940); x.fillStyle = gold(x, 300, 0, 940, 0); x.fillRect(300, y + 10, 640, 4); });
+      if (d.country) add(96, function (y) {
         var place = from(d.country), fw = flag ? 132 : 0, size = fit(place, "700", 46, SERIF, 940 - fw), w = x.measureText(place).width, l = (W - fw - (fw ? 26 : 0) - w) / 2;
         if (flag) { x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 10; x.fillStyle = "#fff"; x.fillRect(l - 3, y - 92, fw + 6, 105); x.restore(); x.save(); x.shadowColor = "transparent"; x.drawImage(flag, l, y - 89, fw, 99); x.restore(); }
         x.textAlign = "left"; x.fillStyle = ink; x.fillText(place, l + fw + (fw ? 26 : 0), y - 39 + size * .34); x.textAlign = "center";
       });
-      add(44, function (y) { line("reflected the Name of Allah", y, "400", 38, SERIF, ink); });
+      add(44, function (y) { line("reflected this Name of Allah for " + d.days + " days", y, "400", 38, SERIF, ink); });
       add(58, function (y) { line(b.tr + ", " + b.en, y, "700", 54, SERIF, dark); });
-      add(44, function (y) { line("for " + d.days + " days", y, "700", 42, SERIF, ink); });
       x.font = "italic 400 38px " + SERIF; say = wrap(x, "“" + b.say + "”", 900);
       add(46 * say.length, function (y) { say.forEach(function (t, i) { line(t, y - 46 * (say.length - 1 - i), "italic 400", 38, SERIF, ink); }); });
       add(36, function (y) { line("Completed " + d.date, y, "400", 34, SERIF, ink); });
-      var top = 868, end = 1606, used = A.reduce(function (n, a) { return n + a[0]; }, 0), gap = Math.min(44, (end - top - used) / (A.length - 1)), y = top + (end - top - used - gap * (A.length - 1)) / 2;
+      var top = 1054, end = 1616, used = A.reduce(function (n, a) { return n + a[0]; }, 0), gap = Math.min(44, (end - top - used) / (A.length - 1)), y = top + (end - top - used - gap * (A.length - 1)) / 2;
       A.forEach(function (a) { y += a[0]; a[1](y); y += gap; });
       line("tazkiyahvillage.com", 1668, "700", 32, SERIF, dark);
       return new Promise(function (ok, no) { c.toBlob(function (o) { o ? ok(o) : no(new Error("picture")); }, "image/jpeg", .92); });
