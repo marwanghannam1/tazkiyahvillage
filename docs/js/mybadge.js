@@ -26,7 +26,7 @@
     timer = setTimeout(function () {
       CERT.draw({ b: b, who: S.who, flag: land.value, country: name, days: r.d, date: r.f }).then(function (o) {
         if (me !== turn) return; pic = new File([o], "Tazkiyah-Village-" + b.tr.normalize("NFD").replace(/[^A-Za-z-]/g, "") + ".jpg", { type: "image/jpeg" });
-        var i = $("cert"); if (i.src) URL.revokeObjectURL(i.src); i.src = URL.createObjectURL(pic); i.alt = "Certificate: " + (S.who ? S.who + " " : "") + (name ? "from " + name + " " : "") + "reflected " + b.tr + ", " + b.en + ", for " + r.d + " days"; i.hidden = false; $("send").disabled = $("save").disabled = false;
+        var i = $("cert"); if (i.src) URL.revokeObjectURL(i.src); i.src = URL.createObjectURL(pic); i.alt = "Certificate: " + (S.who ? S.who + " " : "") + (name ? CERT.from(name) + " " : "") + "reflected " + b.tr + ", " + b.en + ", for " + r.d + " days"; i.hidden = false; $("send").disabled = $("save").disabled = false;
       }).catch(function () { if (me === turn) { made = ""; $("c-msg").textContent = "The certificate could not be made. Please check your internet connection and refresh the page."; } });
     }, wait || 0);
   }
