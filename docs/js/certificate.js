@@ -34,7 +34,7 @@ window.CERT = (function () {
       var c = document.createElement("canvas"), x = c.getContext("2d"), bg = r[0], flag = r[1], dark = b.c[1], g, s; c.width = W; c.height = H;
       x.fillStyle = "#eef6ef"; x.fillRect(0, 0, W, H);
       if (bg) { s = Math.max(W / bg.width, H / bg.height); x.drawImage(bg, (W - bg.width * s) / 2, (H - bg.height * s) / 2, bg.width * s, bg.height * s); }
-      g = x.createLinearGradient(0, 0, 0, H);[[0, .22], [.18, .3], [.56, .34], [.63, .62], [.9, .62], [1, .4]].forEach(function (p) { g.addColorStop(p[0], "rgba(255,255,255," + p[1] + ")"); }); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      g = x.createLinearGradient(0, 0, 0, H);[[0, .22], [.18, .3], [.56, .34], [.63, .62], [.76, .7], [.92, .7], [1, .4]].forEach(function (p) { g.addColorStop(p[0], "rgba(255,255,255," + p[1] + ")"); }); x.fillStyle = g; x.fillRect(0, 0, W, H);
       // border in the badge's own colours
       g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, b.c[0]); g.addColorStop(.5, dark); g.addColorStop(1, b.c[0]);
       x.strokeStyle = g; x.lineWidth = 44; x.strokeRect(22, 22, W - 44, H - 44); x.strokeStyle = gold(x, 0, 0, W, H); x.lineWidth = 7; x.strokeRect(47, 47, W - 94, H - 94); x.strokeStyle = b.c[0]; x.lineWidth = 3; x.strokeRect(64, 64, W - 128, H - 128);
@@ -55,11 +55,11 @@ window.CERT = (function () {
         if (flag) { x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 12; x.fillStyle = "#fff"; x.fillRect(l - 4, m - fh / 2 - 4, fw + 8, fh + 8); x.restore(); x.save(); x.shadowColor = "transparent"; x.drawImage(flag, l, m - fh / 2, fw, fh); x.restore(); }
         x.textAlign = "left"; x.fillStyle = ink; L.forEach(function (t, i) { x.fillText(t, l + fw + gp, m + size * .34 + (i - (L.length - 1) / 2) * size * 1.18); }); x.textAlign = "center";
       });
-      add(44, function (y) { line("reflected this Name of Allah for " + d.days + " days", y, "400", 38, SERIF, ink); });
-      add(58, function (y) { line(b.tr + ", " + b.en, y, "700", 54, SERIF, dark); });
+      add(44, function (y) { line("reflected this Name of Allah for " + d.days + " days", y, "700", 40, SERIF, "#000"); });
+      add(58, function (y) { line(b.tr + ", " + b.en, y, "700", 56, SERIF, "#000"); });
       x.font = "italic 400 38px " + SERIF; say = wrap(x, "“" + b.say + "”", 900);
-      add(46 * say.length, function (y) { say.forEach(function (t, i) { line(t, y - 46 * (say.length - 1 - i), "italic 400", 38, SERIF, ink); }); });
-      add(36, function (y) { line("Completed " + d.date, y, "400", 34, SERIF, ink); });
+      add(46 * say.length, function (y) { say.forEach(function (t, i) { line(t, y - 46 * (say.length - 1 - i), "italic 400", 38, SERIF, "#000"); }); });
+      add(36, function (y) { line("Completed " + d.date, y, "400", 34, SERIF, "#000"); });
       var top = 1018, end = 1616, used = A.reduce(function (n, a) { return n + a[0]; }, 0), gap = Math.min(44, (end - top - used) / (A.length - 1)), y = top + (end - top - used - gap * (A.length - 1)) / 2;
       A.forEach(function (a) { y += a[0]; a[1](y); y += gap; });
       line("tazkiyahvillage.com", 1668, "700", 32, SERIF, dark);
