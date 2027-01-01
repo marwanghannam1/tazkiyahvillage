@@ -7,7 +7,7 @@ To choose the Angel of the Week: add an entry to angels.json and the photo to ph
   {"name": "First name", "gift": "what the gift is", "week": "2027-01-04", "photo": "file.webp", "words": "optional: why they were chosen"}
 """
 from urllib.parse import quote
-import json, re, math, random, shutil, hashlib, html, datetime, pathlib
+import json, re, math, random, shutil, hashlib, html, datetime, pathlib, certificate
 R = pathlib.Path(__file__).parent; FOA = R.parent / "friendofallah-site"; OUT = R / "docs"
 SITE = "https://tazkiyahvillage.com"; FURL = "https://friendofallah.com"
 SOCIAL = {"Instagram": "https://www.instagram.com/tazkiyahvillage/", "Facebook": "https://www.facebook.com/tazkiyahvillage"}                       # paste the page addresses here; links appear in the footer
@@ -197,18 +197,18 @@ def inspiration():
 <p id="list-0" hidden>You haven't ticked any Names yet. Go back and tick the box above a Name once you have reflected it for a day.</p><ul id="list-ul"></ul></section></div></section>''', ["common.js", "names.js", "sheets.js", "inspiration.js"], bg="clouds")
 
 def mybadge():
+    lands = "".join(f'<option value="{k}">{e(n)}</option>' for k, n in certificate.COUNTRIES)
     opts = "".join(f'<label><input type="radio" name="days" value="{d}"><span><b>{d}</b> days</span></label>' for d in (3, 7, 14, 21, 30))
-    page("/challenge", "My challenge: fill a badge with colour, day by day · Tazkiyah Village", "Choose a Name of Allah and 3, 7, 14, 21 or 30 days. Tick each day and watch your badge fill with colour, then print your certificate.",
+    page("/challenge", "My challenge: fill a badge with colour, day by day · Tazkiyah Village", "Choose a Name of Allah and 3, 7, 14, 21 or 30 days. Tick each day and watch your badge fill with colour, then share your certificate.",
       f'''<section class="mine"><div class="wrap narrow"><h1>My challenge</h1><noscript>Please turn on JavaScript to take a challenge.</noscript>
 <div id="work"><div class="stick"><div class="fillb" id="fillb"><div class="under" id="under"></div><div class="over" id="over"></div></div>
 <p class="mid prog" id="state" aria-live="polite"></p></div>
-<div id="done" hidden><h2 id="done-h" tabindex="-1">Your badge is complete!</h2><label class="find"><span>Name for the certificate</span><input id="who" type="text" maxlength="40" autocomplete="name"></label><button class="btn" id="print" type="button">Print my certificate</button><a class="btn light" id="tell" href="/achievers#share">Share my badge</a><p class="note">To save it, choose “Save as PDF” when the print window opens.</p></div>
+<div id="done" hidden><h2 id="done-h" tabindex="-1">Your badge is complete!</h2><div class="cf"><label class="find"><span>Name for the certificate</span><input id="who" type="text" maxlength="40" autocomplete="name"></label><label class="find"><span>Your country</span><select id="land" autocomplete="country"><option value="">Choose your country</option>{lands}</select></label></div><div class="cb"><button class="btn" id="send" type="button" disabled>{icon("share", 22)} Share on WhatsApp</button><button class="btn light" id="save" type="button" disabled>Save as a picture</button></div><p class="note" id="c-msg" role="status"></p><img id="cert" alt="" width="1240" height="1754" hidden><p class="note">On a phone you can also press and hold the certificate to save it to your photos.</p><p><a id="tell" href="/achievers#share">Put my badge on the village page</a></p></div>
 <fieldset class="days"><legend>How many days?</legend><div>{opts}</div></fieldset>
 <div id="ticks" class="ticks" role="group" aria-label="Your days"></div></div>
-<div id="cert-box" hidden><div id="cert"><p class="c-top">Tazkiyah Village</p><h3>Certificate</h3><div id="c-badge"></div><p>This certifies that</p><p class="c-who" id="c-who"></p><p>reflected <b id="c-name"></b> for <b id="c-days"></b></p><p class="c-say" id="c-say"></p><p class="c-foot"><span>Completed <b id="c-date"></b></span></p></div></div>
 <div id="info" class="mid" hidden><h2 id="m-tr"></h2><p class="en" id="m-en"></p><p id="m-how"></p><p><a id="m-more" href="/inspiration">Ideas for reflecting this Name</a></p></div>
 <p class="mid"><button class="linkish" id="restart" type="button" hidden>Clear these ticks and start again</button></p>
-<section class="all open" id="choose"><h2>Choose your badge</h2><p class="sub">Your ticks are remembered on this phone or computer only. You can work on more than one badge.</p>{allnames()}</section></div></section>''', ["common.js", "names.js", "mybadge.js"], bg="lake")
+<section class="all open" id="choose"><h2>Choose your badge</h2><p class="sub">Your ticks are remembered on this phone or computer only. You can work on more than one badge.</p>{allnames()}</section></div></section>''', ["common.js", "names.js", "certificate.js", "mybadge.js"], bg="lake")
 
 def angel(entries, path="/angel"):
     def one(a, big):
@@ -260,7 +260,7 @@ def write():
     (OUT / "img/brush1.svg").write_text(brush(3)); (OUT / "img/brush2.svg").write_text(brush(11)); (OUT / "img/brush3.svg").write_text(brush(8, 300, 100, 26))
     (OUT / "img/icon.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260"><polygon points="{star(128, 106)}" fill="#c9962e"/><polygon points="{star(112, 94)}" fill="#5a2487"/><g transform="translate(62 72) scale(1.150)" fill="none" stroke="#f4d58d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M60 10v14M60 24c5 14 34 20 34 42v14M60 24c-5 14-34 20-34 42v14"/></g></svg>')
     ways = [WAYS[n["w"]] for n in N]
-    slim = [{**{k: n[k] for k in ("id", "ar", "tr", "en", "c", "say", "e", "ea", "r", "p", "rt", "how")}, **({"sin": SIN[n["id"]], "ev": EV["ev"][n["id"]]} if n["id"] in SIN else {}), "n": n["w"], "w": [["Work or school" if a == "Work" else a, b] for a, b in w]} for n, w in zip(N, ways)]
+    slim = [{**{k: n[k] for k in ("id", "ar", "tr", "en", "c", "say", "e", "ea", "r", "p", "rt", "how")}, **({"sin": SIN[n["id"]], "ev": EV["ev"][n["id"]]} if n["id"] in SIN else {}), "bg": certificate.picture(n["tr"]), "n": n["w"], "w": [["Work or school" if a == "Work" else a, b] for a, b in w]} for n, w in zip(N, ways)]
     (OUT / "js/names.js").write_text("window.NAMES=" + json.dumps(slim, ensure_ascii=False, separators=(",", ":")), encoding="utf8", newline="\n")
     tv = lambda u: u.replace("Friend-of-Allah-", "Tazkiyah-Village-")   # this site's own copies, made by brand_pdf.py
     sheets = [[{**x, "u": tv(x["u"]), "tl": [[l, tv(u)] for l, u in x.get("tl", [])]} for x in p] for p in SHEETS]

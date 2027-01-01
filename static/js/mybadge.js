@@ -15,7 +15,20 @@
     var b = cur || blank; $("under").innerHTML = TV.badge(b, "u", true); $("over").innerHTML = cur ? TV.badge(b, "o") : "";
     $("info").hidden = !cur; if (!cur) return;
     $("m-tr").textContent = b.tr; $("m-en").textContent = b.en; $("m-how").textContent = b.how; $("m-more").href = "/inspiration#" + b.id;
-    $("c-badge").innerHTML = TV.badge(b, "c"); $("c-name").textContent = b.tr + ", " + b.en; $("c-say").textContent = "“" + b.say + "”";
+      }
+  // the certificate picture is made ahead of time, because phones only open the share menu straight after a tap
+  var pic = null, made = "", timer = 0, turn = 0;
+  function keep() { var a = el("a"); a.href = $("cert").src; a.download = pic.name; document.body.appendChild(a); a.click(); a.remove(); }
+  function byHand() { keep(); $("c-msg").textContent = "Your certificate has been saved as a picture. Open WhatsApp, choose a chat and attach it from your photos or downloads."; }
+  function cert(wait) {
+    var r = rec(); if (!r || !r.f) return; var land = $("land"), name = land.value ? land.options[land.selectedIndex].text : "", b = cur, k = [b.id, S.who, land.value, r.d, r.f].join("|");
+    if (k === made) return; made = k; pic = null; $("send").disabled = $("save").disabled = true; $("c-msg").textContent = ""; clearTimeout(timer); var me = ++turn;
+    timer = setTimeout(function () {
+      CERT.draw({ b: b, who: S.who, flag: land.value, country: name, days: r.d, date: r.f }).then(function (o) {
+        if (me !== turn) return; pic = new File([o], "Tazkiyah-Village-" + b.tr.normalize("NFD").replace(/[^A-Za-z-]/g, "") + ".jpg", { type: "image/jpeg" });
+        var i = $("cert"); if (i.src) URL.revokeObjectURL(i.src); i.src = URL.createObjectURL(pic); i.alt = "Certificate: " + (S.who ? S.who + " " : "") + (name ? "from " + name + " " : "") + "reflected " + b.tr + ", " + b.en + ", for " + r.d + " days"; i.hidden = false; $("send").disabled = $("save").disabled = false;
+      }).catch(function () { if (me === turn) { made = ""; $("c-msg").textContent = "The certificate could not be made. Please check your internet connection and refresh the page."; } });
+    }, wait || 0);
   }
   function paint() {
     var r = rec(), n = got(r), d = r ? r.d : S.days, full = !!r && r.d > 0 && n === r.d;
@@ -26,8 +39,8 @@
     var box = $("ticks"), want = r ? r.d : 0;
     if (box.children.length !== want) { box.innerHTML = ""; for (var i = 1; i <= want; i++) { var t = el("button"); t.type = "button"; t.dataset.d = i; box.appendChild(t); } }
     [].forEach.call(box.children, function (t) { var on = r.t.indexOf(+t.dataset.d) >= 0; t.setAttribute("aria-pressed", on); t.setAttribute("aria-label", "Day " + t.dataset.d); t.textContent = on ? "✓" : t.dataset.d; });
-    $("done").hidden = $("cert-box").hidden = !full; $("state").hidden = full; $("restart").hidden = !n;
-    if (full) { $("c-days").textContent = d + " days"; $("c-date").textContent = r.f; $("c-who").textContent = S.who; }
+    $("done").hidden = !full; $("state").hidden = full; $("restart").hidden = !n;
+    if (full) cert(); else { made = ""; pic = null; }
     document.querySelectorAll("#choose button").forEach(function (x) {
       var b = N[+x.dataset.i], q = S.b[b.id], k = got(q), m = x.querySelector("em"); if (m) m.remove();
       if (k) x.appendChild(el("em", null, k === q.d ? "✓ Complete" : k + " of " + q.d + " days"));
@@ -51,10 +64,14 @@
     if (i < 0) r.t.push(d); else r.t.splice(i, 1); finish(r); save(); paint(); if (i < 0 && r.f) reveal();
   });
   $("restart").addEventListener("click", function () { if (confirm("Clear every tick for " + cur.tr + "?")) { var r = rec(); r.t = []; r.f = ""; save(); paint(); } });
-  $("who").value = S.who; $("who").addEventListener("input", function () { S.who = this.value.trim(); $("c-who").textContent = S.who; save(); });
-  $("print").addEventListener("click", function () { document.body.classList.add("printing"); window.print(); });
+  $("who").value = S.who; $("who").addEventListener("input", function () { S.who = this.value.trim(); save(); cert(400); });
+  $("land").value = S.land || ""; $("land").addEventListener("change", function () { S.land = this.value; save(); cert(); });
+  $("save").addEventListener("click", function () { if (pic) { keep(); $("c-msg").textContent = "Saved. Look in your photos or downloads."; } });
+  $("send").addEventListener("click", function () {   // the phone's own share menu, with the picture attached; otherwise save it and say what to do
+    if (!pic) return; share(); var d = { files: [pic], text: "I reflected " + cur.tr + ", " + cur.en + ", for " + rec().d + " days with Tazkiyah Village. https://tazkiyahvillage.com" };
+    if (navigator.canShare && navigator.canShare(d)) navigator.share(d).catch(function (e) { if (e.name !== "AbortError") byHand(); }); else byHand();
+  });
   $("tell").addEventListener("click", share);
-  addEventListener("afterprint", function () { document.body.classList.remove("printing"); });
   document.querySelectorAll("#choose button").forEach(function (x) { x.addEventListener("click", function () { choose(N[+x.dataset.i], true); }); });
   function find(id) { return N.find(function (b) { return b.id === id; }); }
   function hash() { try { return find(decodeURIComponent(location.hash.slice(1))); } catch (e) {} }
