@@ -42,23 +42,25 @@ window.CERT = (function () {
       x.textAlign = "center"; x.textBaseline = "alphabetic"; x.shadowColor = "rgba(255,255,255,.95)"; x.shadowBlur = 16;
       function fit(t, style, size, fam, max) { do x.font = style + " " + size + "px " + fam; while (x.measureText(t).width > max && (size -= 2) > 20); return size; }
       function line(t, y, style, size, fam, col, max) { fit(t, style, size, fam, max || 980); x.fillStyle = col; x.fillText(t, W / 2, y); }
-      line("Tazkiyah Village", 142, "400", 48, SCRIPT, "#0f3b2e"); line("Certificate", 238, "400", 100, SCRIPT, dark);
-      star(x, b, W / 2, 656, 784, true);
+      line("Tazkiyah Village", 116, "400", 34, SCRIPT, "#0f3b2e"); line("Certificate", 206, "400", 100, SCRIPT, dark);
+      star(x, b, W / 2, 622, 784, true);
       // the words below the badge, spread evenly over the space that is left
       var A = [], ink = "#21392f", say; function add(h, f) { A.push([h, f]); }
       add(40, function (y) { line("This certifies that", y, "400", 38, SERIF, ink); });
-      add(100, function (y) { if (d.who) line(d.who, y - 12, "400", 96, SCRIPT, dark, 940); x.fillStyle = gold(x, 300, 0, 940, 0); x.fillRect(300, y + 10, 640, 4); });
-      if (d.country) add(96, function (y) {
-        var place = from(d.country), fw = flag ? 132 : 0, size = fit(place, "700", 46, SERIF, 940 - fw), w = x.measureText(place).width, l = (W - fw - (fw ? 26 : 0) - w) / 2;
-        if (flag) { x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 10; x.fillStyle = "#fff"; x.fillRect(l - 3, y - 92, fw + 6, 105); x.restore(); x.save(); x.shadowColor = "transparent"; x.drawImage(flag, l, y - 89, fw, 99); x.restore(); }
-        x.textAlign = "left"; x.fillStyle = ink; x.fillText(place, l + fw + (fw ? 26 : 0), y - 39 + size * .34); x.textAlign = "center";
+      add(100, function (y) { if (d.who) line(d.who, y - (d.country ? 28 : 12), "400", 96, SCRIPT, dark, 940); if (!d.country) { x.fillStyle = gold(x, 300, 0, 940, 0); x.fillRect(300, y + 10, 640, 4); } });
+      if (d.country) add(168, function (y) {   // a large flag with "from Jamaica" beside it, on two lines when the country is long
+        var place = from(d.country), fw = flag ? 212 : 0, fh = 159, gp = flag ? 34 : 0, max = 960 - fw - gp, size = fit(place, "700", 56, SERIF, max), L = [place], w, l, m = y - 6 - fh / 2;
+        if (size < 50) { size = 50; do { x.font = "700 " + size + "px " + SERIF; L = wrap(x, place, max); } while (L.length > 2 && (size -= 2) > 24); }
+        w = Math.max.apply(null, L.map(function (t) { return x.measureText(t).width; })); l = (W - fw - gp - w) / 2;
+        if (flag) { x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 12; x.fillStyle = "#fff"; x.fillRect(l - 4, m - fh / 2 - 4, fw + 8, fh + 8); x.restore(); x.save(); x.shadowColor = "transparent"; x.drawImage(flag, l, m - fh / 2, fw, fh); x.restore(); }
+        x.textAlign = "left"; x.fillStyle = ink; L.forEach(function (t, i) { x.fillText(t, l + fw + gp, m + size * .34 + (i - (L.length - 1) / 2) * size * 1.18); }); x.textAlign = "center";
       });
       add(44, function (y) { line("reflected this Name of Allah for " + d.days + " days", y, "400", 38, SERIF, ink); });
       add(58, function (y) { line(b.tr + ", " + b.en, y, "700", 54, SERIF, dark); });
       x.font = "italic 400 38px " + SERIF; say = wrap(x, "“" + b.say + "”", 900);
       add(46 * say.length, function (y) { say.forEach(function (t, i) { line(t, y - 46 * (say.length - 1 - i), "italic 400", 38, SERIF, ink); }); });
       add(36, function (y) { line("Completed " + d.date, y, "400", 34, SERIF, ink); });
-      var top = 1054, end = 1616, used = A.reduce(function (n, a) { return n + a[0]; }, 0), gap = Math.min(44, (end - top - used) / (A.length - 1)), y = top + (end - top - used - gap * (A.length - 1)) / 2;
+      var top = 1018, end = 1616, used = A.reduce(function (n, a) { return n + a[0]; }, 0), gap = Math.min(44, (end - top - used) / (A.length - 1)), y = top + (end - top - used - gap * (A.length - 1)) / 2;
       A.forEach(function (a) { y += a[0]; a[1](y); y += gap; });
       line("tazkiyahvillage.com", 1668, "700", 32, SERIF, dark);
       return new Promise(function (ok, no) { c.toBlob(function (o) { o ? ok(o) : no(new Error("picture")); }, "image/jpeg", .92); });
