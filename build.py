@@ -3,8 +3,7 @@
 Badge names, ayahs and "5 ways" come from the friendofallah.com copy in ../friendofallah-site, so both sites say the same.
 To add someone to the Achievers page: add an entry to achievers.json, photo (optional) in photos/, then build and push.
   {"name": "First name", "badge": "<badge id, see docs/js/names.js>", "date": "2027-01-04", "photo": "file.webp", "words": "optional quote"}
-To choose the Angel of the Week: add an entry to angels.json and the photo to photos/ (the newest week shows large, older ones below).
-  {"name": "First name", "gift": "what the gift is", "week": "2027-01-04", "photo": "file.webp", "words": "optional: why they were chosen"}
+The Global page reads global.json: the countries by region, those still waiting for a first person, and the date they were counted.
 """
 from urllib.parse import quote
 import json, re, math, random, shutil, hashlib, html, datetime, pathlib, certificate
@@ -72,14 +71,14 @@ def brush(seed, w=600, h=100, rag=30):   # a paint stroke with bristle-thin ragg
 DOME = ('<svg class="dome" viewBox="0 0 120 84" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">'
   '<path d="M64 3a7 7 0 1 0 4 11a8 8 0 0 1-4-11z" fill="currentColor" stroke="none"/><path d="M60 20v7M60 27c5 13 31 17 31 38v14M60 27c-5 13-31 17-31 38v14M10 79V62l9-9 6 6M110 79V62l-9-9-6 6"/></svg>')
 ORN = '<div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 3l6 9 11-5-5 11 9 6-9 6 5 11-11-5-6 9-6-9-11 5 5-11-9-6 9-6-5-11 11 5z"/><path d="M24 13l11 11-11 11-11-11zM16.200 16.200h15.600v15.600H16.200z"/></svg><i></i></div>'
-IC = {"gift": '<path d="M4 11h16v10H4zM2.500 7h19v4h-19zM12 7v14M12 7c-2-5-7-5-6.500-2 .3 2 4 2 6.500 2 2.500 0 6.200 0 6.500-2C19 2 14 2 12 7z"/>', "fill": '<circle cx="12" cy="12" r="9.500"/><path d="M2.800 14h18.400A9.500 9.500 0 0 1 2.800 14z" fill="currentColor"/>',
+IC = {"globe": '<circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M12 2.500c3 2.600 4.300 5.900 4.300 9.500S15 18.900 12 21.500C9 18.900 7.700 15.600 7.700 12S9 5.100 12 2.500z"/>', "fill": '<circle cx="12" cy="12" r="9.500"/><path d="M2.800 14h18.400A9.500 9.500 0 0 1 2.800 14z" fill="currentColor"/>',
   "home": '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', "badge": '<path d="M12 2l2.700 3.500 4.400-.6-.6 4.400L22 12l-3.500 2.700.6 4.400-4.400-.6L12 22l-2.700-3.500-4.400.6.6-4.400L2 12l3.500-2.700-.6-4.400 4.400.6z"/>',
   "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', "share": '<path d="M13.500 5.200v4C7 9.800 3.600 13.500 2.500 19c2.700-3.500 6-5 11-5v4.300l8-6.600z"/>', "people": '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M16 5a3.500 3.500 0 0 1 0 6.500M18 14c2.300.8 3.700 3 3.700 6"/>',
   "cal": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/>', "clock": '<circle cx="12" cy="12" r="9.500"/><path d="M12 6v6l4 3"/>', "pin": '<path d="M12 22s7-7.500 7-12.500a7 7 0 0 0-14 0C5 14.500 12 22 12 22z"/><circle cx="12" cy="9.500" r="2.500"/>'}
 icon = lambda k, z=24: f'<svg viewBox="0 0 24 24" width="{z}" height="{z}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">{IC[k]}</svg>'
 
 # ---------- page shell ----------
-NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/challenge", "Challenge", "fill"), ("/inspiration", "Inspiration", "sun"), ("/angel", "Angels", "gift"), ("/about", "About", "people"), ("/achievers", "Share", "share")]
+NAV = [("/", "Home", "home"), ("/badges", "Badges", "badge"), ("/challenge", "Challenge", "fill"), ("/inspiration", "Inspiration", "sun"), ("/global", "Global", "globe"), ("/about", "About", "people"), ("/achievers", "Share", "share")]
 VER = {}
 def page(path, title, desc, body, scripts=(), cls="", bg=""):   # bg: the page's own scenery, static/img/<bg>-tall/-wide
     url = SITE + ("" if path == "/" else path); nav = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{icon(k, 22)}<span>{l}</span></a>' for h, l, k in NAV)
@@ -211,15 +210,22 @@ def mybadge():
 <p class="mid"><button class="linkish" id="restart" type="button" hidden>Clear these ticks and start again</button></p>
 <section class="all open" id="choose"><h2>Choose your badge</h2><p class="sub">Your ticks are remembered on this phone or computer only. You can work on more than one badge.</p>{allnames()}</section></div></section>''', ["common.js", "names.js", "certificate.js", "mybadge.js"], bg="lake")
 
-def angel(entries, path="/angel"):
-    def one(a, big):
-        d = datetime.date.fromisoformat(a["week"]); img = f'<img src="/photos/{e(a["photo"])}" alt="{e(a["name"])} holding their gift: {e(a["gift"])}" width="800" height="800"{"" if big else " loading=lazy"}>' if a.get("photo") else ""
-        return f'{img}<h2>{e(a["name"])}</h2><p class="for">Gift of the week: {e(a["gift"])}</p>{f"<blockquote>“{e(a["words"])}”</blockquote>" if a.get("words") else ""}<time datetime="{a["week"]}">Week of {d.day} {d:%B %Y}</time>'
-    es = sorted(entries, key=lambda a: a["week"], reverse=True)
-    body = f'<article class="angel">{one(es[0], True)}</article>' if es else f'''<div class="empty"><div class="giftpic">{icon("gift", 84)}</div><h2>Our first success story is coming soon</h2><p>Their photo and their story will be shown here.</p></div>'''
-    if len(es) > 1: body += '</div></section><section class="sec tint"><div class="wrap"><h2 class="mid">More success stories</h2><ul class="wall past">' + "".join(f"<li>{one(a, False)}</li>" for a in es[1:]) + "</ul>"
-    page(path, "Angels of the village · Tazkiyah Village", "The page where we share success stories in Tazkiyah Village.",
-      head("Angels of the village", "This is the page where we share success stories in the village.") + f'<section class="sec"><div class="wrap">{body}</div></section>', bg="garden")
+def world(path="/global"):
+    g = json.loads((R / "global.json").read_text(encoding="utf8")); order = [c for c, _ in json.loads((R / "countries.json").read_text(encoding="utf8"))]; rows = -(-len(order) // 16)
+    wait = g["waiting"]; total = sum(map(len, g["regions"].values())); n = total - len(wait); d = datetime.date.fromisoformat(g["counted"]); secs = ""
+    def flag(c): k = order.index(c); return f'<i style="background-position:{k % 16 / 15 * 100:.2f}% {k // 16 / (rows - 1) * 100:.2f}%"></i>'   # every flag is in one picture, img/flags.webp
+    for r, cs in g["regions"].items():
+        on = [x for x in cs if x[1] not in wait]
+        secs += f'<section class="reg"><h3>{r} <span>{len(on)}</span></h3><ul>{"".join(f"<li>{flag(c)}{e(x)}</li>" for c, x in on)}</ul></section>'
+    page(path, "Global village · Tazkiyah Village", f"People from {n} of the world's {total} countries have signed up to join us in Tazkiyah Village.",
+      head("A global village", "They say it takes a village to raise a child.") + f'''<section class="sec"><div class="wrap glob"><div class="gp mid">
+<p>Through Tazkiyah Village, we are creating a <b>global village</b>, where people all over the world purify themselves and encourage one another.</p>
+<p class="num"><b>{n}</b> <span>of {total} countries</span></p><p>People from {n} of the world’s {total} countries have signed up to join us.</p>
+<img class="map" src="/img/world.svg" width="1000" height="432" alt="World map. The countries we have people from are purple, which is almost the whole world."></div>
+<div class="gp mid"><h2>Which country will be the strongest in tazkiyah?</h2><p>With time, we want more and more people to join from different countries, and to see which country becomes the strongest in its tazkiyah.</p><p>Represent yours: complete a badge, put your country’s flag on your certificate and share it with the village.</p>
+<div class="btns"><a class="btn" href="/challenge">Start a challenge</a><a class="btn light" href="/achievers#share">Share your badge</a></div></div>
+<div class="gp"><h2 class="mid">Our {n} countries</h2>{secs}
+<p class="mid wait">We are still waiting for our first person from {", ".join(wait[:-1])} and {wait[-1]}.</p><p class="mid note">Counted on {d.day} {d:%B %Y}.</p></div></div></section>''', bg="summit")
 
 MAIL = "info@tazkiyahvillage.com"
 ASK = ["Name:", "Which badge I have completed:", "I have attached the photo of me pointing to my certificate, or to the poster on my phone (yes or no):", "A few words of reflection on my experience:"]   # static/js/achievers.js fills in the first two
@@ -241,10 +247,12 @@ def achievers(entries, path="/achievers"):
 <section class="sec"><div class="wrap">{wall}</div></section>''', ["achievers.js"], bg="summit")
 
 def about(path="/about"):
-    page(path, "About us · Tazkiyah Village", "Tazkiyah Village was founded by Ustadha Muna Al-Rawi, alongside her husband Marwan Ghannam.",
-      head("About us", "Tazkiyah Village was founded by Ustadha <span class=nb>Muna Al-Rawi</span>, alongside her husband, Marwan Ghannam.") + '''<section class="sec"><div class="wrap bios">
-<article class="bio"><h2>Marwan Ghannam</h2><p class="role">Director</p>
-<p>Marwan Ghannam completed his six-year Alimiyyah programme, through which he obtained ijazah (authorisation) to teach all the Islamic sciences.</p>
+    page(path, "About us · Tazkiyah Village", "Tazkiyah Village was founded by Ustadha Muna Al-Rawi, alongside her husband, Ustadh Marwan Ghannam.",
+      head("About us", "Tazkiyah Village was founded by Ustadha <span class=nb>Muna Al-Rawi</span>, alongside her husband, <span class=nb>Ustadh Marwan Ghannam.</span>") + '''<section class="sec"><div class="wrap bios">
+<article class="bio"><h2>Our story</h2>
+<p>Tazkiyah Village began as a small gathering in Solihull, in the United Kingdom. Every week, a group of sisters would come together, led by Ustadha Muna Al-Rawi, to help one another progress in their tazkiyah. Her husband, Ustadh Marwan Ghannam, then came on board to help take it global. Together they created Tazkiyah Village online, and it has now reached people <a href="/global">all over the world</a>.</p></article>
+<article class="bio"><h2>Ustadh Marwan Ghannam</h2><p class="role">Director</p>
+<p>Ustadh Marwan Ghannam completed his six-year Alimiyyah programme, through which he obtained ijazah (authorisation) to teach all the Islamic sciences.</p>
 <p>He holds an ijazah in the Qur’an and currently serves as Headteacher at Edgbaston Arabic School. He also helps to run Hafidh Al-Qur’an Academy. Together, the two have taught Quran to several thousand students over 15 years.</p>
 <p>In addition, he is a Chartered Accountant and runs the Life Coaching Diploma at <a href="https://lifecoachingdiploma.com" rel="noopener">lifecoachingdiploma.com</a>.</p>
 <p>Professionally, he co-founded Diet Specialist, which has taught nutrition science to over 30,000 students over 15 years.</p></article>
@@ -270,11 +278,12 @@ def write():
     (OUT / "roots").mkdir()
     for r in {n["rt"] for n in N if n["rt"]}: shutil.copy2(FOA / f"js/roots/{r}.json", OUT / f"roots/{r}.json")
     for f in ["css/site.css", *("js/" + p.name for p in (OUT / "js").iterdir())]: VER[f] = hashlib.md5((OUT / f).read_bytes()).hexdigest()[:8]
-    home(); badges(); inspiration(); mybadge(); angel(json.loads((R / "angels.json").read_text(encoding="utf8"))); achievers(json.loads((R / "achievers.json").read_text(encoding="utf8")))
+    home(); badges(); inspiration(); mybadge(); world(); achievers(json.loads((R / "achievers.json").read_text(encoding="utf8")))
     about()
     page("/404", "Page not found · Tazkiyah Village", "This page does not exist.", head("Page not found", "That address isn't on this website.") + '<section class="sec"><div class="wrap btns"><a class="btn" href="/">Go to the home page</a><a class="btn light" href="/badges">See all the badges</a></div></section>', bg="lavender")
     (OUT / "CNAME").write_text("tazkiyahvillage.com"); (OUT / ".nojekyll").write_text("")
     (OUT / "my-badge.html").write_text('<!doctype html><meta charset="utf-8"><title>My challenge</title><meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + '/challenge"><script>location.replace("/challenge" + location.hash)</script><p><a href="/challenge">My challenge</a></p>', encoding="utf8")   # its first address
+    (OUT / "angel.html").write_text('<!doctype html><meta charset="utf-8"><title>Global village</title><meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + '/global"><meta http-equiv="refresh" content="0;url=/global"><p><a href="/global">Global village</a></p>', encoding="utf8")   # the Angels page until 2 January 2027
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{'' if h == '/' else h}</loc></url>" for h, _, _ in NAV) + "</urlset>")
 if __name__ == "__main__": write(); print("Built", len(N), "badges")
