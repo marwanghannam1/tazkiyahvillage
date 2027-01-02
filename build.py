@@ -217,15 +217,15 @@ def world(path="/global"):
     for r, cs in g["regions"].items():
         on = [x for x in cs if x[1] not in wait]
         secs += f'<section class="reg"><h3>{r} <span>{len(on)}</span></h3><ul>{"".join(f"<li>{flag(c)}{e(x)}</li>" for c, x in on)}</ul></section>'
-    page(path, "Global village · Tazkiyah Village", f"People from {n} of the world's {total} countries have signed up to join us in Tazkiyah Village.",
+    page(path, "Global village · Tazkiyah Village", f"Tazkiyah Village has members from {n} of the {total} countries in the world.",
       head("A global village", "They say it takes a village to raise a child.") + f'''<section class="sec"><div class="wrap glob"><div class="gp mid">
 <p>Through Tazkiyah Village, we are creating a <b>global village</b>, where people all over the world purify themselves and encourage one another.</p>
-<p class="num"><b>{n}</b> <span>of {total} countries</span></p><p>People from {n} of the world’s {total} countries have signed up to join us.</p>
-<img class="map" src="/img/world.svg" width="1000" height="432" alt="World map. The countries we have people from are purple, which is almost the whole world."></div>
+<p class="num"><b>{n}</b> <span>Member Countries</span></p><p>We have members from {n} of the {total} countries in the world.</p>
+<img class="map" src="/img/world.svg" width="1000" height="432" alt="World map. Our member countries are purple, which is almost the whole world."></div>
 <div class="gp mid"><h2>Which country will be the strongest in tazkiyah?</h2><p>With time, we want more and more people to join from different countries, and to see which country becomes the strongest in its tazkiyah.</p><p>Represent yours: complete a badge, put your country’s flag on your certificate and share it with the village.</p>
 <div class="btns"><a class="btn" href="/challenge">Start a challenge</a><a class="btn light" href="/achievers#share">Share your badge</a></div></div>
-<div class="gp"><h2 class="mid">Our {n} countries</h2>{secs}
-<p class="mid wait">We are still waiting for our first person from {", ".join(wait[:-1])} and {wait[-1]}.</p><p class="mid note">Counted on {d.day} {d:%B %Y}.</p></div></div></section>''', bg="summit")
+<div class="gp"><h2 class="mid">Our member countries</h2>{secs}
+<p class="mid wait">We are still waiting for our first member from {", ".join(wait[:-1])} and {wait[-1]}.</p><p class="mid note">Counted on {d.day} {d:%B %Y}.</p></div></div></section>''', bg="summit")
 
 MAIL = "info@tazkiyahvillage.com"
 ASK = ["Name:", "Which badge I have completed:", "I have attached the photo of me pointing to my certificate, or to the poster on my phone (yes or no):", "A few words of reflection on my experience:"]   # static/js/achievers.js fills in the first two
